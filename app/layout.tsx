@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | Vi Nguyen (duvnguyen)',
   },
   description:
-    'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, Kafka, Redis).',
+    'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, RabbitMQ, Redis).',
   keywords: [
     'vi nguyen',
     'Vi Nguyen',
@@ -47,13 +47,12 @@ export const metadata: Metadata = {
     'TypeScript',
     'PostgreSQL',
     'pgvector',
-    'Kafka',
+    'RabbitMQ',
     'Redis',
     'Next.js',
     'CareFlow',
     'StudyMate',
     'VietSneaker',
-    'Slack',
     'Distributed Systems',
   ],
   authors: [{ name: 'Vi Nguyen', url: siteUrl }],
@@ -95,7 +94,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ — Software Engineer',
     description:
-      'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, Kafka, Redis).',
+      'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, RabbitMQ, Redis).',
     siteName: 'Vi Nguyen (duvnguyen) Portfolio',
     images: [
       {
@@ -143,7 +142,7 @@ const personJsonLd = {
     'PostgreSQL',
     'pgvector',
     'Redis',
-    'Apache Kafka',
+    'RabbitMQ',
     'Next.js',
     'Docker',
     'REST APIs',

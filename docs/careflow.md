@@ -1,7 +1,7 @@
 # CareFlow — Outpatient Clinical Healthcare Platform (Microservices & Clinical RAG)
 
 **Repository Link:** [https://github.com/ntkhai268/careflow](https://github.com/ntkhai268/careflow)  
-**Role:** Backend & AI Architect (University Capstone Project — Team C35)  
+**Role:** Backend & Applied AI Lead (University Capstone Project — Team C35)  
 **Timeframe:** 2026  
 
 ---
@@ -86,7 +86,7 @@ flowchart TB
 
 ### 3. Microservices Harmonization & GitNexus Graph Intelligence
 - Used GitNexus graph analysis across the repository's 23,803 symbols and 850 execution flows to conduct upstream and downstream blast-radius verification before modifying shared contracts.
-- Successfully merged and resolved 7 major cross-service conflicts between the AI service branch and develop baseline releases (R0–R7), achieving 100% test pass rate (13/13 unit and integration tests in `careflow-ai-service`).
+- Successfully merged and resolved 7 major cross-service conflicts between the AI service branch and develop baseline releases (R0–R7), achieving 13/13 passing unit and integration tests in `careflow-ai-service`.
 
 ---
 

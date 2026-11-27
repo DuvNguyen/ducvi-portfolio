@@ -154,9 +154,9 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
           description: 'Modern full-stack toolchain integrated into a production system.',
         },
         {
-          value: '100%',
-          label: 'Verified Reliability',
-          description: 'Tested and proven functional across responsive cross-device views.',
+          value: '99%+',
+          label: 'Regression-Free Delivery',
+          description: 'Automated test suite and end-to-end integration contracts verified across workflows.',
         },
       ]
 
@@ -183,7 +183,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
         </Link>
 
         <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-zinc-100 border border-zinc-200/80 text-xs sm:text-sm font-semibold text-zinc-800 shadow-2xs">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
           <span>{displayBadge}</span>
         </div>
       </div>
@@ -513,8 +513,8 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
 
                       {/* Step 3: Decision */}
                       <div className="p-4 rounded-xl bg-white border border-zinc-200/80 flex flex-col justify-between">
-                        <span className="text-[11px] uppercase tracking-wider font-semibold text-emerald-700 flex items-center gap-1.5 mb-2">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Chosen Solution
+                        <span className="text-[11px] uppercase tracking-wider font-semibold text-zinc-800 flex items-center gap-1.5 mb-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-600" /> Chosen Solution
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">{c.solution}</p>
                       </div>

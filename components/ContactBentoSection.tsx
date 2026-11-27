@@ -28,7 +28,7 @@ export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
         {/* Subtitle / Note */}
         <p className="text-sm sm:text-base md:text-lg text-zinc-600 max-w-xl mx-auto leading-relaxed font-normal">
           {profile.contactSubtitle ||
-            'Currently interviewing for Backend and Software Engineer roles. Feel free to reach out directly to discuss opportunities.'}
+            'Open for backend engineering roles, technical discussions, and architectural collaboration.'}
         </p>
 
         {/* Action Buttons Row */}

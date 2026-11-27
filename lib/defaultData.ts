@@ -120,11 +120,11 @@ export const defaultProfile: ProfileData = {
   heroBio:
     'Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and distributed architectures. Focused on clean system design, sub-millisecond Redis caching, event-driven pipelines, and shipping reliable applications.',
   aboutSubtitle:
-    'Passionate software engineer focused on distributed backend architectures, clean API contracts, and practical AI integrations.',
+    'Backend-focused software engineer specializing in distributed architectures, clean API contracts, and practical AI integrations.',
   aboutParagraphs: [
     "Hi, I'm Vi Nguyen — a software engineer with a strong focus on backend systems, clean architecture, and scalable web applications. My core expertise centers around NestJS, Java Spring Boot, TypeScript, and databases like PostgreSQL and Redis.",
     "I love solving real engineering problems: designing granular multi-role RBAC security models, eliminating query bottlenecks, orchestrating event-driven messaging with Kafka, and integrating intelligent AI recommendation workflows. I treat every project with production standards — emphasizing type safety, automated CI/CD pipelines, comprehensive API contracts, and maintainability.",
-    "I am currently actively seeking full-time backend and software engineering opportunities (remote, hybrid, or on-site). If you are looking for an engineer who communicates clearly, takes ownership, and writes reliable, testable code, let's connect!",
+    "I focus on writing reliable, testable code and building end-to-end systems that solve practical problems. Always open to technical discussions, code reviews, and engineering collaborations.",
   ],
   skills: [
     {
@@ -180,8 +180,8 @@ export const defaultProfile: ProfileData = {
       name: 'Docker',
       yearsOrLevel: 'Intermediate • Containerization',
       experience:
-        'Created multi-stage Dockerfiles for optimized production builds. Orchestrated local development environments using Docker Compose—managing PostgreSQL, Kafka, Zookeeper, Redis, and backend service instances seamlessly.',
-      highlights: ['Docker Compose Multi-Container', 'Multi-Stage Builds', 'Kafka & DB Containerization', 'Local Dev Environments'],
+        'Created multi-stage Dockerfiles for optimized production builds. Orchestrated local development environments using Docker Compose—managing PostgreSQL, RabbitMQ, Redis, and backend service instances reliably.',
+      highlights: ['Docker Compose Multi-Container', 'Multi-Stage Builds', 'RabbitMQ & DB Containerization', 'Local Dev Environments'],
     },
     {
       name: 'Apache Kafka',
@@ -263,7 +263,7 @@ export const defaultProfile: ProfileData = {
   ],
   contactHeading: "Let's discuss how I can bring value to your engineering team",
   contactSubtitle:
-    'Actively interviewing for Backend and Software Engineer roles. Whether you have an open headcount, a contract project, or want to discuss system architecture, my inbox is always open.',
+    'Open for backend engineering roles, technical discussions, and architectural collaboration. My inbox is always open.',
   marqueeSkills: [
     'NestJS',
     'Spring Boot',
@@ -302,7 +302,7 @@ export const defaultProjects: ProjectItem[] = [
     order: 1,
     role: 'Lead Full-Stack Developer (Solo Project)',
     subtitle:
-      'A Learning Management System engineered for deep technical mastery, featuring role-based access control, modular curriculum trees, and low-latency video streaming.',
+      'A Learning Management System engineered for disciplined backend development, featuring role-based access control, modular curriculum trees, and low-latency video streaming.',
     statusBadge: 'Fullstack LMS 📚',
     stats: [
       {
@@ -472,7 +472,7 @@ export const defaultProjects: ProjectItem[] = [
       {
         title: 'Stateless Authentication with Google OAuth2 & JWT',
         issue:
-          'Needed to seamlessly support both third-party Google OAuth2 sign-in and local credentials while maintaining secure session longevity and revocation.',
+          'Needed to support both third-party Google OAuth2 sign-in and local credentials while maintaining secure session longevity and revocation.',
         attempted: 'Server-side stateful HTTP session storage in backend memory.',
         solution:
           'Stateless Spring Security architecture utilizing dual JWTs (Access Token + Refresh Token rotation backed by Redis).',
@@ -542,9 +542,9 @@ export const defaultProjects: ProjectItem[] = [
         description: 'Socket.IO horizontal scaling powered by Redis Pub/Sub multi-node message distribution.',
       },
       {
-        value: '100%',
-        label: 'FIFO Message Durability',
-        description: 'Apache Kafka event streams with channelId partitioning ensuring strict ordering.',
+        value: 'Zero-Loss',
+        label: 'Partitioned Ordering',
+        description: 'Apache Kafka event streams with channelId partitioning ensuring strict sequence delivery.',
       },
     ],
     imageUrl: '/assets/png/slack/homepage.png',
@@ -641,7 +641,7 @@ export const defaultProjects: ProjectItem[] = [
     title: 'CareFlow — Hospital System',
     slug: 'careflow',
     order: 4,
-    role: 'Backend & AI Architect (University Capstone Project)',
+    role: 'Backend & Applied AI Lead (University Capstone Project)',
     subtitle:
       'An outpatient clinical healthcare platform engineered with 12+ Spring Boot microservices, PostgreSQL pgvector RAG, dual voice-to-text dictation, and evidence-based clinical decision support.',
     statusBadge: 'Microservices & Clinical RAG 🏥',
@@ -657,9 +657,10 @@ export const defaultProjects: ProjectItem[] = [
         description: 'Hybrid Search (HNSW dense vector + BM25 sparse full-text via RRF k=60) indexing Ministry of Health phác đồ, 15,844 ICD-10 codes, and 701 DDI pairs in pgvector.',
       },
       {
-        value: '0%',
-        label: 'Form Re-render Lag',
-        description: 'Zustand decoupled state store powering real-time dual voice dictation (Consultation Clinical STT & Voice Prescription) with 1-click JSON auto-fill.',
+        value: '93.3%',
+        label: 'Hit Rate@5 (RAG)',
+        description:
+          'Evaluated via Stanford ARES achieving 93.3% Hit Rate@5 and 0.814 MRR benchmarked across 60 adversarial clinical queries comparing BGE-M3 vs Gemini.',
       },
     ],
     imageUrl: '/assets/png/careflow/homepage.png',
@@ -669,7 +670,7 @@ export const defaultProjects: ProjectItem[] = [
       tabRationale:
         'Architected into 12+ microservices following Domain-Driven Design (DDD) and Database-per-Service patterns: Identity & eKYC, Patient Demographics, Electronic Medical Records (EMR), Appointment Scheduling, FIFO Queue Engine, Clinical Consultation, Prescription & Pharmacy, Laboratory Orders, Push Notifications, Analytics, Hospital Directory, and AI Clinical Assistant.',
       contentCuration:
-        'Curated and indexed 100% verified Vietnamese medical datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and Ministry of Health practice guidelines (Type 2 Diabetes, Hypertension, Community-Acquired Pneumonia). Structured with hierarchical breadcrumbs [Guideline > Specialty > Section] and dense 768-dimensional embeddings.',
+        'Curated and indexed official Vietnamese Ministry of Health clinical datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and Ministry of Health practice guidelines (Type 2 Diabetes, Hypertension, Community-Acquired Pneumonia). Structured with hierarchical breadcrumbs [Guideline > Specialty > Section] and dense 768-dimensional embeddings.',
       architectureData:
         'Polyglot persistence: dedicated PostgreSQL databases per microservice + high-performance PostgreSQL 16 pgvector (0.8.7) on port 5433 with HNSW and GIN indexes. Event-driven communication coordinated via RabbitMQ and Spring Cloud Gateway ingress. Next.js 15 doctor frontend styled with SJD Barcelona medical design principles, utilizing Zustand for atomic state updates.',
     },
@@ -683,7 +684,7 @@ export const defaultProjects: ProjectItem[] = [
         solution:
           'Implemented a two-tier Hybrid Search engine in Spring Boot 3 combining pgvector HNSW dense cosine search (<=>) with GIN BM25 sparse full-text ranking (tsv_content), fused using Reciprocal Rank Fusion (RRF, k=60) to retrieve Top 5 guideline chunks, accompanied by strict Human-in-the-Loop prompt guardrails and verifiable evidenceRefs citations.',
         reason:
-          'Achieved 100% traceable clinical evidence linking directly to official Ministry of Health decisions, eliminating ungrounded medical hallucinations and ensuring doctor review before any clinical action.',
+          'Achieved traceable clinical evidence linking directly to official Ministry of Health decisions, grounding model outputs and enforcing doctor-in-the-loop review before any clinical action.',
       },
       {
         title: 'Zero-Latency Voice Dictation & Eliminating Form Re-render Freezes',
@@ -719,11 +720,11 @@ export const defaultProjects: ProjectItem[] = [
       whatToDoDifferently:
         'Define formal OpenAPI/Swagger and AsyncAPI event contracts upfront before service decomposition to minimize inter-team coordination overhead and mocking delays.',
       nextSteps:
-        'Deploy on-premise Whisper STT and quantized Vietnamese medical Small Language Models (e.g. Qwen 2.5 7B via LoRA) directly on local hospital GPU nodes to guarantee 100% data sovereignty and zero cloud egress.',
+        'Deploy on-premise Whisper STT and quantized Vietnamese medical Small Language Models (e.g. Qwen 2.5 7B via LoRA) directly on local hospital GPU nodes to ensure on-premise data sovereignty and zero external cloud egress.',
     },
     overview: [
       'CareFlow is an enterprise-scale outpatient clinical healthcare platform architected as a distributed microservices system. Designed to streamline high-volume outpatient workflows in public hospitals, the system manages the complete patient journey from native mobile registration and QR code check-in to real-time queue management, multi-stage clinical consultation, laboratory orders, and pharmacy dispensing.',
-      'The backend is built with Spring Boot 3 and Java 21, comprising 12+ decoupled microservices adhering to Domain-Driven Design (DDD) and Database-per-Service principles. An integrated Clinical RAG AI service leverages PostgreSQL 16 with pgvector (0.8.7) to index 1,095 clinical guideline chunks from official Ministry of Health directives, 15,844 ICD-10 diagnostic codes, and 701 contraindicated drug-drug interaction (DDI) rules. Hybrid Search combines HNSW dense cosine search with GIN BM25 full-text queries via Reciprocal Rank Fusion (RRF, k=60), delivering 100% auditable clinical evidence citations and preventing LLM medical hallucinations.',
+      'The backend is built with Spring Boot 3 and Java 21, comprising 12+ decoupled microservices adhering to Domain-Driven Design (DDD) and Database-per-Service principles. An integrated Clinical RAG AI service leverages PostgreSQL 16 with pgvector (0.8.7) to index 1,095 clinical guideline chunks from official Ministry of Health directives, 15,844 ICD-10 diagnostic codes, and 701 contraindicated drug-drug interaction (DDI) rules. Hybrid Search combines HNSW dense cosine search with GIN BM25 full-text queries via Reciprocal Rank Fusion (RRF, k=60), delivering auditable clinical evidence citations and mitigating LLM medical hallucinations with strict ground-truth verification.',
       'The Doctor Web frontend is engineered with Next.js 15, React 19, TypeScript, and Tailwind CSS, following clinical UI standards modeled on SJD Barcelona Children\'s Hospital. It features a Dual Voice Speech-to-Text (STT) architecture—Consultation Clinical STT with an atomic Zustand store (useVoiceStore) for effortless voice symptom dictation, and Voice Prescription drafting with automated entity parsing and 1-click order fulfillment.',
     ],
     toolsUsed: [

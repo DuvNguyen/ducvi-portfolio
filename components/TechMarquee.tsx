@@ -11,12 +11,12 @@ const technologies: TechItem[] = [
   { name: 'NestJS', category: 'Backend' },
   { name: 'Spring Boot', category: 'Backend' },
   { name: 'PostgreSQL', category: 'Database' },
-  { name: 'Redis', category: 'Cache & Queue' },
+  { name: 'pgvector', category: 'Vector Search' },
+  { name: 'Redis', category: 'Cache & Store' },
+  { name: 'RabbitMQ', category: 'Message Broker' },
   { name: 'Next.js 15', category: 'Full-Stack' },
   { name: 'TypeScript', category: 'Language' },
   { name: 'Docker', category: 'DevOps' },
-  { name: 'Apache Kafka', category: 'Event Streaming' },
-  { name: 'Clerk & Auth', category: 'Security' },
   { name: 'RESTful API', category: 'Architecture' },
 ]
 

@@ -567,7 +567,7 @@ async function seed() {
       title: 'CareFlow — Hospital System',
       slug: 'careflow',
       order: 4,
-      role: 'Backend & AI Architect (University Capstone Project)',
+      role: 'Backend & Applied AI Lead (University Capstone Project)',
       subtitle:
         'An outpatient clinical healthcare platform engineered with 12+ Spring Boot microservices, PostgreSQL pgvector RAG, dual voice-to-text dictation, and evidence-based clinical decision support.',
       statusBadge: 'Microservices & Clinical RAG',
@@ -583,9 +583,10 @@ async function seed() {
           description: 'Hybrid Search (HNSW dense vector + BM25 sparse full-text via RRF k=60) indexing Ministry of Health phác đồ, 15,844 ICD-10 codes, and 701 DDI pairs in pgvector.',
         },
         {
-          value: '0%',
-          label: 'Form Re-render Lag',
-          description: 'Zustand decoupled state store powering real-time dual voice dictation (Consultation Clinical STT & Voice Prescription) with 1-click JSON auto-fill.',
+          value: '93.3%',
+          label: 'Hit Rate@5 (RAG)',
+          description:
+            'Evaluated via Stanford ARES achieving 93.3% Hit Rate@5 and 0.814 MRR benchmarked across 60 adversarial clinical queries comparing BGE-M3 vs Gemini.',
         },
       ],
       mainImagePath: 'assets/png/careflow/homepage.png',
@@ -595,7 +596,7 @@ async function seed() {
         tabRationale:
           'Architected into 12+ microservices following Domain-Driven Design (DDD) and Database-per-Service patterns: Identity & eKYC, Patient Demographics, Electronic Medical Records (EMR), Appointment Scheduling, FIFO Queue Engine, Clinical Consultation, Prescription & Pharmacy, Laboratory Orders, Push Notifications, Analytics, Hospital Directory, and AI Clinical Assistant.',
         contentCuration:
-          'Curated and indexed 100% verified Vietnamese medical datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and Ministry of Health practice guidelines (Type 2 Diabetes, Hypertension, Community-Acquired Pneumonia). Structured with hierarchical breadcrumbs [Guideline > Specialty > Section] and dense 768-dimensional embeddings.',
+          'Curated and indexed official Vietnamese Ministry of Health clinical datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and Ministry of Health practice guidelines (Type 2 Diabetes, Hypertension, Community-Acquired Pneumonia). Structured with hierarchical breadcrumbs [Guideline > Specialty > Section] and dense 768-dimensional embeddings.',
         architectureData:
           'Polyglot persistence: dedicated PostgreSQL databases per microservice + high-performance PostgreSQL 16 pgvector (0.8.7) on port 5433 with HNSW and GIN indexes. Event-driven communication coordinated via RabbitMQ and Spring Cloud Gateway ingress. Next.js 15 doctor frontend styled with SJD Barcelona medical design principles, utilizing Zustand for atomic state updates.',
       },
@@ -609,7 +610,7 @@ async function seed() {
           solution:
             'Implemented a two-tier Hybrid Search engine in Spring Boot 3 combining pgvector HNSW dense cosine search (<=>) with GIN BM25 sparse full-text ranking (tsv_content), fused using Reciprocal Rank Fusion (RRF, k=60) to retrieve Top 5 guideline chunks, accompanied by strict Human-in-the-Loop prompt guardrails and verifiable evidenceRefs citations.',
           reason:
-            'Achieved 100% traceable clinical evidence linking directly to official Ministry of Health decisions, eliminating ungrounded medical hallucinations and ensuring doctor review before any clinical action.',
+            'Achieved traceable clinical evidence linking directly to official Ministry of Health decisions, grounding model outputs and enforcing doctor-in-the-loop review before any clinical action.',
         },
         {
           title: 'Zero-Latency Voice Dictation & Eliminating Form Re-render Freezes',

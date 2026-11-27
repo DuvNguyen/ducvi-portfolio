@@ -28,8 +28,8 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check className="w-3.5 h-3.5 text-zinc-900" />
+              <span className="text-zinc-900">Copied</span>
             </>
           ) : (
             <>

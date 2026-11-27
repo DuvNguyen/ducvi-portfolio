@@ -81,7 +81,7 @@ async function seed() {
     _type: 'profile',
     name: 'Vi Nguyen',
     statusText: 'Open to Internship Opportunities',
-    heroHeadline: 'Building digital products, robust backends, and scalable systems.',
+    heroHeadline: 'Building digital products, maintainable backends, and scalable systems.',
     heroBio:
       'Final-year Information Technology student skilled in fullstack web development. I enjoy building clean, functional applications using modern frameworks and always eager to learn and improve with every project.',
     capabilitiesHeading: 'Collaborate with engineering teams to build impactful systems.',
@@ -133,7 +133,7 @@ async function seed() {
         name: 'Spring Boot',
         yearsOrLevel: 'Proficient • Enterprise Java',
         experience:
-          'Developed robust RESTful services and enterprise backends using Java and Spring Boot. Implemented Spring Security with stateless JWT and Google OAuth2, designed JPA Specifications for complex multi-facet filtering, and integrated Redis caching in VietSneaker.',
+          'Developed maintainable RESTful services and enterprise backends using Java and Spring Boot. Implemented Spring Security with stateless JWT and Google OAuth2, designed JPA Specifications for complex multi-facet filtering, and integrated Redis caching in VietSneaker.',
         highlights: ['VietSneaker Marketplace', 'Spring Security & JWT', 'JPA Specifications', 'OAuth2 Social Login'],
       },
       {
@@ -142,7 +142,7 @@ async function seed() {
         name: 'Next.js',
         yearsOrLevel: 'Proficient • Full-Stack SSR & App Router',
         experience:
-          'Engineered high-performance web applications using Next.js 14 & 15 App Router, Server Components, and Incremental Static Regeneration (ISR). Integrated headless Sanity CMS with visual editing, dynamic routing, and fast client-side transitions.',
+          'Engineered responsive web applications using Next.js 14 & 15 App Router, Server Components, and Incremental Static Regeneration (ISR). Integrated headless Sanity CMS with visual editing, dynamic routing, and fast client-side transitions.',
         highlights: ['App Router & ISR', 'StudyMate & VietSneaker UI', 'Sanity Studio CMS', 'Server & Client Components'],
       },
       {
@@ -187,7 +187,7 @@ async function seed() {
         name: 'Docker',
         yearsOrLevel: 'Intermediate • Containerization',
         experience:
-          'Created multi-stage Dockerfiles for optimized production builds. Orchestrated local development environments using Docker Compose—managing PostgreSQL, Kafka, Zookeeper, Redis, and backend service instances seamlessly.',
+          'Created multi-stage Dockerfiles for optimized production builds. Orchestrated local development environments using Docker Compose, managing PostgreSQL, RabbitMQ, Redis, and backend service instances reliably.',
         highlights: ['Docker Compose Multi-Container', 'Multi-Stage Builds', 'Kafka & DB Containerization', 'Local Dev Environments'],
       },
       {
@@ -277,7 +277,7 @@ async function seed() {
   const projects = [
     {
       id: 'project-studymate',
-      title: 'StudyMate — LMS',
+      title: 'StudyMate: LMS',
       slug: 'studymate',
       order: 1,
       role: 'Lead Full-Stack Developer (Solo Project)',
@@ -286,10 +286,10 @@ async function seed() {
       statusBadge: 'Fullstack LMS',
       mainImagePath: 'assets/png/studymate/homepage.png',
       problemStatement:
-        'Mastering enterprise software engineering—from Data Structures & Algorithms and Object-Oriented Design to Spring Boot and Distributed Systems—often overwhelms developers due to fragmented tutorials, unverified roadmaps, and a lack of structured retention tracking. StudyMate was conceived to bridge this gap: a purpose-built learning platform combining validated curriculum tracks, real-world coding benchmarks, and an interactive study workflow.',
+        'Learning enterprise software engineering (from Data Structures & Algorithms and Object-Oriented Design to Spring Boot and Distributed Systems) often overwhelms developers due to fragmented tutorials, unverified roadmaps, and a lack of structured retention tracking. StudyMate was conceived to bridge this gap: a purpose-built learning platform combining validated curriculum tracks, real-world coding benchmarks, and an interactive study workflow.',
       process: {
         tabRationale:
-          'Structured into 4 fundamental pillars (DSA, OOP, System Design, Spring Boot) to guide learners through a disciplined engineering progression—transitioning from algorithmic problem-solving and clean object modeling to cloud-native enterprise backend architectures.',
+          'Structured into 4 fundamental pillars (DSA, OOP, System Design, Spring Boot) to guide learners through a disciplined engineering progression, transitioning from algorithmic problem-solving and clean object modeling to cloud-native enterprise backend architectures.',
         contentCuration:
           'Curated and cross-referenced against authoritative global standards: NeetCode 150 for core algorithms, roadmap.sh for career progression milestones, Joshua Bloch’s "Effective Java" for best practices, and official Spring.io architecture references.',
         architectureData:
@@ -332,7 +332,7 @@ async function seed() {
       results: {
         modulesCount: '4 Core Tracks, 20+ Modules, 100+ Exercises',
         summary:
-          'Engineered an end-to-end full-stack learning platform with sub-second page transitions, robust RBAC security, and an interactive checkout simulator.',
+          'Engineered an end-to-end full-stack learning platform with sub-second page transitions, granular RBAC security, and an interactive checkout simulator.',
         practicalImpact:
           'Actively utilized as a structured personal training hub and interview preparation resource, successfully helping peers organize their backend software knowledge.',
       },
@@ -345,7 +345,7 @@ async function seed() {
       overview: [
         'StudyMate is a comprehensive E-Learning platform engineered with a focus on scalability and security. The system manages complex permissions across four distinct roles: Students, Instructors, Staff, and Admins, ensuring a tailored experience for every user type.',
         'The backend is built on NestJS and TypeScript, adhering to SOLID principles and layered architecture. It handles an end-to-end e-commerce flow, including course enrollments, shopping carts, and an internal wallet system for instructor payouts. Integration with Clerk for authentication and Svix for real-time user synchronization ensures a seamless and secure onboarding process.',
-        'On the frontend, Next.js 15 and React 19 power a high-performance, responsive UI. Features include a unified video player for YouTube and CDN content, instant search with URL synchronization, and data-rich analytics dashboards for administrators.',
+        'On the frontend, Next.js 15 and React 19 power a responsive UI. Features include a unified video player for YouTube and CDN content, instant search with URL synchronization, and data-rich analytics dashboards for administrators.',
       ],
       toolsUsed: [
         'NestJS',
@@ -374,7 +374,7 @@ async function seed() {
     },
     {
       id: 'project-vietsneaker',
-      title: 'VietSneaker — Marketplace',
+      title: 'VietSneaker: Marketplace',
       slug: 'vietsneaker',
       order: 2,
       role: 'Backend Lead & AI Integration (University Team Project)',
@@ -383,7 +383,7 @@ async function seed() {
       statusBadge: 'Spring Boot + AI',
       mainImagePath: 'assets/png/vietsneaker/homepage.png',
       problemStatement:
-        'The circular fashion and second-hand sneaker market in Southeast Asia suffers from fragmented marketplaces, inconsistent condition grading, and high friction in finding exact sizing. Buyers struggle with discovery and authenticity verification, while sellers lack automated pricing benchmarks. VietSneaker was built to provide a reliable, high-performance marketplace tailored to sneaker enthusiasts.',
+        'The circular fashion and second-hand sneaker market in Southeast Asia suffers from fragmented marketplaces, inconsistent condition grading, and high friction in finding exact sizing. Buyers struggle with discovery and authenticity verification, while sellers lack automated pricing benchmarks. VietSneaker was built to provide a reliable marketplace tailored to sneaker enthusiasts.',
       process: {
         tabRationale:
           '[Studio Placeholder: Category hierarchy criteria] Decomposed the platform into high-efficiency subsystems: Dynamic Product Catalog, Multi-Attribute Filter Engine (brand, condition grade, size, silhouette), Transaction Cart & Checkout, and an Admin Verification Console.',
@@ -440,7 +440,7 @@ async function seed() {
           '[Studio Placeholder: Payment integration roadmap] Integrate automated payment webhooks (VNPay / Stripe) and implement a reverse-auction bidding feature for rare sneaker drops.',
       },
       overview: [
-        'VietSneaker is a specialized marketplace designed to provide a seamless shopping experience for second-hand sneaker enthusiasts. The platform balances a high-performance customer interface with a robust administrative system for inventory and revenue management.',
+        'VietSneaker is a specialized marketplace designed to provide a smooth shopping experience for second-hand sneaker enthusiasts. The platform balances an intuitive customer interface with an administrative system for inventory and revenue management.',
         'The backend is built with Java and Spring Boot, implementing a layered architecture with Spring Security, JWT, and OAuth2 for secure role-based access control. Key features include a dynamic product catalog, advanced search/filtering, and an AI-driven recommendation engine integrated via OpenRouter/DeepSeek APIs.',
         'The frontend utilizes Next.js and TypeScript for a responsive, SEO-optimized experience, featuring a modern UI built with Tailwind CSS and Shadcn UI.',
       ],
@@ -468,7 +468,7 @@ async function seed() {
     },
     {
       id: 'project-slack',
-      title: 'Slack — Chat Platform',
+      title: 'Slack: Chat Platform',
       slug: 'slack',
       order: 3,
       role: 'Solo Backend & Cloud Architect (Personal Research Project)',
@@ -564,7 +564,7 @@ async function seed() {
     },
     {
       id: 'project-careflow',
-      title: 'CareFlow — Hospital System',
+      title: 'CareFlow: Hospital System',
       slug: 'careflow',
       order: 4,
       role: 'Backend & Applied AI Lead (University Capstone Project)',
@@ -598,7 +598,7 @@ async function seed() {
         contentCuration:
           'Curated and indexed official Vietnamese Ministry of Health clinical datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and Ministry of Health practice guidelines (Type 2 Diabetes, Hypertension, Community-Acquired Pneumonia). Structured with hierarchical breadcrumbs [Guideline > Specialty > Section] and dense 768-dimensional embeddings.',
         architectureData:
-          'Polyglot persistence: dedicated PostgreSQL databases per microservice + high-performance PostgreSQL 16 pgvector (0.8.7) on port 5433 with HNSW and GIN indexes. Event-driven communication coordinated via RabbitMQ and Spring Cloud Gateway ingress. Next.js 15 doctor frontend styled with SJD Barcelona medical design principles, utilizing Zustand for atomic state updates.',
+          'Polyglot persistence: dedicated PostgreSQL databases per microservice + PostgreSQL 16 pgvector (0.8.7) on port 5433 with HNSW and GIN indexes. Event-driven communication coordinated via RabbitMQ and Spring Cloud Gateway ingress. Next.js 15 doctor frontend styled with SJD Barcelona medical design principles, utilizing Zustand for atomic state updates.',
       },
       challenges: [
         {
@@ -640,7 +640,7 @@ async function seed() {
         summary:
           'Delivered an enterprise-grade outpatient healthcare ecosystem featuring Spring Boot 3 microservices, an evidence-grounded Clinical RAG engine, and an ergonomic Doctor Web interface built to international SJD Barcelona standards.',
         practicalImpact:
-          'Successfully presented in university capstone with end-to-end simulated outpatient patient journeys—from mobile queue check-in to real-time doctor consultation, AI guideline recommendations, and automated prescription safety validation.',
+          'Successfully presented in university capstone with end-to-end simulated outpatient patient journeys, from mobile queue check-in to real-time doctor consultation, AI guideline recommendations, and automated prescription safety validation.',
       },
       lessons: {
         whatToDoDifferently:
@@ -651,7 +651,7 @@ async function seed() {
       overview: [
         'CareFlow is an enterprise-scale outpatient clinical healthcare platform architected as a distributed microservices system. Designed to streamline high-volume outpatient workflows in public hospitals, the system manages the complete patient journey from native mobile registration and QR code check-in to real-time queue management, multi-stage clinical consultation, laboratory orders, and pharmacy dispensing.',
         'The backend is built with Spring Boot 3 and Java 21, comprising 12+ decoupled microservices adhering to Domain-Driven Design (DDD) and Database-per-Service principles. An integrated Clinical RAG AI service leverages PostgreSQL 16 with pgvector (0.8.7) to index 1,095 clinical guideline chunks from official Ministry of Health directives, 15,844 ICD-10 diagnostic codes, and 701 contraindicated drug-drug interaction (DDI) rules. Hybrid Search combines HNSW dense cosine search with GIN BM25 full-text queries via Reciprocal Rank Fusion (RRF, k=60), delivering 100% auditable clinical evidence citations and preventing LLM medical hallucinations.',
-        'The Doctor Web frontend is engineered with Next.js 15, React 19, TypeScript, and Tailwind CSS, following clinical UI standards modeled on SJD Barcelona Children\'s Hospital. It features a Dual Voice Speech-to-Text (STT) architecture—Consultation Clinical STT with an atomic Zustand store (useVoiceStore) for effortless voice symptom dictation, and Voice Prescription drafting with automated entity parsing and 1-click order fulfillment.',
+        'The Doctor Web frontend is engineered with Next.js 15, React 19, TypeScript, and Tailwind CSS, following clinical UI standards modeled on SJD Barcelona Children\'s Hospital. It features a Dual Voice Speech-to-Text (STT) architecture: Consultation Clinical STT with an atomic Zustand store (useVoiceStore) for effortless voice symptom dictation, and Voice Prescription drafting with automated entity parsing and 1-click order fulfillment.',
       ],
       toolsUsed: [
         'Java 21',

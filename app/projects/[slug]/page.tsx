@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const pageUrl = `${siteUrl}/projects/${slug}`
-  const pageTitle = `${project.title} — Case Study`
+  const pageTitle = `${project.title}: Case Study`
 
   return {
     title: pageTitle,

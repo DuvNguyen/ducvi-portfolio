@@ -1,7 +1,7 @@
-# CareFlow — Outpatient Clinical Healthcare Platform (Microservices & Clinical RAG)
+# CareFlow: Outpatient Clinical Healthcare Platform (Microservices & Clinical RAG)
 
 **Repository Link:** [https://github.com/ntkhai268/careflow](https://github.com/ntkhai268/careflow)  
-**Role:** Backend & Applied AI Lead (University Capstone Project — Team C35)  
+**Role:** Backend & Applied AI Lead (University Capstone Project - Team C35)  
 **Timeframe:** 2026  
 
 ---
@@ -60,7 +60,7 @@ flowchart TB
 | **Relational DB** | PostgreSQL 16 (Database-per-Service pattern) | ACID transactions, strict schema isolation across 12 domain databases. |
 | **Messaging & Events** | RabbitMQ, Outbox Pattern | Asynchronous cross-service domain event streaming and event-carried state updates. |
 | **AI & LLM Services** | Gemini 2.5 Flash, DeepSeek API fallback, Python RAG worker | Dense text embeddings (768d), clinical decision synthesis, and drug interaction guardrails. |
-| **Frontend Doctor Web** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Zustand | High-performance medical workstation conforming to SJD Barcelona Hospital UI standards. |
+| **Frontend Doctor Web** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Zustand | Clinical medical workstation conforming to SJD Barcelona Hospital UI standards. |
 | **State & Audio Dictation** | Zustand (`useVoiceStore`), Web Audio / MediaRecorder API | Atomic state store isolating audio streams, providing 0% form re-render lag and 1-click JSON auto-fill. |
 | **Code Intelligence** | GitNexus (23,803 symbols, 52,888 relationships, 850 flows) | Graph-based blast-radius impact analysis preventing breaking changes across microservices. |
 

@@ -9,13 +9,13 @@ import { MinimalFooter } from '@/components/MinimalFooter'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'About Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ — Background & Mindset',
+  title: 'About Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Background & Mindset',
   description:
-    'Learn more about Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and scalable systems.',
+    'Learn more about Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ): Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and scalable systems.',
   openGraph: {
     title: 'About Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ',
     description:
-      'Learn more about Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and scalable systems.',
+      'Learn more about Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ): Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and scalable systems.',
     type: 'profile',
   },
 }
@@ -45,11 +45,11 @@ export default async function AboutPage() {
               Software Engineer Profile
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.18]">
-              Vi Nguyen (duvnguyen) — Nguyễn Đức Vĩ
+              Vi Nguyen (duvnguyen) / Nguyễn Đức Vĩ
             </h1>
             <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
-              Backend & Software Engineer based in Ho Chi Minh City, Vietnam. Specializing in high-performance APIs,
-              resilient microservices, and practical AI integrations with NestJS, Java Spring Boot, PostgreSQL, and Redis.
+              Backend & Software Engineer based in Ho Chi Minh City, Vietnam. Specializing in RESTful APIs,
+              modular microservices, and practical AI integrations with NestJS, Java Spring Boot, PostgreSQL, and Redis.
             </p>
           </div>
         </section>

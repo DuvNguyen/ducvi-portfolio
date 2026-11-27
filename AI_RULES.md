@@ -15,16 +15,24 @@
 
 ---
 
-## 2. Cấm Tuyệt Đối "AI Slop" & Meta-Text Giảng Giải (No Patronizing Meta-Text)
+## 2. Cấm Tuyệt Đối "AI Slop", Từ Thổi Phồng & Dấu Gạch Ngang Dài (No Buzzwords & No Em-Dashes)
 
 - **Không bao giờ viết lời chỉ dẫn hay bình phẩm kiểu AI**:
   - ❌ *"60-second snapshot for Hiring Managers"*
   - ❌ *"Recruiter Fast-Track"*
   - ❌ *"Need a 1-page resume? Click below"*
-  - ❌ *"Actively interviewing — response guaranteed within 24 hours"*
+  - ❌ *"Actively interviewing - response guaranteed within 24 hours"*
   - ❌ *"A dedicated, passionate software engineer who thrives in fast-paced environments..."*
+- **Cấm các tính từ thổi phồng năng lực/công nghệ (`high-performance`, `robust`, `solid`)**:
+  - ❌ Không dùng: `high-performance`, `robust`, `solid`, `rock-solid`.
+  - ✅ Giữ giọng văn **trung thực, khiêm tốn, đi thẳng vào bản chất kỹ thuật**:
+    - Thay `robust backend` / `solid architecture` bằng: `maintainable backend`, `modular architecture`, `decoupled services`, `transactional backend`.
+    - Thay `high-performance APIs` bằng: `RESTful APIs`, `web applications`, hoặc nêu số liệu đo lường cụ thể (ví dụ: `Redis cache under 100ms latency`).
+- **Cấm sử dụng dấu gạch ngang dài (`—` em-dash)**:
+  - ❌ Tuyệt đối không dùng dấu gạch ngang dài `—` (em-dash) trong văn bản, tiêu đề, thẻ dự án, hay tài liệu (đây là dấu hiệu văn phong AI sinh văn).
+  - ✅ Thay bằng dấu gạch nối ngắn (`-`), dấu hai chấm (`:`), dấu ngoặc đơn (`()`) hoặc tách câu gãy gọn.
 - **Để sản phẩm và kiến trúc tự lên tiếng**: Hãy để cấu trúc thị giác, phân cấp nội dung và các quyết định kỹ thuật chứng minh năng lực.
-- **Không dùng câu từ sáo rỗng**: Tránh các từ ngữ AI hay lạm dụng như *"seamlessly orchestrating"*, *"leveraging cutting-edge paradigm"*, *"robust synergies"*. Sử dụng động từ hành động mạnh, chính xác (Architected, Engineered, Implemented, Benchmarked, Decoupled).
+- **Không dùng câu từ sáo rỗng**: Tránh các từ ngữ AI hay lạm dụng như *"seamlessly orchestrating"*, *"leveraging cutting-edge paradigm"*, *"robust synergies"*. Sử dụng động từ hành động chính xác, khiêm tốn (Architected, Engineered, Implemented, Benchmarked, Decoupled).
 
 ---
 
@@ -66,3 +74,4 @@ Khi liệt kê công nghệ vào CV hay tài liệu kiến trúc, luôn gắn li
 - **Giao tiếp / Trò chuyện (Chat & Interview Prep)**: Luôn dùng **Tiếng Việt**, súc tích, đi thẳng vào bản chất, không khen xã giao rườm rà.
 - **Tài liệu Kỹ thuật, CV & Code**: Viết bằng **Tiếng Anh** chuyên ngành chuẩn mực (Harvard / IEEE style).
 - **Định dạng CV**: Ràng buộc nghiêm ngặt **chính xác 1 trang A4 duy nhất**, căn lề cân đối, khoảng cách giữa các phần rõ ràng, không có dòng mồ côi (widows/orphans).
+- **Dấu câu**: Tuyệt đối không dùng dấu gạch ngang dài `—`. Dùng dấu `-` hoặc `:` cho tiêu đề và cấu trúc phân cách.

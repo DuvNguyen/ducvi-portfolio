@@ -10,13 +10,19 @@
 - **Khiêm tốn, không "Buzzword Bingo"**: Tuyệt đối không tự nhận là "Master", "Senior Architect", hay "Chuyên gia AI". Không liệt kê công nghệ dạng checklist để khoe mẽ.
 - **Câu chuyện phát triển**: Chuyển tiếp từ enthusiastic builder sang Applied AI Engineer có chiều sâu Toán học, MLOps và khả năng đóng gói phần mềm doanh nghiệp.
 
-## 2. No AI Slop & No Patronizing Meta-Text (Cấm Chỉ Dẫn Giảng Giải)
+## 2. No AI Slop, No Buzzwords & No Em-Dashes (Cấm Chỉ Dẫn Giảng Giải, Cấm Dấu Gạch Ngang Dài)
 - **Không bao giờ viết lời chỉ dẫn hay bình phẩm kiểu AI**:
   - ❌ *"60-second snapshot for Hiring Managers"*
   - ❌ *"Recruiter Fast-Track"*
   - ❌ *"Need a 1-page resume? Click below"*
-  - ❌ *"Actively interviewing — response guaranteed within 24 hours"*
+  - ❌ *"Actively interviewing - response guaranteed within 24 hours"*
   - ❌ *"A dedicated, passionate software engineer who thrives in fast-paced environments..."*
+- **Cấm tính từ thổi phồng năng lực/công nghệ**:
+  - ❌ Tuyệt đối không dùng: `high-performance`, `robust`, `solid`, `rock-solid`.
+  - ✅ Dùng từ ngữ **trung thực, khiêm tốn, cụ thể**: `maintainable`, `modular`, `decoupled`, `transactional`, `structured`.
+- **Cấm dấu gạch ngang dài (`—` em-dash)**:
+  - ❌ Tuyệt đối không dùng dấu gạch ngang dài `—` trong văn bản, tiêu đề, và mô tả.
+  - ✅ Dùng dấu gạch nối ngắn (`-`), dấu hai chấm (`:`), dấu ngoặc đơn (`()`) hoặc tách câu độc lập.
 - **Để sản phẩm và kiến trúc tự lên tiếng**: Trực quan hóa cấu trúc và phân cấp nội dung tự nhiên. Action elements dùng nhãn khách quan (`Projects`, `Blog`, `About`, `CV`, `Email`, `LinkedIn`).
 - **Tránh từ ngữ sáo rỗng**: Không dùng *"seamlessly orchestrating"*, *"leveraging cutting-edge paradigm"*, *"robust synergies"*. Dùng động từ kỹ thuật chính xác: *Architected, Engineered, Implemented, Benchmarked, Decoupled*.
 
@@ -43,3 +49,4 @@
 - **Trò chuyện / Trao đổi / Phản hồi người dùng**: Luôn dùng **Tiếng Việt**, súc tích, đi thẳng vào bản chất kỹ thuật, không khen xã giao.
 - **Tài liệu Kỹ thuật, CV & Code**: **Tiếng Anh** chuyên ngành chuẩn mực (Harvard / IEEE style).
 - **Định dạng CV**: Ràng buộc nghiêm ngặt **chính xác 1 trang A4 duy nhất**, không có dòng mồ côi (widows/orphans).
+- **Dấu câu**: Cấm dùng dấu gạch ngang dài `—`.

@@ -16,11 +16,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vinguyen.id.vn'
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ — Software Engineer',
+    default: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Software Engineer',
     template: '%s | Vi Nguyen (duvnguyen)',
   },
   description:
-    'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, RabbitMQ, Redis).',
+    'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ): Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, RabbitMQ, Redis).',
   keywords: [
     'vi nguyen',
     'Vi Nguyen',
@@ -92,9 +92,9 @@ export const metadata: Metadata = {
     type: 'profile',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ — Software Engineer',
+    title: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Software Engineer',
     description:
-      'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) — Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, RabbitMQ, Redis).',
+      'Portfolio of Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ): Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications (Java, Spring Boot, NestJS, TypeScript, PostgreSQL, RabbitMQ, Redis).',
     siteName: 'Vi Nguyen (duvnguyen) Portfolio',
     images: [
       {
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ — Software Engineer',
+    title: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Software Engineer',
     description:
       'Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications.',
     creator: '@DuvNguyen',
@@ -123,7 +123,7 @@ const personJsonLd = {
   alternateName: ['duvnguyen', 'Nguyễn Đức Vĩ', 'Nguyen Duc Vi', 'DuvNguyen', 'vi nguyen', 'nducvi', 'vinguyen'],
   jobTitle: 'Software Engineer',
   description:
-    'Backend & Software Engineer specializing in distributed architectures, Spring Boot, NestJS, PostgreSQL, and high-performance web systems.',
+    'Backend & Software Engineer specializing in distributed architectures, Spring Boot, NestJS, PostgreSQL, and responsive web systems.',
   url: siteUrl,
   image: `${siteUrl}/favicon-192x192.png`,
   email: 'nducvi.information@gmail.com',
@@ -170,7 +170,7 @@ const sitelinksNavigationJsonLd = {
       '@type': 'SiteNavigationElement',
       position: 1,
       name: 'Home',
-      description: 'Vi Nguyen (duvnguyen) — Software Engineer & Backend Developer Portfolio',
+      description: 'Vi Nguyen (duvnguyen): Software Engineer & Backend Developer Portfolio',
       url: `${siteUrl}/`,
     },
     {

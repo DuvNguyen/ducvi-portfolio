@@ -8,7 +8,7 @@ import { MinimalFooter } from '@/components/MinimalFooter'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Contact Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ — Get in Touch',
+  title: 'Contact Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Get in Touch',
   description:
     'Contact Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) for full-time backend and software engineering roles, collaboration, or consultation.',
   openGraph: {

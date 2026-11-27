@@ -153,7 +153,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
             variants={itemVariants}
             className="text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight text-zinc-950 leading-[1.2] sm:leading-[1.16] max-w-2xl sm:max-w-3xl"
           >
-            {profile.heroHeadline || 'Architecting high-performance APIs, robust backends, and distributed systems.'}
+            {profile.heroHeadline || 'Building RESTful APIs, maintainable backends, and distributed systems.'}
           </motion.h1>
 
           {/* Subtitle / Bio */}

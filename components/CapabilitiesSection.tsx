@@ -47,7 +47,7 @@ const defaultCapabilities: CapabilityItem[] = [
     icon: Cpu,
     title: 'AI & Agentic Workflows',
     description:
-      'Leveraging modern AI tools — Claude Code, Antigravity, MCP servers, SKILL.md runbooks, plugins, and structured prompt reviews to accelerate engineering velocity.',
+      'Leveraging modern AI tools (Claude Code, Antigravity, MCP servers, SKILL.md runbooks, plugins, and structured prompt reviews) to accelerate engineering delivery.',
   },
 ]
 

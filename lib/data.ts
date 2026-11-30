@@ -149,25 +149,26 @@ export async function getProjects(): Promise<ProjectItem[]> {
         }
       }
 
+      const defaultMatch = defaultProjects.find((p) => p.slug === (item.slug || item._id))
       const liveDemoClean =
         typeof item.liveDemo === 'string' && item.liveDemo.trim() !== ''
           ? item.liveDemo.trim()
-          : undefined
+          : defaultMatch?.liveDemo?.trim()
 
       return {
         _id: item._id,
-        title: item.title,
+        title: item.title || defaultMatch?.title || '',
         slug: item.slug || item._id,
-        order: item.order || 99,
-        subtitle: item.subtitle || '',
-        statusBadge: item.statusBadge,
-        imageUrl: resolvedImg,
-        toolsUsed: item.toolsUsed || [],
+        order: item.order ?? defaultMatch?.order ?? 99,
+        subtitle: item.subtitle || defaultMatch?.subtitle || '',
+        statusBadge: item.statusBadge || defaultMatch?.statusBadge,
+        imageUrl: resolvedImg || defaultMatch?.imageUrl,
+        toolsUsed: item.toolsUsed?.length ? item.toolsUsed : (defaultMatch?.toolsUsed || []),
         liveDemo: liveDemoClean,
-        hideLiveDemo: Boolean(item.hideLiveDemo),
-        hidden: Boolean(item.hidden),
-        githubFrontend: item.githubFrontend,
-        githubBackend: item.githubBackend,
+        hideLiveDemo: typeof item.hideLiveDemo === 'boolean' ? item.hideLiveDemo : (defaultMatch?.hideLiveDemo || false),
+        hidden: typeof item.hidden === 'boolean' ? item.hidden : (defaultMatch?.hidden || false),
+        githubFrontend: item.githubFrontend || defaultMatch?.githubFrontend,
+        githubBackend: item.githubBackend || defaultMatch?.githubBackend,
       }
     })
 
@@ -258,18 +259,18 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
       title: item.title,
       slug: item.slug || slug,
       order: item.order || 1,
-      role: defaultProj?.role || item.role,
-      subtitle: defaultProj?.subtitle || item.subtitle || '',
-      statusBadge: defaultProj?.statusBadge || item.statusBadge,
-      stats: defaultProj?.stats?.length ? defaultProj.stats : (item.stats || []),
+      role: item.role || defaultProj?.role,
+      subtitle: item.subtitle || defaultProj?.subtitle || '',
+      statusBadge: item.statusBadge || defaultProj?.statusBadge,
+      stats: item.stats?.length ? item.stats : (defaultProj?.stats || []),
       imageUrl: mainImgUrl || defaultProj?.imageUrl,
-      problemStatement: defaultProj?.problemStatement || item.problemStatement,
-      process: defaultProj?.process || item.process,
-      challenges: defaultProj?.challenges?.length ? defaultProj.challenges : (item.challenges || []),
-      results: defaultProj?.results || item.results,
-      lessons: defaultProj?.lessons || item.lessons,
-      overview: defaultProj?.overview?.length ? defaultProj.overview : overview,
-      toolsUsed: defaultProj?.toolsUsed?.length ? defaultProj.toolsUsed : (item.toolsUsed || []),
+      problemStatement: item.problemStatement || defaultProj?.problemStatement,
+      process: item.process || defaultProj?.process,
+      challenges: item.challenges?.length ? item.challenges : (defaultProj?.challenges || []),
+      results: item.results || defaultProj?.results,
+      lessons: item.lessons || defaultProj?.lessons,
+      overview: overview.length > 0 ? overview : (defaultProj?.overview || []),
+      toolsUsed: item.toolsUsed?.length ? item.toolsUsed : (defaultProj?.toolsUsed || []),
       liveDemo: liveDemoClean,
       hideLiveDemo: typeof item.hideLiveDemo === 'boolean' ? item.hideLiveDemo : defaultProj?.hideLiveDemo || false,
       hidden: typeof item.hidden === 'boolean' ? item.hidden : defaultProj?.hidden || false,
@@ -299,22 +300,24 @@ export async function getProfile(): Promise<ProfileData> {
     }
 
     return {
-      name: defaultProfile.name,
-      headline: defaultProfile.headline,
-      statusText: defaultProfile.statusText,
-      roleTitle: defaultProfile.roleTitle,
-      location: defaultProfile.location,
-      availability: defaultProfile.availability,
-      heroHeadline: defaultProfile.heroHeadline,
-      heroBio: defaultProfile.heroBio,
-      capabilitiesHeading: defaultProfile.capabilitiesHeading,
+      name: data.name || defaultProfile.name,
+      headline: data.headline || defaultProfile.headline,
+      statusText: data.statusText || defaultProfile.statusText,
+      roleTitle: data.roleTitle || defaultProfile.roleTitle,
+      location: data.location || defaultProfile.location,
+      availability: data.availability || defaultProfile.availability,
+      heroHeadline: data.heroHeadline || defaultProfile.heroHeadline,
+      heroBio: data.heroBio || defaultProfile.heroBio,
+      capabilitiesHeading: data.capabilitiesHeading || defaultProfile.capabilitiesHeading,
       capabilities: normalizeCapabilities(data.capabilities),
-      aboutSubtitle: defaultProfile.aboutSubtitle,
-      aboutParagraphs: defaultProfile.aboutParagraphs,
-      skills: defaultProfile.skills,
-      marqueeSkills: defaultProfile.marqueeSkills,
-      contactHeading: defaultProfile.contactHeading,
-      contactSubtitle: defaultProfile.contactSubtitle,
+      aboutSubtitle: data.aboutSubtitle || defaultProfile.aboutSubtitle,
+      aboutParagraphs: data.aboutParagraphs?.length
+        ? data.aboutParagraphs
+        : defaultProfile.aboutParagraphs,
+      skills: normalizeSkills(data.skills),
+      marqueeSkills: data.marqueeSkills?.length ? data.marqueeSkills : defaultProfile.marqueeSkills,
+      contactHeading: data.contactHeading || defaultProfile.contactHeading,
+      contactSubtitle: data.contactSubtitle || defaultProfile.contactSubtitle,
       email: data.email || defaultProfile.email,
       socialLinks: data.socialLinks?.length
         ? data.socialLinks

@@ -20,7 +20,7 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-canvas">
       <HeroBentoSection profile={profile} />
-      <TechMarquee />
+      <TechMarquee skills={profile.marqueeSkills} />
       <CapabilitiesSection profile={profile} />
       <StackingProjectsSection projects={projects} />
       <div className="relative bg-canvas">

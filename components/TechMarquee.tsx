@@ -7,7 +7,28 @@ interface TechItem {
   category: string
 }
 
-const technologies: TechItem[] = [
+const categoryMap: Record<string, string> = {
+  nestjs: 'Backend',
+  'spring boot': 'Backend',
+  postgresql: 'Database',
+  pgvector: 'Vector Search',
+  redis: 'Cache & Store',
+  rabbitmq: 'Message Broker',
+  'next.js 15': 'Full-Stack',
+  'next.js': 'Full-Stack',
+  'react 19': 'Frontend',
+  react: 'Frontend',
+  typescript: 'Language',
+  docker: 'DevOps',
+  'restful api': 'Architecture',
+  'rest apis': 'Architecture',
+  microservices: 'Architecture',
+  'apache kafka': 'Streaming',
+  kafka: 'Streaming',
+  'tailwind css': 'Styling',
+}
+
+const defaultTechnologies: TechItem[] = [
   { name: 'NestJS', category: 'Backend' },
   { name: 'Spring Boot', category: 'Backend' },
   { name: 'PostgreSQL', category: 'Database' },
@@ -20,7 +41,18 @@ const technologies: TechItem[] = [
   { name: 'RESTful API', category: 'Architecture' },
 ]
 
-export function TechMarquee() {
+interface TechMarqueeProps {
+  skills?: string[]
+}
+
+export function TechMarquee({ skills }: TechMarqueeProps = {}) {
+  const items: TechItem[] =
+    skills && skills.length > 0
+      ? skills.map((name) => ({
+          name,
+          category: categoryMap[name.toLowerCase().trim()] || 'Technology',
+        }))
+      : defaultTechnologies
   return (
     <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-6 sm:py-8 overflow-hidden">
       {/* Subtle Container with soft fade edges */}
@@ -33,7 +65,7 @@ export function TechMarquee() {
         <div className="flex w-fit animate-marquee hover:[animation-play-state:paused]">
           {/* First loop */}
           <div className="flex shrink-0 items-center gap-10 sm:gap-16 pr-10 sm:pr-16">
-            {technologies.map((tech, index) => (
+            {items.map((tech, index) => (
               <div
                 key={`t1-${index}`}
                 className="flex items-center gap-2.5 text-zinc-400 hover:text-zinc-900 transition-colors cursor-default select-none group"
@@ -51,7 +83,7 @@ export function TechMarquee() {
 
           {/* Duplicate loop for infinite illusion */}
           <div className="flex shrink-0 items-center gap-10 sm:gap-16 pr-10 sm:pr-16" aria-hidden="true">
-            {technologies.map((tech, index) => (
+            {items.map((tech, index) => (
               <div
                 key={`t2-${index}`}
                 className="flex items-center gap-2.5 text-zinc-400 hover:text-zinc-900 transition-colors cursor-default select-none group"

@@ -1,0 +1,187 @@
+.editor {
+  --editor-border: var(--card-border-color, #3f3f46);
+  --editor-muted: var(--card-muted-fg-color, #a1a1aa);
+  --editor-accent: var(--card-link-fg-color, #818cf8);
+  --editor-hover: color-mix(in srgb, currentColor 8%, transparent);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  background: var(--card-bg-color, transparent);
+  color: var(--card-fg-color, inherit);
+}
+
+.header,
+.toolbar,
+.contextBar,
+.importNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--editor-border);
+}
+
+.header {
+  justify-content: space-between;
+  padding-block: 10px;
+}
+
+.modes,
+.toolGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.modes {
+  padding: 2px;
+  border: 1px solid var(--editor-border);
+  border-radius: 7px;
+}
+
+.header button,
+.contextBar button,
+.importNotice button,
+.toolbar select,
+.tool {
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.editor button:focus-visible,
+.editor select:focus-visible,
+.contextBar input:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 1px;
+}
+
+.editor button:hover:not(:disabled),
+.editor button[aria-pressed='true'],
+.editor button.active {
+  background: var(--editor-hover);
+}
+
+.editor button[aria-pressed='true'],
+.editor button.active {
+  color: var(--editor-accent);
+}
+
+.editor button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.toolbar select {
+  min-width: 106px;
+  border-color: var(--editor-border);
+  background: var(--card-bg-color, Field);
+}
+
+.toolGroup {
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--editor-border);
+}
+
+.tool {
+  display: grid;
+  min-width: 32px;
+  padding: 4px;
+  place-items: center;
+}
+
+.contextBar input {
+  min-width: 150px;
+  flex: 1;
+  border: 1px solid var(--editor-border);
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.contextBar input[aria-invalid='true'] {
+  border-color: var(--card-critical-fg-color, #dc2626);
+}
+
+.importNotice,
+.notice {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--editor-muted);
+}
+
+.importNotice span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.importNotice button,
+.contextBar button {
+  border-color: var(--editor-border);
+}
+
+.source {
+  padding: 12px;
+}
+
+.source textarea {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.visual :global(.tiptap) {
+  min-height: 320px;
+  padding: 20px clamp(12px, 4vw, 28px);
+  outline: none;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.visual :global(.tiptap):focus-visible {
+  box-shadow: inset 0 0 0 1px var(--editor-accent);
+}
+
+.visual :global(.tiptap) > * + * {
+  margin-top: 0.85em;
+}
+
+.visual :global(.tiptap) :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.visual h1 { font-size: 1.85em; }
+.visual h2 { font-size: 1.5em; }
+.visual h3 { font-size: 1.25em; }
+.visual ul { list-style: disc; }
+.visual ol { list-style: decimal; }
+.visual :is(ul, ol) { padding-inline-start: 1.55em; }
+.visual blockquote { border-inline-start: 3px solid var(--editor-border); padding-inline-start: 1em; }
+.visual a { color: var(--editor-accent); text-decoration: underline; }
+.visual hr { border-color: var(--editor-border); }
+
+.visual :is(code, pre) {
+  border-radius: 5px;
+  background: var(--editor-hover);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.visual code { padding: 0.12em 0.28em; }
+.visual pre { padding: 12px; overflow-x: auto; white-space: pre; }
+.visual pre code { background: transparent; padding: 0; font-size: inherit; }
+.visual :global(.tableWrapper) { overflow-x: auto; }
+.visual table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.visual :is(th, td) { border: 1px solid var(--editor-border); vertical-align: top; padding: 6px 10px; }
+.visual th { background: var(--editor-hover); font-weight: 650; text-align: left; }
+.visual :global(.selectedCell) { background: color-mix(in srgb, var(--editor-accent) 18%, transparent); }

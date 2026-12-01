@@ -428,6 +428,7 @@ export async function getPostBySlug(slug: string): Promise<PostItem | undefined>
       tags: Array.isArray(item.tags) ? item.tags : fallbackPost?.tags || [],
       featured: typeof item.featured === 'boolean' ? item.featured : fallbackPost?.featured || false,
       imageUrl: resolvedImg || fallbackPost?.imageUrl,
+      imageAlt: typeof item.mainImage?.alt === 'string' ? item.mainImage.alt : fallbackPost?.imageAlt,
       content: item.content || fallbackPost?.content || '',
     }
   } catch (error) {

@@ -65,6 +65,7 @@ export interface PostItem {
   tags: string[]
   featured?: boolean
   imageUrl?: string
+  imageAlt?: string
   content: string
 }
 

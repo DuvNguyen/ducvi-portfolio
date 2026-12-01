@@ -6,12 +6,12 @@ import {
   ArrowLeft,
   Calendar,
   Clock,
-  Share2,
   ArrowUpRight,
   FileText,
-  Sparkles,
 } from 'lucide-react'
 import { getPosts, getPostBySlug, getProfile } from '@/lib/data'
+import { getArticleHeadings } from '@/lib/article-headings'
+import { ArticleTableOfContents } from '@/components/ArticleTableOfContents'
 import { MarkdownRenderer } from '@/components/MarkdownRenderer'
 import { MinimalFooter } from '@/components/MinimalFooter'
 
@@ -50,6 +50,7 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
       authors: ['Vi Nguyen'],
       tags: post.tags,
+      images: post.imageUrl ? [{ url: post.imageUrl, alt: post.imageAlt ?? post.title }] : undefined,
     },
   }
 }
@@ -66,7 +67,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound()
   }
 
-  const otherPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 2)
+  const currentTags = new Set(post.tags.map((tag) => tag.toLowerCase()))
+  const relatedPosts = allPosts.filter((item) => item.slug !== post.slug)
+    .map((item) => ({ item, sharedTags: item.tags.filter((tag) => currentTags.has(tag.toLowerCase())).length }))
+    .sort((first, second) => second.sharedTags - first.sharedTags)
+    .slice(0, 3)
+    .map(({ item }) => item)
+  const headings = getArticleHeadings(post.content)
+  const hasContents = headings.length > 0
+  const hasRelatedPosts = relatedPosts.length > 0
+  const articleColumns = hasContents
+    ? `xl:grid-cols-[224px_minmax(0,1fr)] ${hasRelatedPosts ? '2xl:grid-cols-[224px_minmax(0,1fr)_256px]' : ''}`
+    : hasRelatedPosts ? 'xl:grid-cols-[minmax(0,1fr)_256px]' : ''
+  const coverSizes = hasContents
+    ? '(min-width: 1568px) 1504px, (min-width: 1536px) calc(100vw - 64px), (min-width: 1320px) 1256px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)'
+    : '(min-width: 1320px) 1256px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)'
 
   const formattedDate = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString('en-US', {
@@ -78,7 +93,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="flex flex-col min-h-screen bg-canvas text-zinc-950">
-      <main className="flex-1 w-full max-w-[860px] mx-auto px-4 sm:px-6 md:px-8 pt-8 sm:pt-12 pb-20">
+      <main className={`mx-auto w-full max-w-[1320px] flex-1 px-4 pb-20 pt-8 sm:px-6 sm:pt-12 md:px-8 ${hasContents ? '2xl:max-w-[1568px]' : ''}`}>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between gap-4 mb-8">
           <Link
@@ -97,8 +112,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
         </div>
 
-        {/* Article Header Card */}
-        <header className="bg-white rounded-[28px] sm:rounded-[36px] border border-black/[0.06] p-6 sm:p-10 md:p-12 shadow-2xs mb-8 sm:mb-10">
+        {post.imageUrl && (
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-200 sm:aspect-[3/1]">
+            <Image
+              src={post.imageUrl}
+              alt={post.imageAlt ?? ''}
+              fill
+              preload
+              sizes={coverSizes}
+              className="object-cover"
+            />
+          </div>
+        )}
+
+        <header className={`relative mb-6 rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-2xs sm:p-9 ${
+          post.imageUrl ? 'mt-3 sm:-mt-12 sm:mr-16' : ''
+        } ${hasContents ? 'xl:ml-[248px] xl:mr-0' : ''} ${
+          hasRelatedPosts ? (hasContents ? '2xl:mr-[280px]' : post.imageUrl ? 'xl:mr-[280px]' : '') : ''
+        }`}>
           {/* Tags */}
           <div className="flex items-center gap-2 flex-wrap mb-4">
             {post.tags?.map((tag, i) => (
@@ -117,7 +148,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </h1>
 
           {/* Excerpt */}
-          <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
+          <p className="mt-4 max-w-4xl text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
             {post.excerpt}
           </p>
 
@@ -155,84 +186,92 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </header>
 
-        {/* Article Body */}
-        <article className="bg-white rounded-[28px] sm:rounded-[36px] border border-black/[0.06] p-6 sm:p-10 md:p-12 shadow-2xs mb-12">
-          <MarkdownRenderer content={post.content} />
-        </article>
+        <div className={`grid items-start gap-6 ${articleColumns}`}>
+          {hasContents && <ArticleTableOfContents sections={headings.map(({ id, title }) => ({ id, title }))} />}
+          <div className="min-w-0">
+            {/* Article Body */}
+            <article className="mb-6 min-w-0 rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-2xs sm:p-9">
+              <MarkdownRenderer content={post.content} headings={headings} />
+            </article>
 
-        {/* Author Bio */}
-        <section className="bg-gradient-to-br from-white to-zinc-50 rounded-[28px] sm:rounded-[32px] border border-zinc-200/80 p-6 sm:p-8 md:p-10 shadow-2xs mb-12">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-zinc-200 shadow-sm shrink-0">
-              <Image
-                src="/assets/png/avatar.png"
-                alt={profile.name || 'Vi Nguyen'}
-                fill
-                sizes="80px"
-                className="object-cover"
-              />
-            </div>
+            {/* Author Bio */}
+            <section className="bg-gradient-to-br from-white to-zinc-50 rounded-[28px] sm:rounded-[32px] border border-zinc-200/80 p-6 sm:p-8 md:p-10 shadow-2xs mb-12">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-zinc-200 shadow-sm shrink-0">
+                  <Image
+                    src="/assets/png/avatar.png"
+                    alt={profile.name || 'Vi Nguyen'}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
 
-            <div className="flex-1 space-y-1.5">
-              <h3 className="text-lg font-bold text-zinc-950">{profile.name || 'Vi Nguyen'}</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal">
-                {profile.heroBio}
-              </p>
-            </div>
-          </div>
+                <div className="flex-1 space-y-1.5">
+                  <h3 className="text-lg font-bold text-zinc-950">{profile.name || 'Vi Nguyen'}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal">
+                    {profile.heroBio}
+                  </p>
+                </div>
+              </div>
 
-          <div className="mt-6 pt-5 border-t border-zinc-200/80 flex items-center justify-end gap-2.5 flex-wrap">
-            <a
-              href={profile.cvUrl || '/assets/cv.pdf'}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors shadow-2xs"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              CV
-            </a>
-            <a
-              href={`mailto:${profile.email}?subject=Regarding%20Article:%20${encodeURIComponent(post.title)}`}
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-xs font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
-            >
-              Contact
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-            </a>
-          </div>
-        </section>
-
-        {/* Other Articles Recommendation */}
-        {otherPosts.length > 0 && (
-          <section>
-            <h2 className="text-xl font-bold tracking-tight text-zinc-950 mb-5">
-              More Engineering Articles
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {otherPosts.map((other) => (
-                <Link
-                  key={other.slug}
-                  href={`/blog/${other.slug}`}
-                  className="group bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-2xs hover:shadow-md hover:border-zinc-300 transition-all flex flex-col justify-between"
+              <div className="mt-6 pt-5 border-t border-zinc-200/80 flex items-center justify-end gap-2.5 flex-wrap">
+                <a
+                  href={profile.cvUrl || '/assets/cv.pdf'}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors shadow-2xs"
                 >
-                  <div>
-                    <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
-                      {other.readingTime || '5 min read'}
-                    </span>
-                    <h3 className="mt-1 text-sm sm:text-base font-bold text-zinc-950 group-hover:text-zinc-700 transition-colors line-clamp-2">
-                      {other.title}
-                    </h3>
-                    <p className="mt-2 text-xs text-zinc-600 line-clamp-2">
-                      {other.excerpt}
-                    </p>
-                  </div>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-zinc-900 group-hover:text-zinc-600">
-                    Read Article <ArrowUpRight className="w-3 h-3" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+                  <FileText className="w-3.5 h-3.5" />
+                  CV
+                </a>
+                <a
+                  href={`mailto:${profile.email}?subject=Regarding%20Article:%20${encodeURIComponent(post.title)}`}
+                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-xs font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
+                >
+                  Contact
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+                </a>
+              </div>
+            </section>
+          </div>
+
+          {hasRelatedPosts && (
+            <aside aria-labelledby="related-posts" className={`min-w-0 border-t border-zinc-300/70 pt-6 ${hasContents
+              ? 'xl:col-start-2 2xl:col-start-3 2xl:row-start-1 2xl:border-l 2xl:border-t-0 2xl:pl-6 2xl:pt-2'
+              : 'xl:border-l xl:border-t-0 xl:pl-6 xl:pt-2'}`}>
+              <h2 id="related-posts" className="mb-5 text-sm font-semibold text-zinc-950">
+                Related articles
+              </h2>
+              <ul className={`grid gap-5 sm:grid-cols-2 ${hasContents ? '2xl:grid-cols-1' : 'xl:grid-cols-1'}`}>
+                {relatedPosts.map((related) => (
+                  <li key={related.slug} className="min-w-0 border-b border-zinc-300/70 pb-5 last:border-b-0">
+                    <Link href={`/blog/${related.slug}`} className="group block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                      {related.imageUrl && (
+                        <div className="relative mb-3 aspect-[16/10] overflow-hidden rounded-lg bg-zinc-200">
+                          <Image
+                            src={related.imageUrl}
+                            alt=""
+                            fill
+                            sizes={`(min-width: ${hasContents ? 1536 : 1280}px) 232px, (min-width: 640px) 50vw, calc(100vw - 32px)`}
+                            className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+                          />
+                        </div>
+                      )}
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-semibold leading-snug text-zinc-950 group-hover:underline group-hover:underline-offset-4">
+                          {related.title}
+                        </h3>
+                        <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-zinc-500" aria-hidden="true" />
+                      </div>
+                      <p className="mt-1.5 text-xs text-zinc-600">{related.readingTime}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </div>
       </main>
 
       <MinimalFooter profile={profile} />

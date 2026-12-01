@@ -1,4 +1,5 @@
-import { defineArrayMember, defineField, defineType } from 'sanity'
+import { defineField, defineType } from 'sanity'
+import { ArticleContentInput } from '../components/ArticleContentInput'
 
 export default defineType({
   name: 'post',
@@ -62,14 +63,14 @@ export default defineType({
       options: {
         hotspot: true,
       },
+      fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string' })],
     }),
     defineField({
       name: 'content',
-      title: 'Article Content (Markdown)',
+      title: 'Article Content',
       type: 'text',
-      rows: 25,
-      description:
-        'Full Markdown content for the article including headings, code snippets, bullet points, and tables.',
+      rows: 20,
+      components: { input: ArticleContentInput },
     }),
   ],
   preview: {

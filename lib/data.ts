@@ -308,6 +308,9 @@ export async function getProfile(): Promise<ProfileData> {
       availability: data.availability || defaultProfile.availability,
       heroHeadline: data.heroHeadline || defaultProfile.heroHeadline,
       heroBio: data.heroBio || defaultProfile.heroBio,
+      portraitGreeting:
+        (typeof data.portraitGreeting === 'string' && data.portraitGreeting.trim()) ||
+        defaultProfile.portraitGreeting,
       capabilitiesHeading: data.capabilitiesHeading || defaultProfile.capabilitiesHeading,
       capabilities: normalizeCapabilities(data.capabilities),
       aboutSubtitle: data.aboutSubtitle || defaultProfile.aboutSubtitle,

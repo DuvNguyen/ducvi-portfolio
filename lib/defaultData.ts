@@ -95,6 +95,7 @@ export interface ProfileData {
   availability?: string
   heroHeadline?: string
   heroBio: string
+  portraitGreeting: string
   aboutSubtitle: string
   aboutParagraphs: string[]
   skills: SkillItem[]
@@ -120,6 +121,7 @@ export const defaultProfile: ProfileData = {
   heroHeadline: 'Building RESTful APIs, maintainable backends, and distributed systems.',
   heroBio:
     'Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and distributed architectures. Focused on clean system design, sub-millisecond Redis caching, event-driven pipelines, and shipping reliable applications.',
+  portraitGreeting: 'hi! Do you need anything from me? scroll below for more.',
   aboutSubtitle:
     'Backend-focused software engineer specializing in distributed architectures, clean API contracts, and practical AI integrations.',
   aboutParagraphs: [

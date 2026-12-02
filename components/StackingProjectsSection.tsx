@@ -58,6 +58,7 @@ function DesktopStackingCard({ project, index, total }: DesktopCardProps) {
       }}
     >
       <div
+        data-project-ripple
         className="stacking-card-content w-full min-h-[480px] flex flex-col justify-between bg-white rounded-[36px] border border-zinc-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.03),0_20px_45px_-10px_rgba(0,0,0,0.10)] p-8 lg:p-10 overflow-hidden"
         style={{
           ['--x-desktop' as any]: `${xOffsetDesktop}px`,
@@ -248,7 +249,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
                 isCurrent ? 'cursor-grab active:cursor-grabbing' : ''
               }`}
             >
-              <div className="flex flex-col justify-between bg-white rounded-3xl border border-zinc-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.03),0_20px_45px_-10px_rgba(0,0,0,0.12)] p-5 overflow-hidden">
+              <div data-project-ripple className="flex flex-col justify-between bg-white rounded-3xl border border-zinc-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.03),0_20px_45px_-10px_rgba(0,0,0,0.12)] p-5 overflow-hidden">
                 {/* Header Info Row */}
                 <div className="flex items-center justify-between gap-2 mb-2.5">
                   <span className="text-xs font-mono font-semibold text-zinc-500 tracking-wider">

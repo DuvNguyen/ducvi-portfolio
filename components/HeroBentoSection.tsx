@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { ProfileData } from '@/lib/defaultData'
 import {
@@ -15,8 +15,51 @@ interface HeroBentoSectionProps {
   profile: ProfileData
 }
 
+function TypingGreeting({ greeting, onComplete }: { greeting: string; onComplete: () => void }) {
+  const [characterCount, setCharacterCount] = useState(0)
+  const [isDissolving, setIsDissolving] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+  const characters = useMemo(() => (
+    typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter().segment(greeting), ({ segment }) => segment)
+      : Array.from(greeting)
+  ), [greeting])
+  const isTyping = !prefersReducedMotion && characterCount < characters.length
+  const visibleText = isTyping ? characters.slice(0, characterCount).join('') : greeting
+
+  useEffect(() => {
+    const timer = isTyping
+      ? window.setTimeout(() => setCharacterCount(characterCount + 1), 28)
+      : window.setTimeout(() => {
+          if (prefersReducedMotion) onComplete()
+          else setIsDissolving(true)
+        }, 3000)
+    return () => window.clearTimeout(timer)
+  }, [characterCount, isTyping, onComplete, prefersReducedMotion])
+
+  return (
+    <>
+      <span className="sr-only">{greeting}</span>
+      <div
+        aria-hidden="true"
+        className="relative break-words text-center font-mono text-xs leading-relaxed text-zinc-800 sm:text-sm"
+      >
+        <span className="invisible">{greeting}</span>
+        <span
+          className={`absolute inset-0 whitespace-pre-wrap ${isDissolving ? 'animate-[portrait-greeting-dissolve_360ms_ease-out_forwards]' : ''}`}
+          onAnimationEnd={onComplete}
+        >
+          {visibleText}
+        </span>
+      </div>
+    </>
+  )
+}
+
 export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
   const [copied, setCopied] = useState(false)
+  const [greetingRun, setGreetingRun] = useState<number | null>(null)
+  const hideGreeting = useCallback(() => setGreetingRun(null), [])
   const displayEmail = profile.email || 'contact@vinguyen.id.vn'
 
   const handleCopyEmail = () => {
@@ -134,18 +177,33 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
 
         {/* Center Hero Content */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto py-2 sm:py-4">
-          {/* Avatar: Clean, unobstructed headshot */}
           <motion.div variants={itemVariants} className="relative mb-5 sm:mb-7">
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-zinc-200/90 shadow-md bg-zinc-100 ring-4 ring-black/[0.02]">
+            <div
+              id="portrait-greeting"
+              aria-live="polite"
+              className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 w-56 -translate-x-1/2 sm:w-72"
+            >
+              {greetingRun !== null && (
+                <TypingGreeting key={greetingRun} greeting={profile.portraitGreeting} onComplete={hideGreeting} />
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label={`Greeting from ${profile.name || 'Vi Nguyen'}`}
+              aria-expanded={greetingRun !== null}
+              aria-controls="portrait-greeting"
+              onClick={() => setGreetingRun((run) => (run ?? 0) + 1)}
+              className="relative block size-24 cursor-pointer overflow-hidden rounded-full border-2 border-zinc-200/90 bg-zinc-100 shadow-md ring-4 ring-black/[0.02] transition-colors hover:border-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900 sm:size-28"
+            >
               <Image
                 src="/assets/png/avatar.png"
-                alt={profile.name || 'Vi Nguyen'}
+                alt=""
                 fill
-                sizes="(max-width: 768px) 96px, 112px"
+                sizes="(min-width: 640px) 112px, 96px"
                 className="object-cover"
                 priority
               />
-            </div>
+            </button>
           </motion.div>
 
           {/* Clean, Bold Hero Heading */}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { Header } from '@/components/Header'
+import { PointerRipple } from '@/components/PointerRipple'
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider'
 import './globals.css'
 import '@/sass/main.scss'
@@ -224,6 +225,7 @@ export default function RootLayout({
           <Header />
           <main>{children}</main>
         </SmoothScrollProvider>
+        <PointerRipple />
       </body>
     </html>
   )

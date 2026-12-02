@@ -55,6 +55,13 @@ export default defineType({
         'Final-year Information Technology student skilled in fullstack web development. I enjoy building clean, functional applications using modern frameworks and always eager to learn and improve with every project.',
     }),
     defineField({
+      name: 'portraitGreeting',
+      title: 'Portrait Greeting',
+      type: 'string',
+      description: 'Shown above your portrait when a visitor clicks it. Leave blank to use the default greeting.',
+      validation: (Rule) => Rule.max(100),
+    }),
+    defineField({
       name: 'capabilitiesHeading',
       title: 'Capabilities Section Heading',
       type: 'string',

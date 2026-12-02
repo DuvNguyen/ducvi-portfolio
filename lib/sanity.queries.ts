@@ -81,6 +81,7 @@ export const profileQuery = `*[_type == "profile"][0] {
   headline,
   heroHeadline,
   heroBio,
+  portraitGreeting,
   capabilitiesHeading,
   capabilities[] {
     title,

@@ -1,8 +1,6 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Calendar, Clock, BookOpen } from 'lucide-react'
+import { ArrowUpRight, BookOpen } from 'lucide-react'
+import { BlogPostCard } from './BlogPostCard'
 import type { PostItem } from '@/lib/defaultData'
 
 interface HomeBlogSectionProps {
@@ -11,9 +9,6 @@ interface HomeBlogSectionProps {
 
 export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
   if (!posts || posts.length === 0) return null
-
-  // Take the top 3 posts
-  const displayPosts = posts.slice(0, 3)
 
   return (
     <section className="w-full py-8 sm:py-12 md:py-16 px-3.5 sm:px-6 md:px-8 max-w-[1200px] mx-auto">
@@ -42,68 +37,15 @@ export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
           </Link>
         </div>
 
-        {/* 3-Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {displayPosts.map((post) => {
-            const formattedDate = post.publishedAt
-              ? new Date(post.publishedAt).toLocaleDateString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })
-              : 'Recent'
-
-            return (
-              <article
-                key={post._id || post.slug}
-                className="group flex flex-col justify-between bg-zinc-50/70 rounded-2xl sm:rounded-3xl border border-black/[0.04] p-5 sm:p-6 hover:bg-white hover:border-zinc-300 hover:shadow-sm transition-all duration-200"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-zinc-500 mb-3">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500">
-                      <Calendar className="w-3 h-3 text-zinc-400" />
-                      {formattedDate}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-white px-2 py-0.5 rounded-full border border-zinc-200/60 text-zinc-600">
-                      <Clock className="w-3 h-3 text-zinc-400" />
-                      {post.readingTime || '5 min read'}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950 group-hover:text-zinc-700 transition-colors line-clamp-2 leading-snug">
-                    <Link href={`/blog/${post.slug}`}>
-                      {post.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-2.5 text-xs sm:text-sm text-zinc-600 line-clamp-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-zinc-200/60 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    {post.tags?.slice(0, 2).map((tag, i) => (
-                      <span
-                        key={i}
-                        className="px-2 py-0.5 rounded bg-white border border-zinc-200/70 text-[10px] font-medium text-zinc-600"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 group-hover:text-zinc-600 transition-colors"
-                  >
-                    Read
-                    <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </Link>
-                </div>
-              </article>
-            )
-          })}
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {posts.slice(0, 3).map((post) => (
+            <BlogPostCard
+              key={post._id || post.slug}
+              post={post}
+              heading="h3"
+              imageSizes="(min-width: 1200px) 325px, (min-width: 1024px) calc((100vw - 226px) / 3), (min-width: 768px) calc((100vw - 202px) / 2), (min-width: 640px) calc(100vw - 130px), calc(100vw - 70px)"
+            />
+          ))}
         </div>
       </div>
     </section>

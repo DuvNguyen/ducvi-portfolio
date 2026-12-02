@@ -1,9 +1,10 @@
 'use client'
 
 import React, { useState, useMemo } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Clock, Calendar, Tag, Search, BookOpen } from 'lucide-react'
+import { ArrowUpRight, Clock, Calendar, Search, BookOpen } from 'lucide-react'
 import type { PostItem } from '@/lib/defaultData'
 
 interface BlogListClientProps {
@@ -112,61 +113,75 @@ export function BlogListClient({ posts }: BlogListClientProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className="group flex flex-col justify-between bg-white rounded-3xl border border-zinc-200/90 p-6 sm:p-7 shadow-2xs hover:shadow-md hover:border-zinc-300 transition-all duration-200"
+                  className="group flex min-w-0 overflow-hidden rounded-3xl border border-zinc-200/90 bg-white shadow-2xs transition-shadow duration-200 hover:border-zinc-300 hover:shadow-md"
                 >
-                  <div>
-                    {/* Meta Header */}
-                    <div className="flex items-center justify-between text-xs text-zinc-500 mb-4">
-                      <span className="inline-flex items-center gap-1.5 font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-zinc-400" />
-                        {formattedDate}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-medium bg-zinc-100 px-2 py-0.5 rounded-full">
-                        <Clock className="w-3 h-3 text-zinc-400" />
-                        {post.readingTime || '5 min read'}
-                      </span>
-                    </div>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    aria-label={post.title}
+                    className="flex min-w-0 flex-1 flex-col rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-950"
+                  >
+                    {post.imageUrl && (
+                      <div className="relative aspect-[16/9] overflow-hidden border-b border-zinc-100 bg-zinc-100">
+                        <Image
+                          src={post.imageUrl}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1200px) 358px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc((100vw - 96px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                          className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        {/* Meta Header */}
+                        <div className="flex items-center justify-between text-xs text-zinc-500 mb-4">
+                          <span className="inline-flex items-center gap-1.5 font-medium">
+                            <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+                            {formattedDate}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-medium bg-zinc-100 px-2 py-0.5 rounded-full">
+                            <Clock className="w-3 h-3 text-zinc-400" />
+                            {post.readingTime || '5 min read'}
+                          </span>
+                        </div>
 
-                    {/* Title */}
-                    <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 group-hover:text-zinc-700 transition-colors line-clamp-2 leading-snug">
-                      <Link href={`/blog/${post.slug}`}>
-                        {post.title}
-                      </Link>
-                    </h2>
+                        {/* Title */}
+                        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 group-hover:text-zinc-700 transition-colors line-clamp-2 leading-snug">
+                          {post.title}
+                        </h2>
 
-                    {/* Excerpt */}
-                    <p className="mt-3 text-sm text-zinc-600 line-clamp-3 leading-relaxed font-normal">
-                      {post.excerpt}
-                    </p>
-                  </div>
+                        {/* Excerpt */}
+                        <p className="mt-3 text-sm text-zinc-600 line-clamp-3 leading-relaxed font-normal">
+                          {post.excerpt}
+                        </p>
+                      </div>
 
-                  <div className="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between">
-                    {/* Tags */}
-                    <div className="flex items-center gap-1.5 flex-wrap max-w-[70%]">
-                      {post.tags?.slice(0, 2).map((tag, i) => (
-                        <span
-                          key={i}
-                          className="px-2 py-0.5 rounded-md bg-zinc-50 border border-zinc-200/70 text-[11px] font-medium text-zinc-600"
-                        >
-                          {tag}
+                      <div className="mt-6 pt-5 border-t border-zinc-100 flex items-center justify-between">
+                        {/* Tags */}
+                        <div className="flex items-center gap-1.5 flex-wrap max-w-[70%]">
+                          {post.tags?.slice(0, 2).map((tag, i) => (
+                            <span
+                              key={i}
+                              className="px-2 py-0.5 rounded-md bg-zinc-50 border border-zinc-200/70 text-[11px] font-medium text-zinc-600"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                          {(post.tags?.length || 0) > 2 && (
+                            <span className="text-[11px] text-zinc-400 font-medium">
+                              +{(post.tags?.length || 0) - 2}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Read label */}
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 transition-colors group-hover:text-zinc-600" aria-hidden="true">
+                          Read
+                          <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </span>
-                      ))}
-                      {(post.tags?.length || 0) > 2 && (
-                        <span className="text-[11px] text-zinc-400 font-medium">
-                          +{(post.tags?.length || 0) - 2}
-                        </span>
-                      )}
+                      </div>
                     </div>
-
-                    {/* Link */}
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 group-hover:text-zinc-600 transition-colors"
-                    >
-                      Read
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </Link>
-                  </div>
+                  </Link>
                 </motion.article>
               )
             })}

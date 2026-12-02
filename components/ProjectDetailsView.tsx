@@ -21,6 +21,7 @@ import {
   BookOpen,
   Sparkles,
 } from 'lucide-react'
+import { CareFlowRequestWalkthrough } from './CareFlowRequestWalkthrough'
 import type { ProjectItem } from '@/lib/defaultData'
 import { pillButtonVariants } from '@/lib/motion'
 
@@ -468,6 +469,8 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
               </div>
             </div>
           )}
+
+          {project.slug === 'careflow' && <CareFlowRequestWalkthrough />}
 
           {/* CHAPTER 03: TECHNICAL CHALLENGES & TRADE-OFFS */}
           {project.challenges && project.challenges.length > 0 && (

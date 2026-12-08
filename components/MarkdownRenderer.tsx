@@ -1,4 +1,5 @@
 import Markdown, { type Components } from 'react-markdown'
+import rehypeHighlight from 'rehype-highlight'
 import rehypeRaw from 'rehype-raw'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
@@ -9,6 +10,8 @@ const sanitizeSchema = {
   ...defaultSchema,
   tagNames: [...(defaultSchema.tagNames ?? []), 'u'],
 }
+
+const highlightOptions = { plainText: ['text', 'txt', 'plaintext'] }
 
 const components: Components = {
   a({ node: _node, href, ...props }) {
@@ -22,8 +25,7 @@ const components: Components = {
     const language = Array.isArray(classes)
       ? classes.find((name): name is string => typeof name === 'string' && name.startsWith('language-'))?.slice(9)
       : undefined
-    const body = code.children.map((child) => child.type === 'text' ? child.value : '').join('')
-    return <ArticleCodeBlock code={body.replace(/\n$/, '')} language={language ?? ''} />
+    return <ArticleCodeBlock language={language ?? ''}>{children}</ArticleCodeBlock>
   },
   table({ children }) {
     return (
@@ -41,7 +43,7 @@ export function MarkdownRenderer({ content, headings }: { content: string; headi
     <div className="markdown-body max-w-none">
       <Markdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, [rehypeSanitize, sanitizeSchema]]}
+        rehypePlugins={[rehypeRaw, [rehypeSanitize, sanitizeSchema], [rehypeHighlight, highlightOptions]]}
         components={{
           ...components,
           h2({ node, ...props }) {

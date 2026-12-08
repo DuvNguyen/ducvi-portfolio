@@ -123,6 +123,13 @@ html.lenis body {
   .markdown-body strong { @apply font-semibold text-zinc-900; }
   .markdown-body blockquote { @apply my-4 border-l-4 border-zinc-900 bg-zinc-50 py-1 pl-4 italic; }
   .markdown-body :not(pre) > code { @apply rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] font-medium text-zinc-800 [overflow-wrap:anywhere]; }
+  .markdown-body pre > code.hljs .hljs-comment { color: #a1a1aa; }
+  .markdown-body pre > code.hljs :is(.hljs-keyword, .hljs-selector-tag) { color: #e4b7ff; }
+  .markdown-body pre > code.hljs :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: #a8dfad; }
+  .markdown-body pre > code.hljs :is(.hljs-number, .hljs-literal, .hljs-symbol) { color: #ffd19c; }
+  .markdown-body pre > code.hljs :is(.hljs-title, .hljs-section, .hljs-tag) { color: #a6cbff; }
+  .markdown-body pre > code.hljs :is(.hljs-built_in, .hljs-type, .hljs-attr, .hljs-attribute, .hljs-property) { color: #a1e4df; }
+  .markdown-body pre > code.hljs :is(.hljs-meta, .hljs-variable, .hljs-deletion) { color: #ffaeb9; }
   .markdown-body thead { @apply border-b border-zinc-200 bg-zinc-50; }
   .markdown-body tbody { @apply divide-y divide-zinc-200; }
   .markdown-body :is(th, td) { @apply px-4 py-3; }

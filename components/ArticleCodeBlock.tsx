@@ -1,17 +1,20 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Copy } from 'lucide-react'
 
-export function ArticleCodeBlock({ code, language }: { code: string; language: string }) {
+export function ArticleCodeBlock({ children, language }: { children: ReactNode; language: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle')
+  const pre = useRef<HTMLPreElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copyCode() {
+    const code = pre.current?.textContent
+    if (code == null) return
     clearTimeout(timer.current)
     try {
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(code.replace(/\n$/, ''))
       setStatus('copied')
     } catch {
       setStatus('error')
@@ -33,7 +36,7 @@ export function ArticleCodeBlock({ code, language }: { code: string; language: s
           <span aria-live="polite">{status === 'error' ? 'Copy failed' : status === 'copied' ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 text-xs leading-relaxed sm:text-sm"><code>{code}</code></pre>
+      <pre ref={pre} className="overflow-x-auto p-4 text-xs leading-relaxed sm:text-sm">{children}</pre>
     </div>
   )
 }

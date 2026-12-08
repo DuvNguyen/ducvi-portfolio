@@ -35,6 +35,9 @@ export interface ProjectItem {
   slug: string
   order: number
   subtitle: string
+  subtitleVi?: string
+  caseStudyVi?: string
+  hasVietnameseCaseStudy?: boolean
   role?: string
   statusBadge?: string
   stats?: CaseStudyStat[]
@@ -67,6 +70,8 @@ export interface PostItem {
   imageUrl?: string
   imageAlt?: string
   content: string
+  locale?: 'en' | 'vi'
+  translationSlug?: string
 }
 
 export interface CapabilityItem {

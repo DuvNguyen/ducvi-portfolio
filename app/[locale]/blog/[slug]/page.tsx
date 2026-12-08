@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
+import { alternates, requireLocale } from '@/i18n/metadata'
+import { localePath } from '@/i18n/routing'
 import {
   ArrowLeft,
   Calendar,
@@ -12,27 +15,28 @@ import {
 import { getPosts, getPostBySlug, getProfile } from '@/lib/data'
 import { getArticleHeadings } from '@/lib/article-headings'
 import { ArticleTableOfContents } from '@/components/ArticleTableOfContents'
+import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { MarkdownRenderer } from '@/components/MarkdownRenderer'
 import { MinimalFooter } from '@/components/MinimalFooter'
 
 export const revalidate = 60
 
 interface BlogPostPageProps {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string; locale: string }>
 }
 
-export async function generateStaticParams() {
-  const posts = await getPosts()
-  return posts.map((post) => ({
-    slug: post.slug,
-  }))
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const locale = requireLocale(params.locale)
+  const posts = await getPosts(locale)
+  return posts.filter((post) => (post.locale ?? 'en') === locale).map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params
-  const post = await getPostBySlug(slug)
+  const { slug, locale: requested } = await params
+  const locale = requireLocale(requested)
+  const post = await getPostBySlug(slug, locale)
 
   if (!post) {
     return {
@@ -40,13 +44,20 @@ export async function generateMetadata({
     }
   }
 
+  const path = `/blog/${slug}`
+  const translation = post.translationSlug
+    ? localePath(`/blog/${post.translationSlug}`, locale === 'en' ? 'vi' : 'en')
+    : undefined
   return {
     title: `${post.title} | Vi Nguyen`,
+    alternates: alternates(path, locale, translation),
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: 'article',
+      url: localePath(path, locale),
+      locale: locale === 'vi' ? 'vi_VN' : 'en_US',
       publishedTime: post.publishedAt,
       authors: ['Vi Nguyen'],
       tags: post.tags,
@@ -56,19 +67,25 @@ export async function generateMetadata({
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const { slug } = await params
-  const [post, allPosts, profile] = await Promise.all([
-    getPostBySlug(slug),
-    getPosts(),
-    getProfile(),
+  const { slug, locale: requested } = await params
+  const locale = requireLocale(requested)
+  const [post, allPosts, profile, t] = await Promise.all([
+    getPostBySlug(slug, locale),
+    getPosts(locale),
+    getProfile(locale),
+    getTranslations({ locale, namespace: 'Blog' }),
   ])
 
   if (!post) {
+    if (locale === 'vi') {
+      const english = await getPostBySlug(slug)
+      if (english) redirect(english.translationSlug ? `/vi/blog/${english.translationSlug}` : `/blog/${slug}`)
+    }
     notFound()
   }
 
   const currentTags = new Set(post.tags.map((tag) => tag.toLowerCase()))
-  const relatedPosts = allPosts.filter((item) => item.slug !== post.slug)
+  const relatedPosts = allPosts.filter((item) => item._id !== post._id)
     .map((item) => ({ item, sharedTags: item.tags.filter((tag) => currentTags.has(tag.toLowerCase())).length }))
     .sort((first, second) => second.sharedTags - first.sharedTags)
     .slice(0, 3)
@@ -84,12 +101,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     : '(min-width: 1320px) 1256px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)'
 
   const formattedDate = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString('en-US', {
+    ? new Date(post.publishedAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US', {
         month: 'long',
         day: 'numeric',
         year: 'numeric',
       })
-    : 'Recent'
+    : t('recent')
 
   return (
     <div className="flex flex-col min-h-screen bg-canvas text-zinc-950">
@@ -97,19 +114,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between gap-4 mb-8">
           <Link
-            href="/blog"
+            href={localePath('/blog', locale)}
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            All Articles
+            {t('allArticles')}
           </Link>
 
           <Link
-            href="/"
+            href={localePath('/', locale)}
             className="text-xs sm:text-sm font-medium text-zinc-500 hover:text-zinc-950 transition-colors"
           >
-            Portfolio Home
+            {t('portfolio')}
           </Link>
+          {post.translationSlug && <LanguageSwitcher translatedPath={`/blog/${post.translationSlug}`} />}
         </div>
 
         {post.imageUrl && (
@@ -180,7 +198,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span className="text-zinc-300">•</span>
               <span className="inline-flex items-center gap-1.5 font-medium bg-zinc-100 px-2.5 py-1 rounded-full text-zinc-700">
                 <Clock className="w-3.5 h-3.5 text-zinc-500" />
-                {post.readingTime || '5 min read'}
+                {locale === 'vi' && /^\d+ min read$/.test(post.readingTime)
+                  ? t('readingTime', { minutes: parseInt(post.readingTime, 10) })
+                  : post.readingTime || t('readingTime', { minutes: 5 })}
               </span>
             </div>
           </div>
@@ -229,7 +249,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   href={`mailto:${profile.email}?subject=Regarding%20Article:%20${encodeURIComponent(post.title)}`}
                   className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-xs font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
                 >
-                  Contact
+                  {locale === 'vi' ? 'Liên hệ' : 'Contact'}
                   <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                 </a>
               </div>
@@ -241,12 +261,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ? 'xl:col-start-2 2xl:col-start-3 2xl:row-start-1 2xl:border-l 2xl:border-t-0 2xl:pl-6 2xl:pt-2'
               : 'xl:border-l xl:border-t-0 xl:pl-6 xl:pt-2'}`}>
               <h2 id="related-posts" className="mb-5 text-sm font-semibold text-zinc-950">
-                Related articles
+                {t('related')}
               </h2>
               <ul className={`grid gap-5 sm:grid-cols-2 ${hasContents ? '2xl:grid-cols-1' : 'xl:grid-cols-1'}`}>
                 {relatedPosts.map((related) => (
                   <li key={related.slug} className="min-w-0 border-b border-zinc-300/70 pb-5 last:border-b-0">
-                    <Link href={`/blog/${related.slug}`} className="group block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+                    <Link href={localePath(`/blog/${related.slug}`, related.locale ?? 'en')} className="group block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
                       {related.imageUrl && (
                         <div className="relative mb-3 aspect-[16/10] overflow-hidden rounded-lg bg-zinc-200">
                           <Image
@@ -274,7 +294,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </main>
 
-      <MinimalFooter profile={profile} />
+      <MinimalFooter profile={profile} locale={locale} />
     </div>
   )
 }

@@ -1,3 +1,7 @@
+import { setRequestLocale } from 'next-intl/server'
+import type { Metadata } from 'next'
+import { alternates, requireLocale } from '@/i18n/metadata'
+import { localePath } from '@/i18n/routing'
 import { getProfile, getProjects, getPosts } from '@/lib/data'
 import { HeroBentoSection } from '@/components/HeroBentoSection'
 import { TechMarquee } from '@/components/TechMarquee'
@@ -10,15 +14,24 @@ import { MinimalFooter } from '@/components/MinimalFooter'
 
 export const revalidate = 60
 
-export default async function HomePage() {
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = requireLocale((await params).locale)
+  return { alternates: alternates('/', locale, localePath('/', locale === 'en' ? 'vi' : 'en')) }
+}
+
+export default async function HomePage({ params }: Props) {
+  const locale = requireLocale((await params).locale)
+  setRequestLocale(locale)
   const [profile, projects, posts] = await Promise.all([
-    getProfile(),
-    getProjects(),
-    getPosts(),
+    getProfile(locale),
+    getProjects(locale),
+    getPosts(locale),
   ])
 
   return (
-    <div className="flex flex-col min-h-screen bg-canvas">
+    <main className="flex flex-col min-h-screen bg-canvas">
       <HeroBentoSection profile={profile} />
       <TechMarquee skills={profile.marqueeSkills} />
       <CapabilitiesSection profile={profile} />
@@ -27,8 +40,8 @@ export default async function HomePage() {
         <HomeBlogSection posts={posts} />
         <AboutBentoSection profile={profile} />
         <ContactBentoSection profile={profile} />
-        <MinimalFooter profile={profile} />
+        <MinimalFooter profile={profile} locale={locale} />
       </div>
-    </div>
+    </main>
   )
 }

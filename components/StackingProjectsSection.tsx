@@ -1,5 +1,7 @@
 'use client'
 
+import { useLocale, useTranslations } from 'next-intl'
+import { localePath } from '@/i18n/routing'
 import React, { useCallback, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -34,6 +36,8 @@ interface DesktopCardProps {
 }
 
 function DesktopStackingCard({ project, index, total }: DesktopCardProps) {
+  const t = useTranslations('Projects')
+  const locale = useLocale() === 'vi' ? 'vi' : 'en'
   const imageSrc =
     project.imageUrl && project.imageUrl.trim() !== ''
       ? project.imageUrl
@@ -105,10 +109,10 @@ function DesktopStackingCard({ project, index, total }: DesktopCardProps) {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-100">
               <Link
-                href={`/projects/${project.slug}`}
+                href={localePath(`/projects/${project.slug}`, project.hasVietnameseCaseStudy ? locale : 'en')}
                 className="inline-flex items-center justify-center min-h-[42px] gap-2 rounded-full bg-zinc-950 px-6 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 transition-colors shadow-2xs"
               >
-                Case Study
+                {t(project.hasVietnameseCaseStudy ? 'study' : 'studyEnglish')}
                 <ArrowUpRight className="w-4 h-4 text-zinc-400" />
               </Link>
 
@@ -123,7 +127,7 @@ function DesktopStackingCard({ project, index, total }: DesktopCardProps) {
                   rel="noreferrer"
                   className="inline-flex items-center justify-center min-h-[42px] gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-800 text-sm font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
                 >
-                  Live Demo
+                  {t('demo')}
                   <ExternalLink className="w-4 h-4 text-zinc-400" />
                 </motion.a>
               )}
@@ -140,7 +144,7 @@ function DesktopStackingCard({ project, index, total }: DesktopCardProps) {
                   className="inline-flex items-center justify-center min-h-[42px] gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-white text-zinc-800 text-sm font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
                 >
                   <Code2 className="w-4 h-4 text-zinc-600" />
-                  Code
+                  {t('code')}
                 </motion.a>
               )}
             </div>
@@ -174,6 +178,8 @@ interface MobileCoverflowProps {
 }
 
 function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
+  const t = useTranslations('Projects')
+  const locale = useLocale() === 'vi' ? 'vi' : 'en'
   const [activeIndex, setActiveIndex] = useState(0)
   const count = projects.length
 
@@ -285,10 +291,10 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
                 {/* Action Buttons */}
                 <div className="flex items-center gap-2 pt-3 border-t border-zinc-100 mb-3.5">
                   <Link
-                    href={`/projects/${project.slug}`}
+                    href={localePath(`/projects/${project.slug}`, project.hasVietnameseCaseStudy ? locale : 'en')}
                     className="inline-flex items-center justify-center h-10 gap-1.5 rounded-full bg-zinc-950 px-4 text-xs sm:text-sm font-medium text-white hover:bg-zinc-800 transition-colors shadow-2xs"
                   >
-                    Case Study
+                    {t(project.hasVietnameseCaseStudy ? 'study' : 'studyEnglish')}
                     <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                   </Link>
 
@@ -299,7 +305,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
                       rel="noreferrer"
                       className="inline-flex items-center justify-center h-10 gap-1.5 px-3.5 rounded-full border border-zinc-200 bg-white text-zinc-800 text-xs sm:text-sm font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
                     >
-                      Live Demo
+                      {t('demo')}
                       <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
                     </a>
                   )}
@@ -312,7 +318,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
                       className="inline-flex items-center justify-center h-10 gap-1.5 px-3.5 rounded-full border border-zinc-200 bg-white text-zinc-800 text-xs sm:text-sm font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
                     >
                       <Code2 className="w-3.5 h-3.5 text-zinc-600" />
-                      Code
+                      {t('code')}
                     </a>
                   )}
                 </div>
@@ -339,7 +345,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
         <button
           type="button"
           onClick={handlePrev}
-          aria-label="Previous project"
+          aria-label={t('previous')}
           className="size-9 rounded-full border border-zinc-200 bg-white flex items-center justify-center text-zinc-700 hover:bg-zinc-50 transition-colors shadow-2xs"
         >
           <ChevronLeft className="size-4" />
@@ -351,7 +357,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
               key={project._id || project.slug}
               type="button"
               onClick={() => setActiveIndex(index)}
-              aria-label={`Go to project ${index + 1}`}
+              aria-label={t('goTo', { number: index + 1 })}
               className={`h-2 rounded-full transition-all duration-300 ${
                 index === activeIndex ? 'w-6 bg-zinc-950' : 'w-2 bg-zinc-300'
               }`}
@@ -362,7 +368,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
         <button
           type="button"
           onClick={handleNext}
-          aria-label="Next project"
+          aria-label={t('next')}
           className="size-9 rounded-full border border-zinc-200 bg-white flex items-center justify-center text-zinc-700 hover:bg-zinc-50 transition-colors shadow-2xs"
         >
           <ChevronRight className="size-4" />
@@ -377,6 +383,7 @@ function MobileCoverflowCarousel({ projects }: MobileCoverflowProps) {
    ========================================================================= */
 
 export function StackingProjectsSection({ projects }: StackingProjectsSectionProps) {
+  const t = useTranslations('Projects')
   const containerRef = useRef<HTMLDivElement>(null)
 
   return (
@@ -388,13 +395,13 @@ export function StackingProjectsSection({ projects }: StackingProjectsSectionPro
       {/* Section Header */}
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-16">
         <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-zinc-200/80 bg-white text-zinc-700 text-xs sm:text-sm font-medium shadow-2xs mb-4">
-          Featured Work
+          {t('badge')}
         </div>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight">
-          Selected Engineering Projects
+          {t('heading')}
         </h2>
         <p className="mt-3 text-sm sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal">
-          Real-world applications engineered with modular architectures, scalable databases, and performance trade-offs.
+          {t('description')}
         </p>
       </div>
 

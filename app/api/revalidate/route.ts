@@ -8,13 +8,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: 'Invalid token' }, { status: 401 })
     }
 
-    const body = await req.json()
-    const slug = body?.slug?.current
+    await req.json()
 
-    // Revalidate home page and project page
-    revalidatePath('/')
-    if (slug) {
-      revalidatePath(`/projects/${slug}`)
+    // Invalidate the internal locale paths used by the public routes.
+    for (const locale of ['en', 'vi']) {
+      revalidatePath(`/${locale}`, 'layout')
     }
 
     return NextResponse.json({ revalidated: true, now: Date.now() })

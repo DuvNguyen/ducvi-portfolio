@@ -23,6 +23,21 @@ export default defineType({
       validation: (Rule) => Rule.required().error('Slug is required'),
     }),
     defineField({
+      name: 'language',
+      title: 'Language',
+      type: 'string',
+      initialValue: 'en',
+      options: { list: [{ title: 'English', value: 'en' }, { title: 'Tiếng Việt', value: 'vi' }] },
+    }),
+    defineField({
+      name: 'translationOf',
+      title: 'English source article',
+      type: 'reference',
+      to: [{ type: 'post' }],
+      hidden: ({ document }) => document?.language !== 'vi',
+      options: { filter: 'coalesce(language, "en") == "en"' },
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published at',
       type: 'datetime',

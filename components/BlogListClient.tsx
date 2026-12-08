@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, BookOpen } from 'lucide-react'
@@ -11,6 +12,7 @@ interface BlogListClientProps {
 }
 
 export function BlogListClient({ posts }: BlogListClientProps) {
+  const t = useTranslations('Blog')
   const [selectedTag, setSelectedTag] = useState<string>('All')
   const [searchQuery, setSearchQuery] = useState<string>('')
 
@@ -47,7 +49,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
           <input
             type="text"
-            placeholder="Search articles or topics..."
+            placeholder={t('search')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-full bg-zinc-50 border border-zinc-200/90 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition-all shadow-2xs"
@@ -60,7 +62,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
             const isActive = selectedTag === tag
             return (
               <button
-                key={tag}
+                key={tag === 'All' ? t('all') : tag}
                 type="button"
                 onClick={() => setSelectedTag(tag)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
@@ -69,7 +71,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
                     : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-950'
                 }`}
               >
-                {tag}
+                {tag === 'All' ? t('all') : tag}
               </button>
             )
           })}
@@ -80,8 +82,8 @@ export function BlogListClient({ posts }: BlogListClientProps) {
       {filteredPosts.length === 0 ? (
         <div className="text-center py-16 bg-zinc-50 rounded-3xl border border-dashed border-zinc-300">
           <BookOpen className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
-          <p className="text-base font-medium text-zinc-700">No articles match your query.</p>
-          <p className="text-xs text-zinc-500 mt-1">Try clearing your search query or selecting &quot;All&quot; tags.</p>
+          <p className="text-base font-medium text-zinc-700">{t('empty')}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t('clear')}</p>
           <button
             onClick={() => {
               setSearchQuery('')
@@ -89,7 +91,7 @@ export function BlogListClient({ posts }: BlogListClientProps) {
             }}
             className="mt-4 px-4 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors cursor-pointer"
           >
-            Reset Filters
+            {t('reset')}
           </button>
         </div>
       ) : (

@@ -5,6 +5,8 @@ export const projectsQuery = `*[_type == "project" && (!defined(hidden) || hidde
   order,
   role,
   subtitle,
+  subtitleVi,
+  "hasVietnameseCaseStudy": defined(caseStudyVi) && caseStudyVi != "",
   statusBadge,
   stats[] {
     value,
@@ -27,6 +29,8 @@ export const projectBySlugQuery = `*[_type == "project" && slug.current == $slug
   order,
   role,
   subtitle,
+  subtitleVi,
+  caseStudyVi,
   statusBadge,
   stats[] {
     value,
@@ -81,6 +85,8 @@ export const profileQuery = `*[_type == "profile"][0] {
   headline,
   heroHeadline,
   heroBio,
+  heroBioVi,
+  vietnamese,
   portraitGreeting,
   capabilitiesHeading,
   capabilities[] {
@@ -103,7 +109,7 @@ export const profileQuery = `*[_type == "profile"][0] {
   "cvUrl": cvFile.asset->url
 }`
 
-export const postsQuery = `*[_type == "post"] | order(publishedAt desc) {
+const postFields = `
   _id,
   title,
   "slug": slug.current,
@@ -113,18 +119,20 @@ export const postsQuery = `*[_type == "post"] | order(publishedAt desc) {
   tags,
   featured,
   mainImage,
-  content
-}`
+  content,
+  "locale": coalesce(language, "en"),
+  "translationSlug": select(
+    language == "vi" => translationOf->slug.current,
+    *[_type == "post" && language == "vi" && translationOf._ref == ^._id &&
+      defined(slug.current) && defined(content) && content != ""] | order(_id asc)[0].slug.current
+  )
+`
 
-export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
-  _id,
-  title,
-  "slug": slug.current,
-  publishedAt,
-  excerpt,
-  readingTime,
-  tags,
-  featured,
-  mainImage,
-  content
-}`
+export const postsQuery = `*[_type == "post" &&
+  (coalesce(language, "en") == "en" ||
+    (language == "vi" && $includeVietnamese && defined(slug.current) && defined(content) && content != ""))]
+  | order(publishedAt desc) {${postFields}}`
+
+export const postBySlugQuery = `*[_type == "post" && slug.current == $slug &&
+  coalesce(language, "en") == $locale && ($locale == "en" || (defined(content) && content != ""))][0]
+  {${postFields}}`

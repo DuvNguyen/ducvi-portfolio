@@ -1,13 +1,15 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useState, useEffect } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function Header() {
+  const t = useTranslations('Nav')
   const pathname = usePathname()
   const isHome = pathname === '/'
   // Start hidden at the top of the homepage so there is no reserved space or gap at first
@@ -73,13 +75,9 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [pathname, isHome])
 
-  // Inside Sanity Studio, hide the floating header so CMS has full viewport control
-  if (pathname.startsWith('/studio')) {
-    return null
-  }
-
   return (
     <motion.header
+      inert={!isVisible}
       initial={{ y: -90, opacity: 0 }}
       animate={{
         y: isVisible ? 0 : -90,
@@ -119,7 +117,7 @@ export function Header() {
             className="inline-flex items-center gap-1.5 hover:text-zinc-950 transition-colors"
           >
             {!isHome && <ArrowLeft className="w-3.5 h-3.5 text-zinc-400" />}
-            Projects
+            {t('projects')}
           </Link>
           <Link
             href="/blog"
@@ -127,10 +125,10 @@ export function Header() {
               pathname.startsWith('/blog') ? 'text-zinc-950 font-semibold' : ''
             }`}
           >
-            Blog
+            {t('blog')}
           </Link>
           <Link href="/#about" className="hover:text-zinc-950 transition-colors">
-            About
+            {t('about')}
           </Link>
           <a
             href="/assets/cv.pdf"
@@ -144,8 +142,11 @@ export function Header() {
             href="/#contact"
             className="rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white hover:bg-zinc-800 transition-colors shadow-2xs"
           >
-            Contact
+            {t('contact')}
           </Link>
+          {!isHome && ['/about', '/contact', '/blog'].includes(pathname) && (
+            <span className="hidden sm:inline-flex"><LanguageSwitcher /></span>
+          )}
         </nav>
       </div>
     </motion.header>

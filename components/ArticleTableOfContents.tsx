@@ -1,13 +1,15 @@
 'use client'
 
 import { ArrowLeft, ChevronDown } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { ArticleHeading } from '@/lib/article-headings'
 
 type SectionLink = Pick<ArticleHeading, 'id' | 'title'>
 
 export function ArticleTableOfContents({ sections }: { sections: SectionLink[] }) {
+  const t = useTranslations('Blog')
   const [activeId, setActiveId] = useState<string>()
   const desktopList = useRef<HTMLDivElement>(null)
   const mobileDetails = useRef<HTMLDetailsElement>(null)
@@ -79,16 +81,16 @@ export function ArticleTableOfContents({ sections }: { sections: SectionLink[] }
     <div data-article-contents className="min-w-0 self-start xl:sticky xl:top-24">
       <details ref={mobileDetails} className="group rounded-2xl border border-zinc-200/80 bg-white xl:hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
-          Table of contents
+          {t('contents')}
           <ChevronDown size={16} aria-hidden="true" className="text-zinc-500 group-open:rotate-180" />
         </summary>
-        <nav aria-label="Table of contents" className="border-t border-zinc-200/80 p-2.5">
+        <nav aria-label={t('contents')} className="border-t border-zinc-200/80 p-2.5">
           {links}
         </nav>
       </details>
 
-      <nav aria-label="Table of contents" className="hidden py-2 xl:block">
-        <p className="mb-4 text-lg font-semibold leading-tight tracking-tight text-zinc-950">Table of contents</p>
+      <nav aria-label={t('contents')} className="hidden py-2 xl:block">
+        <p className="mb-4 text-lg font-semibold leading-tight tracking-tight text-zinc-950">{t('contents')}</p>
         <div
           ref={desktopList}
           data-lenis-prevent
@@ -101,7 +103,7 @@ export function ArticleTableOfContents({ sections }: { sections: SectionLink[] }
           className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-600 hover:text-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <ArrowLeft size={14} aria-hidden="true" />
-          All articles
+          {t('allArticles')}
         </Link>
       </nav>
     </div>

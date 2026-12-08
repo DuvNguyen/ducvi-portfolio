@@ -5,6 +5,53 @@ export default defineType({
   title: 'Profile & Site Content',
   type: 'document',
   fields: [
+    defineField({ name: 'heroBioVi', title: 'Hero bio (Tiếng Việt)', type: 'text' }),
+    defineField({
+      name: 'vietnamese',
+      title: 'Vietnamese profile copy',
+      type: 'object',
+      fields: [
+        defineField({ name: 'headline', title: 'Headline', type: 'string' }),
+        defineField({ name: 'statusText', title: 'Availability badge', type: 'string' }),
+        defineField({ name: 'roleTitle', title: 'Role title', type: 'string' }),
+        defineField({ name: 'location', title: 'Location', type: 'string' }),
+        defineField({ name: 'availability', title: 'Availability', type: 'string' }),
+        defineField({ name: 'heroHeadline', title: 'Hero headline', type: 'string' }),
+        defineField({ name: 'portraitGreeting', title: 'Portrait greeting', type: 'string' }),
+        defineField({ name: 'aboutSubtitle', title: 'About subtitle', type: 'text' }),
+        defineField({ name: 'capabilitiesHeading', title: 'Capabilities heading', type: 'string' }),
+        defineField({ name: 'contactHeading', title: 'Contact heading', type: 'string' }),
+        defineField({ name: 'contactSubtitle', title: 'Contact subtitle', type: 'text' }),
+        defineField({ name: 'aboutParagraphs', title: 'About paragraphs', type: 'array', of: [{ type: 'text' }] }),
+        defineField({
+          name: 'capabilities',
+          title: 'Capabilities',
+          type: 'array',
+          of: [defineArrayMember({
+            type: 'object',
+            fields: [
+              defineField({ name: 'sourceTitle', title: 'English title', type: 'string', validation: (rule) => rule.required() }),
+              defineField({ name: 'title', title: 'Vietnamese title', type: 'string', validation: (rule) => rule.required() }),
+              defineField({ name: 'description', title: 'Vietnamese description', type: 'text', validation: (rule) => rule.required() }),
+            ],
+          })],
+        }),
+        defineField({
+          name: 'skills',
+          title: 'Skills',
+          type: 'array',
+          of: [defineArrayMember({
+            type: 'object',
+            fields: [
+              defineField({ name: 'name', title: 'Skill name', type: 'string', validation: (rule) => rule.required() }),
+              defineField({ name: 'yearsOrLevel', title: 'Vietnamese proficiency', type: 'string' }),
+              defineField({ name: 'experience', title: 'Vietnamese experience', type: 'text' }),
+              defineField({ name: 'highlights', title: 'Vietnamese highlights', type: 'array', of: [{ type: 'string' }] }),
+            ],
+          })],
+        }),
+      ],
+    }),
     defineField({
       name: 'name',
       title: 'Full Name',

@@ -1,7 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { ProfileData } from '@/lib/defaultData'
@@ -57,6 +59,7 @@ function TypingGreeting({ greeting, onComplete }: { greeting: string; onComplete
 }
 
 export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
+  const t = useTranslations('Hero')
   const [copied, setCopied] = useState(false)
   const [greetingRun, setGreetingRun] = useState<number | null>(null)
   const hideGreeting = useCallback(() => setGreetingRun(null), [])
@@ -96,7 +99,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
               whileTap="tap"
               onClick={handleCopyEmail}
               className="inline-flex items-center justify-center min-h-[32px] px-3.5 py-1 rounded-full border border-zinc-200 bg-white text-zinc-700 text-xs sm:text-sm font-medium hover:bg-zinc-50 transition-colors cursor-pointer shadow-2xs"
-              aria-label="Copy email address"
+              aria-label={t('copyEmail')}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {copied ? (
@@ -107,7 +110,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
                     exit={{ opacity: 0, y: 2 }}
                     className="text-zinc-950 font-medium"
                   >
-                    Copied
+                    {t('copied')}
                   </motion.span>
                 ) : (
                   <motion.span
@@ -116,7 +119,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 2 }}
                   >
-                    Copy
+                    {t('copy')}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -138,12 +141,12 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
           </div>
 
           {/* Right: Clean Navigation & Links */}
-          <div className="flex items-center flex-wrap justify-center sm:justify-end gap-3 sm:gap-5 text-zinc-500 font-medium text-xs sm:text-sm">
+          <div className="flex items-center flex-wrap justify-center sm:justify-end gap-x-3 gap-y-1 sm:gap-x-5 text-zinc-500 font-medium text-xs sm:text-sm">
             <a
               href="#projects"
               className="hover:text-zinc-950 transition-colors py-1"
             >
-              Projects
+              {t('projects')}
             </a>
             <span className="text-zinc-300 font-light">/</span>
             {(profile.socialLinks && profile.socialLinks.length > 0
@@ -172,6 +175,10 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
             >
               Email
             </a>
+            <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+              <span className="h-3 w-px bg-zinc-200" aria-hidden="true" />
+              <LanguageSwitcher />
+            </div>
           </div>
         </motion.div>
 
@@ -189,7 +196,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
             </div>
             <button
               type="button"
-              aria-label={`Greeting from ${profile.name || 'Vi Nguyen'}`}
+              aria-label={t('greeting', { name: profile.name || 'Vi Nguyen' })}
               aria-expanded={greetingRun !== null}
               aria-controls="portrait-greeting"
               onClick={() => setGreetingRun((run) => (run ?? 0) + 1)}
@@ -232,7 +239,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
               href="#projects"
               className="inline-flex items-center gap-2.5 rounded-full bg-zinc-950 px-8 py-3.5 sm:px-10 sm:py-4.5 text-base sm:text-lg font-semibold text-white hover:bg-zinc-800 transition-all shadow-md hover:shadow-lg cursor-pointer group"
             >
-              Explore Projects
+              {t('explore')}
               <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-400 group-hover:text-white transition-colors" />
             </motion.a>
           </motion.div>

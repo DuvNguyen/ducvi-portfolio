@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, FileText, Mail } from 'lucide-react'
@@ -11,6 +12,7 @@ interface ContactBentoSectionProps {
 }
 
 export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
+  const t = useTranslations('Contact')
   const displayEmail = profile.email || 'nducvi.information@gmail.com'
 
   return (
@@ -43,7 +45,7 @@ export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
             className="inline-flex items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-zinc-800 transition-colors shadow-sm"
           >
             <Mail className="w-4 h-4 text-zinc-300" />
-            Send Email
+            {t('send')}
             <ArrowUpRight className="w-4 h-4 text-zinc-400" />
           </motion.a>
 
@@ -59,7 +61,7 @@ export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
             className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 sm:px-6 sm:py-3.5 text-sm sm:text-base font-medium text-zinc-800 hover:bg-zinc-50 transition-colors shadow-2xs"
           >
             <FileText className="w-4 h-4 text-zinc-500" />
-            Download CV
+            {t('download')}
           </motion.a>
 
           {/* LinkedIn Action Button */}

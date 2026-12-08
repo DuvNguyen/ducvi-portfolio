@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React from 'react'
 import { motion } from 'framer-motion'
 import {
@@ -73,6 +74,7 @@ interface CapabilitiesSectionProps {
 }
 
 export function CapabilitiesSection({ profile }: CapabilitiesSectionProps = {}) {
+  const t = useTranslations('Capabilities')
   const heading =
     profile?.capabilitiesHeading || 'What I bring to an engineering team.'
 
@@ -96,7 +98,7 @@ export function CapabilitiesSection({ profile }: CapabilitiesSectionProps = {}) 
       <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-8 sm:mb-14">
         {/* Minimal Pill Badge */}
         <div className="inline-flex items-center px-3.5 py-1 rounded-full border border-zinc-200/80 bg-white text-zinc-700 text-xs sm:text-sm font-medium shadow-2xs mb-4">
-          Capabilities
+          {t('badge')}
         </div>
 
         {/* Section Heading */}

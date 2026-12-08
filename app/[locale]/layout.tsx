@@ -1,20 +1,15 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { hasLocale, NextIntlClientProvider } from 'next-intl'
+import { getMessages, setRequestLocale } from 'next-intl/server'
+import { siteUrl } from '@/i18n/metadata'
+import { routing } from '@/i18n/routing'
 import { Header } from '@/components/Header'
 import { PointerRipple } from '@/components/PointerRipple'
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider'
-import './globals.css'
+import '../globals.css'
 import '@/sass/main.scss'
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  display: 'swap',
-})
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vinguyen.id.vn'
-
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: 'Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Software Engineer',
@@ -59,9 +54,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Vi Nguyen', url: siteUrl }],
   creator: 'Vi Nguyen (duvnguyen)',
   publisher: 'Vi Nguyen',
-  alternates: {
-    canonical: siteUrl,
-  },
   robots: {
     index: true,
     follow: true,
@@ -198,13 +190,39 @@ const sitelinksNavigationJsonLd = {
   ],
 }
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const requested = (await params).locale
+  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
+  if (locale === 'en') return metadata
+
+  const title = 'Nguyễn Đức Vĩ (duvnguyen) | Kỹ sư phần mềm'
+  const description = 'Portfolio của Nguyễn Đức Vĩ, kỹ sư phần mềm tập trung vào backend, hệ thống phân tán và ứng dụng web.'
+  return {
+    ...metadata,
+    title: { default: title, template: '%s | Nguyễn Đức Vĩ' },
+    description,
+    openGraph: { ...metadata.openGraph, locale: 'vi_VN', title, description, url: '/vi' },
+    twitter: { ...metadata.twitter, title, description },
+  }
+}
+
+export default async function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ locale: string }>
 }) {
+  const requested = (await params).locale
+  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
+  setRequestLocale(locale)
+  const messages = await getMessages({ locale })
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="alternate" type="text/markdown" href="/llms.txt" />
         <script
@@ -221,11 +239,13 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <SmoothScrollProvider>
-          <Header />
-          <main>{children}</main>
-        </SmoothScrollProvider>
-        <PointerRipple />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <SmoothScrollProvider>
+            <Header />
+            {children}
+          </SmoothScrollProvider>
+          <PointerRipple />
+        </NextIntlClientProvider>
       </body>
     </html>
   )

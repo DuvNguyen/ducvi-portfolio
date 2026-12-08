@@ -1,3 +1,6 @@
+import type { Locale } from '@/i18n/routing'
+import { vietnameseProfile } from './vietnamese-content'
+import { hasVietnameseProjectCopy, localizeProjectDetails, localizeProjectSummary } from './vietnamese-projects'
 import { client, sanityFetch, isSanityConfigured } from './sanity.client'
 import {
   projectsQuery,
@@ -116,7 +119,18 @@ function normalizeSkills(rawSkills: any[] | undefined): SkillItem[] {
   return skills
 }
 
-export async function getProjects(): Promise<ProjectItem[]> {
+export async function getProjects(locale: Locale = 'en'): Promise<ProjectItem[]> {
+  const projects = await loadProjects()
+  return projects.map((project) => {
+    const available = {
+      ...project,
+      hasVietnameseCaseStudy: hasVietnameseProjectCopy(project.slug) || project.hasVietnameseCaseStudy,
+    }
+    return locale === 'vi' ? localizeProjectSummary(available) : available
+  })
+}
+
+async function loadProjects(): Promise<ProjectItem[]> {
   if (!isSanityConfigured) {
     return defaultProjects
   }
@@ -161,6 +175,8 @@ export async function getProjects(): Promise<ProjectItem[]> {
         slug: item.slug || item._id,
         order: item.order ?? defaultMatch?.order ?? 99,
         subtitle: item.subtitle || defaultMatch?.subtitle || '',
+        subtitleVi: item.subtitleVi?.trim(),
+        hasVietnameseCaseStudy: item.hasVietnameseCaseStudy === true,
         statusBadge: item.statusBadge || defaultMatch?.statusBadge,
         imageUrl: resolvedImg || defaultMatch?.imageUrl,
         toolsUsed: item.toolsUsed?.length ? item.toolsUsed : (defaultMatch?.toolsUsed || []),
@@ -186,7 +202,18 @@ export async function getProjects(): Promise<ProjectItem[]> {
   }
 }
 
-export async function getProjectBySlug(slug: string): Promise<ProjectItem | null> {
+export async function getProjectBySlug(slug: string, locale: Locale = 'en'): Promise<ProjectItem | null> {
+  const project = await loadProjectBySlug(slug)
+  if (!project) return null
+
+  const available = {
+    ...project,
+    hasVietnameseCaseStudy: hasVietnameseProjectCopy(slug) || Boolean(project.caseStudyVi),
+  }
+  return locale === 'vi' ? localizeProjectDetails(available) : available
+}
+
+async function loadProjectBySlug(slug: string): Promise<ProjectItem | null> {
   if (slug === 'metrohcmc' || slug === 'project-metrohcmc') {
     return null
   }
@@ -261,6 +288,8 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
       order: item.order || 1,
       role: item.role || defaultProj?.role,
       subtitle: item.subtitle || defaultProj?.subtitle || '',
+      subtitleVi: item.subtitleVi?.trim(),
+      caseStudyVi: item.caseStudyVi?.trim(),
       statusBadge: item.statusBadge || defaultProj?.statusBadge,
       stats: item.stats?.length ? item.stats : (defaultProj?.stats || []),
       imageUrl: mainImgUrl || defaultProj?.imageUrl,
@@ -284,9 +313,14 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
   }
 }
 
-export async function getProfile(): Promise<ProfileData> {
+export async function getProfile(locale: Locale = 'en'): Promise<ProfileData> {
+  const { profile, vietnamese } = await loadProfile()
+  return locale === 'vi' ? vietnameseProfile(profile, vietnamese) : profile
+}
+
+async function loadProfile() {
   if (!isSanityConfigured) {
-    return defaultProfile
+    return { profile: defaultProfile }
   }
 
   try {
@@ -296,10 +330,10 @@ export async function getProfile(): Promise<ProfileData> {
     })
 
     if (!data) {
-      return defaultProfile
+      return { profile: defaultProfile }
     }
 
-    return {
+    const profile: ProfileData = {
       name: data.name || defaultProfile.name,
       headline: data.headline || defaultProfile.headline,
       statusText: data.statusText || defaultProfile.statusText,
@@ -340,13 +374,21 @@ export async function getProfile(): Promise<ProfileData> {
         defaultProfile.github,
       cvUrl: data.cvUrl || defaultProfile.cvUrl,
     }
+    return { profile, vietnamese: { ...data.vietnamese, heroBio: data.heroBioVi } }
   } catch (error) {
     console.warn('Error fetching profile from Sanity, falling back:', error)
-    return defaultProfile
+    return { profile: defaultProfile }
   }
 }
 
-export async function getPosts(): Promise<PostItem[]> {
+export async function getPosts(locale: Locale = 'en'): Promise<PostItem[]> {
+  const posts = await loadPosts(locale === 'vi')
+  if (locale === 'en') return posts
+  const translated = new Set(posts.filter((post) => post.locale === 'vi').map((post) => post.translationSlug))
+  return posts.filter((post) => post.locale === 'vi' || !translated.has(post.slug))
+}
+
+async function loadPosts(includeVietnamese: boolean): Promise<PostItem[]> {
   if (!isSanityConfigured) {
     return defaultPosts
   }
@@ -354,6 +396,7 @@ export async function getPosts(): Promise<PostItem[]> {
   try {
     const data = await sanityFetch<any[]>({
       query: postsQuery,
+      params: { includeVietnamese },
       revalidate: 60,
     })
 
@@ -372,7 +415,7 @@ export async function getPosts(): Promise<PostItem[]> {
         }
       }
 
-      const defaultMatch = defaultPosts.find((p) => p.slug === item.slug)
+      const defaultMatch = item.locale === 'vi' ? undefined : defaultPosts.find((p) => p.slug === item.slug)
 
       return {
         _id: item._id,
@@ -385,6 +428,8 @@ export async function getPosts(): Promise<PostItem[]> {
         featured: typeof item.featured === 'boolean' ? item.featured : defaultMatch?.featured || false,
         imageUrl: resolvedImg || defaultMatch?.imageUrl,
         content: item.content || defaultMatch?.content || '',
+        locale: item.locale,
+        translationSlug: item.translationSlug,
       }
     })
   } catch (error) {
@@ -393,8 +438,8 @@ export async function getPosts(): Promise<PostItem[]> {
   }
 }
 
-export async function getPostBySlug(slug: string): Promise<PostItem | undefined> {
-  const fallbackPost = defaultPosts.find((p) => p.slug === slug)
+export async function getPostBySlug(slug: string, locale: Locale = 'en'): Promise<PostItem | undefined> {
+  const fallbackPost = locale === 'en' ? defaultPosts.find((p) => p.slug === slug) : undefined
 
   if (!isSanityConfigured) {
     return fallbackPost
@@ -403,7 +448,7 @@ export async function getPostBySlug(slug: string): Promise<PostItem | undefined>
   try {
     const item = await sanityFetch<any>({
       query: postBySlugQuery,
-      params: { slug },
+      params: { slug, locale },
       revalidate: 60,
     })
 
@@ -433,6 +478,8 @@ export async function getPostBySlug(slug: string): Promise<PostItem | undefined>
       imageUrl: resolvedImg || fallbackPost?.imageUrl,
       imageAlt: typeof item.mainImage?.alt === 'string' ? item.mainImage.alt : fallbackPost?.imageAlt,
       content: item.content || fallbackPost?.content || '',
+      locale: item.locale,
+      translationSlug: item.translationSlug,
     }
   } catch (error) {
     console.warn('Error fetching post by slug from Sanity, falling back:', error)

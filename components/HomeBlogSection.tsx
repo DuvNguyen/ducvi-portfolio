@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import { BlogPostCard } from './BlogPostCard'
 import type { PostItem } from '@/lib/defaultData'
@@ -8,6 +9,7 @@ interface HomeBlogSectionProps {
 }
 
 export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
+  const t = useTranslations('Blog')
   if (!posts || posts.length === 0) return null
 
   return (
@@ -18,13 +20,13 @@ export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-zinc-200/80 bg-zinc-50 text-zinc-700 text-xs sm:text-sm font-medium mb-3 sm:mb-4">
               <BookOpen className="w-3.5 h-3.5 text-zinc-600" />
-              Technical Writing & Insights
+              {t('badge')}
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">
-              Engineering Notes & Architecture
+              {t('homeTitle')}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-zinc-600 max-w-xl">
-              Practical write-ups on backend distributed patterns, database query performance, and security architecture.
+              {t('homeIntro')}
             </p>
           </div>
 
@@ -32,7 +34,7 @@ export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
             href="/blog"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-zinc-950 hover:text-zinc-600 transition-colors group self-start sm:self-auto shrink-0"
           >
-            Browse all articles
+            {t('browse')}
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import React, { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, Briefcase, Layers } from 'lucide-react'
@@ -10,6 +11,7 @@ interface AboutBentoSectionProps {
 }
 
 export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
+  const t = useTranslations('About')
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null)
 
   const currentIndex = selectedSkill
@@ -61,10 +63,10 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
         {/* Section Header */}
         <div className="mb-6 sm:mb-10">
           <div className="inline-flex items-center px-3.5 py-1 rounded-full border border-zinc-200/80 bg-zinc-50 text-zinc-700 text-xs sm:text-sm font-medium mb-3 sm:mb-4">
-            Background & Mindset
+            {t('badge')}
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">
-            About My Engineering Journey
+            {t('journey')}
           </h2>
         </div>
 
@@ -80,7 +82,7 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
           {/* Right Column: Key Skills & Technical Disciplines */}
           <div className="lg:col-span-5 bg-zinc-50/80 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 border border-black/[0.04]">
             <h3 className="text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-3.5 sm:mb-4">
-              Core Technical Competencies
+              {t('skills')}
             </h3>
 
             <div className="flex flex-wrap gap-1.5 sm:gap-2.5">
@@ -133,7 +135,7 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 border border-zinc-200/70">
                     <Briefcase className="w-3 h-3 text-zinc-500" />
-                    {selectedSkill.yearsOrLevel || 'Core Competency'}
+                    {selectedSkill.yearsOrLevel || t('core')}
                   </span>
                   <span className="text-xs text-zinc-400 font-mono">
                     {currentIndex + 1} / {profile.skills.length}
@@ -144,7 +146,7 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
                   type="button"
                   onClick={() => setSelectedSkill(null)}
                   className="p-1.5 rounded-full text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950"
-                  aria-label="Close modal"
+                  aria-label={t('close')}
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -175,7 +177,7 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
                   <div>
                     <h4 className="text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-2 flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5 text-zinc-500" />
-                      Key Highlights & Projects
+                      {t('highlights')}
                     </h4>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {selectedSkill.highlights.map((item, idx) => (
@@ -200,7 +202,7 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-zinc-100"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                    Previous
+                    {t('previous')}
                   </button>
 
                   <button
@@ -216,7 +218,7 @@ export function AboutBentoSection({ profile }: AboutBentoSectionProps) {
                     onClick={handleNext}
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors px-2.5 py-1.5 rounded-lg hover:bg-zinc-100"
                   >
-                    Next
+                    {t('next')}
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>

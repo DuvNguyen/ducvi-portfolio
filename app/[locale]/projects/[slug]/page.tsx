@@ -1,23 +1,28 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
+import { alternates, requireLocale, siteUrl } from '@/i18n/metadata'
+import { localePath } from '@/i18n/routing'
+import { MarkdownRenderer } from '@/components/MarkdownRenderer'
+import { getArticleHeadings } from '@/lib/article-headings'
+import { hasVietnameseProjectCopy } from '@/lib/vietnamese-projects'
 import type { Metadata } from 'next'
 import { getProjectBySlug, getProjects, getProfile } from '@/lib/data'
 import { ProjectDetailsView } from '@/components/ProjectDetailsView'
 import { MinimalFooter } from '@/components/MinimalFooter'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vinguyen.id.vn'
-
 interface PageProps {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string; locale: string }>
 }
 
-export async function generateStaticParams() {
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const locale = requireLocale(params.locale)
   const projects = await getProjects()
-  return projects.map((p) => ({ slug: p.slug }))
+  return projects.filter((p) => locale === 'en' || p.hasVietnameseCaseStudy).map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params
-  const project = await getProjectBySlug(slug)
+  const { slug, locale: requested } = await params
+  const locale = requireLocale(requested)
+  const project = await getProjectBySlug(slug, locale)
 
   if (!project) {
     return {
@@ -25,12 +30,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const pageUrl = `${siteUrl}/projects/${slug}`
-  const pageTitle = `${project.title}: Case Study`
+  const path = `/projects/${slug}`
+  const pageUrl = new URL(localePath(path, locale), siteUrl).href
+  const pageTitle = locale === 'vi' ? `Phân tích dự án ${project.title}` : `${project.title}: Case Study`
+  const description = project.subtitle
 
   return {
     title: pageTitle,
-    description: project.subtitle,
+    description,
     keywords: [
       'duvnguyen',
       'vi nguyen',
@@ -43,14 +50,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       'software engineer case study',
       'backend architecture',
     ],
-    alternates: {
-      canonical: pageUrl,
-    },
+    alternates: alternates(path, locale, project.hasVietnameseCaseStudy ? localePath(path, locale === 'en' ? 'vi' : 'en') : undefined),
     openGraph: {
       title: `${project.title} | Vi Nguyen (duvnguyen)`,
-      description: project.subtitle,
+      description,
       url: pageUrl,
       type: 'article',
+      locale: locale === 'vi' ? 'vi_VN' : 'en_US',
       images: project.imageUrl
         ? [
             {
@@ -63,7 +69,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: `${project.title} | Vi Nguyen (duvnguyen)`,
-      description: project.subtitle,
+      description,
       creator: '@DuvNguyen',
       images: project.imageUrl
         ? [project.imageUrl.startsWith('http') ? project.imageUrl : `${siteUrl}${project.imageUrl}`]
@@ -73,16 +79,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function ProjectPage({ params }: PageProps) {
-  const { slug } = await params
+  const { slug, locale: requested } = await params
+  const locale = requireLocale(requested)
   const [project, profile, allProjects] = await Promise.all([
-    getProjectBySlug(slug),
-    getProfile(),
-    getProjects(),
+    getProjectBySlug(slug, locale),
+    getProfile(locale),
+    getProjects(locale),
   ])
 
   if (!project) {
     notFound()
   }
+
+  if (locale === 'vi' && !project.hasVietnameseCaseStudy) redirect(`/projects/${slug}`)
+
+  const { caseStudyVi, ...projectView } = project
+  const legacyTranslation = locale === 'vi' && !hasVietnameseProjectCopy(slug) ? caseStudyVi : undefined
 
   // Calculate next project in order
   const currentIndex = allProjects.findIndex((p) => p.slug === slug)
@@ -96,7 +108,8 @@ export default async function ProjectPage({ params }: PageProps) {
     '@type': 'TechArticle',
     headline: project.title,
     description: project.subtitle,
-    url: `${siteUrl}/projects/${slug}`,
+    url: new URL(localePath(`/projects/${slug}`, locale), siteUrl).href,
+    inLanguage: locale,
     image: project.imageUrl
       ? project.imageUrl.startsWith('http')
         ? project.imageUrl
@@ -112,16 +125,19 @@ export default async function ProjectPage({ params }: PageProps) {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-canvas">
+    <main className="flex flex-col min-h-screen bg-canvas">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
       />
       <ProjectDetailsView
-        project={project}
+        project={projectView}
+        overviewContent={legacyTranslation && (
+          <MarkdownRenderer content={legacyTranslation} headings={getArticleHeadings(legacyTranslation)} />
+        )}
         nextProject={nextProject && nextProject.slug !== project.slug ? nextProject : undefined}
       />
-      <MinimalFooter profile={profile} />
-    </div>
+      <MinimalFooter profile={profile} locale={locale} />
+    </main>
   )
 }

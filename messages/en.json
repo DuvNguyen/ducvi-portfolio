@@ -1,0 +1,163 @@
+{
+  "Nav": {
+    "projects": "Projects",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "home": "Back to Home"
+  },
+  "Hero": {
+    "copyEmail": "Copy email address",
+    "copied": "Copied",
+    "copy": "Copy",
+    "projects": "Projects",
+    "greeting": "Greeting from {name}",
+    "explore": "Explore Projects"
+  },
+  "About": {
+    "badge": "Background & Mindset",
+    "journey": "About My Engineering Journey",
+    "skills": "Core Technical Competencies",
+    "core": "Core Competency",
+    "close": "Close modal",
+    "highlights": "Key Highlights & Projects",
+    "previous": "Previous",
+    "next": "Next",
+    "profile": "Software Engineer Profile",
+    "intro": "Backend & Software Engineer based in Ho Chi Minh City, Vietnam. Specializing in RESTful APIs, modular microservices, and practical AI integrations with NestJS, Java Spring Boot, PostgreSQL, and Redis.",
+    "title": "About Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Background & Mindset",
+    "description": "Learn more about Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ): Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and scalable systems."
+  },
+  "Contact": {
+    "send": "Send Email",
+    "download": "Download CV",
+    "title": "Contact Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Get in Touch",
+    "description": "Contact Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) for full-time backend and software engineering roles, collaboration, or consultation."
+  },
+  "Capabilities": {
+    "badge": "Capabilities"
+  },
+  "Projects": {
+    "badge": "Featured Work",
+    "heading": "Selected Engineering Projects",
+    "description": "Real-world applications engineered with modular architectures, scalable databases, and performance trade-offs.",
+    "study": "Case Study",
+    "studyEnglish": "Case Study",
+    "demo": "Live Demo",
+    "code": "Code",
+    "previous": "Previous project",
+    "next": "Next project",
+    "goTo": "Go to project {number}"
+  },
+  "Blog": {
+    "badge": "Technical Writing & Insights",
+    "homeTitle": "Engineering Notes & Architecture",
+    "homeIntro": "Practical write-ups on backend distributed patterns, database query performance, and security architecture.",
+    "browse": "Browse all articles",
+    "heading": "Architectural Deep Dives & Backend Engineering",
+    "intro": "Practical reflections on microservices, query optimization, high-throughput caching with Redis, and security protocols based on real-world engineering projects.",
+    "title": "Blog & Engineering Notes | Vi Nguyen",
+    "description": "Technical deep dives into backend architecture, NestJS, Spring Boot, PostgreSQL optimization, and event-driven microservices by Vi Nguyen.",
+    "search": "Search articles or topics...",
+    "all": "All",
+    "empty": "No articles match your query.",
+    "clear": "Try clearing your search query or selecting “All” tags.",
+    "reset": "Reset Filters",
+    "read": "Read",
+    "recent": "Recent",
+    "readingTime": "{minutes} min read",
+    "english": "English",
+    "allArticles": "All Articles",
+    "portfolio": "Portfolio Home",
+    "related": "Related articles",
+    "contents": "Table of contents"
+  },
+  "ProjectDetails": {
+    "work": "Work",
+    "caseStudy": "CASE STUDY",
+    "engineering": "ENGINEERING",
+    "role": "Role: {role}",
+    "live": "Live Demo",
+    "backendRepo": "Backend Repo",
+    "frontendRepo": "Frontend Repo",
+    "githubRepo": "GitHub Repository",
+    "modules": "Core Architecture Modules",
+    "modulesDescription": "Specialized enterprise engineering components designed and delivered.",
+    "technologies": "Technologies Orchestrated",
+    "technologiesDescription": "Modern full-stack toolchain integrated into a production system.",
+    "regression": "Regression-Free Delivery",
+    "regressionDescription": "Automated test suite and end-to-end integration contracts verified across workflows.",
+    "techStack": "01 / TECH STACK",
+    "builtWith": "Built <em>with</em>",
+    "preview": "{name} Preview",
+    "inspectPreview": "Click to inspect preview",
+    "workSection": "02 / THE WORK",
+    "chapterHeading": "Chapter by <em>chapter.</em>",
+    "problem": "The Challenge & Problem Space",
+    "problemImage": "The Challenge View",
+    "inspect": "Inspect Full View",
+    "approach": "The Approach & System Design",
+    "architectureImage": "System Architecture View",
+    "subsystems": "Subsystem Decomposition",
+    "curation": "Curation & Verification Standards",
+    "architecture": "Data Architecture & State Handling",
+    "challenges": "Technical Challenges & Solutions",
+    "hurdle": "Technical Hurdle {number}",
+    "challenge": "The Challenge",
+    "options": "Explored Options",
+    "chosen": "Chosen Solution",
+    "rationale": "Rationale & Trade-offs",
+    "outcomes": "Outcomes & Tangible Impact",
+    "scope": "Scope Delivered",
+    "production": "Full Production Release",
+    "application": "Practical Application",
+    "outcomesImage": "Outcomes View",
+    "overview": "Project Overview",
+    "gallerySection": "03 / INTERFACE GALLERY",
+    "galleryHeading": "Visual Showcase & <em>Previews</em>",
+    "previousScreenshot": "Previous screenshot",
+    "nextScreenshot": "Next screenshot",
+    "goToScreenshot": "Go to screenshot {number}",
+    "screenshot": "{name} Screenshot {number}",
+    "thumbnail": "Thumbnail {number}",
+    "roadmapSection": "04 / RETROSPECTIVE & ROADMAP",
+    "roadmapHeading": "Key Takeaways & <em>Future Milestones</em>",
+    "retrospective": "What To Do Differently (Retrospective)",
+    "nextSteps": "Next Steps & Architectural Roadmap",
+    "nextCaseStudy": "Next Case Study →",
+    "viewCaseStudy": "View Case Study",
+    "viewCaseStudyEnglish": "View Case Study",
+    "closeImage": "Close image viewer"
+  },
+  "CareFlowWalkthrough": {
+    "title": "Follow the request",
+    "intro": "Watch a sample request move through CareFlow’s clinical guidelines assistant, or select any step to explore it.",
+    "pause": "Pause",
+    "replay": "Replay",
+    "play": "Play",
+    "resume": "Resume",
+    "progress": "{step} of {total}",
+    "steps": [
+      {
+        "title": "Doctor Web",
+        "detail": "A clinician asks the assistant to find relevant guidance from the Ministry of Health guidelines."
+      },
+      {
+        "title": "API Gateway",
+        "detail": "Spring Cloud Gateway routes the request from Doctor Web to the clinical AI service."
+      },
+      {
+        "title": "Guideline Search",
+        "detail": "The service combines keyword and vector search in PostgreSQL with pgvector, then merges the results to select relevant guideline passages."
+      },
+      {
+        "title": "Answer Draft",
+        "detail": "The AI service uses the retrieved passages to draft a response and attaches references to the evidence it used."
+      },
+      {
+        "title": "Doctor Review",
+        "detail": "Doctor Web shows the response and its citations so the clinician can review the evidence before deciding how to proceed."
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { MinimalFooter } from '@/components/MinimalFooter'
 import { defaultProfile } from '@/lib/defaultData'
 
-export default function NotFound() {
+export default function NotFound({ locale = 'en' }: { locale?: 'en' | 'vi' } = {}) {
   return (
     <div className="flex min-h-svh flex-col bg-canvas">
       <section
@@ -18,18 +18,18 @@ export default function NotFound() {
             404
           </h1>
           <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-zinc-600 sm:text-lg">
-            Sorry, maybe we are not thinking of the same place!
+            {locale === 'vi' ? 'Không tìm thấy trang bạn đang tìm.' : 'Sorry, maybe we are not thinking of the same place!'}
           </p>
           <Link
-            href="/"
+            href={locale === 'vi' ? '/vi' : '/'}
             className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-4 motion-reduce:transition-none"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-            GO BACK HOME
+            {locale === 'vi' ? 'VỀ TRANG CHỦ' : 'GO BACK HOME'}
           </Link>
         </div>
       </section>
-      <MinimalFooter profile={defaultProfile} />
+      <MinimalFooter profile={defaultProfile} locale={locale} />
     </div>
   )
 }

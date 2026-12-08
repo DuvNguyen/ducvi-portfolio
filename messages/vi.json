@@ -1,0 +1,163 @@
+{
+  "Nav": {
+    "projects": "Dự án",
+    "blog": "Bài viết",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "home": "Về trang chủ"
+  },
+  "Hero": {
+    "copyEmail": "Sao chép địa chỉ email",
+    "copied": "Đã sao chép",
+    "copy": "Sao chép",
+    "projects": "Dự án",
+    "greeting": "Lời chào từ {name}",
+    "explore": "Khám phá dự án"
+  },
+  "About": {
+    "badge": "Kinh nghiệm và tư duy",
+    "journey": "Hành trình kỹ sư phần mềm",
+    "skills": "Kỹ năng kỹ thuật chính",
+    "core": "Kỹ năng chính",
+    "close": "Đóng hộp thoại",
+    "highlights": "Điểm nổi bật và dự án",
+    "previous": "Trước",
+    "next": "Tiếp theo",
+    "profile": "Hồ sơ kỹ sư phần mềm",
+    "intro": "Kỹ sư phần mềm chuyên về backend tại Thành phố Hồ Chí Minh. Tôi tập trung vào API RESTful, kiến trúc microservices và tích hợp AI với NestJS, Java Spring Boot, PostgreSQL và Redis.",
+    "title": "Giới thiệu Nguyễn Đức Vĩ (duvnguyen)",
+    "description": "Tìm hiểu về Nguyễn Đức Vĩ, kỹ sư backend chuyên về NestJS, Spring Boot, PostgreSQL và các hệ thống có khả năng mở rộng."
+  },
+  "Contact": {
+    "send": "Gửi email",
+    "download": "Tải CV",
+    "title": "Liên hệ Nguyễn Đức Vĩ (duvnguyen)",
+    "description": "Liên hệ Nguyễn Đức Vĩ về vị trí kỹ sư backend, cơ hội hợp tác hoặc trao đổi kỹ thuật."
+  },
+  "Capabilities": {
+    "badge": "Năng lực"
+  },
+  "Projects": {
+    "badge": "Dự án nổi bật",
+    "heading": "Các dự án tiêu biểu",
+    "description": "Các ứng dụng thực tế với kiến trúc mô-đun, cơ sở dữ liệu có khả năng mở rộng và những lựa chọn tối ưu hiệu năng.",
+    "study": "Phân tích dự án",
+    "studyEnglish": "Phân tích dự án (EN)",
+    "demo": "Xem bản demo",
+    "code": "Mã nguồn",
+    "previous": "Dự án trước",
+    "next": "Dự án tiếp theo",
+    "goTo": "Chuyển đến dự án {number}"
+  },
+  "Blog": {
+    "badge": "Bài viết kỹ thuật",
+    "homeTitle": "Ghi chép kỹ thuật và kiến trúc",
+    "homeIntro": "Ghi chép thực tế về kiến trúc backend phân tán, hiệu năng truy vấn và thiết kế bảo mật.",
+    "browse": "Xem tất cả bài viết",
+    "heading": "Kiến trúc hệ thống và kỹ thuật backend",
+    "intro": "Kinh nghiệm thực tế về microservices, tối ưu truy vấn, bộ nhớ đệm Redis và các giao thức bảo mật.",
+    "title": "Blog và ghi chép kỹ thuật | Nguyễn Đức Vĩ",
+    "description": "Bài viết của Nguyễn Đức Vĩ về kiến trúc backend, NestJS, Spring Boot, tối ưu PostgreSQL và microservices hướng sự kiện.",
+    "search": "Tìm bài viết hoặc chủ đề...",
+    "all": "Tất cả",
+    "empty": "Không tìm thấy bài viết phù hợp.",
+    "clear": "Hãy thử xóa từ khóa hoặc chọn “Tất cả”.",
+    "reset": "Đặt lại bộ lọc",
+    "read": "Đọc",
+    "recent": "Gần đây",
+    "readingTime": "{minutes} phút đọc",
+    "english": "Tiếng Anh",
+    "allArticles": "Tất cả bài viết",
+    "portfolio": "Trang chủ portfolio",
+    "related": "Bài viết liên quan",
+    "contents": "Mục lục"
+  },
+  "ProjectDetails": {
+    "work": "Dự án",
+    "caseStudy": "PHÂN TÍCH DỰ ÁN",
+    "engineering": "KỸ THUẬT",
+    "role": "Vai trò của mình · {role}",
+    "live": "Xem bản demo",
+    "backendRepo": "Mã nguồn backend",
+    "frontendRepo": "Mã nguồn frontend",
+    "githubRepo": "Mã nguồn GitHub",
+    "modules": "Mô-đun kiến trúc",
+    "modulesDescription": "Các thành phần chính được thiết kế và triển khai.",
+    "technologies": "Công nghệ sử dụng",
+    "technologiesDescription": "Các công nghệ full-stack được tích hợp trong hệ thống.",
+    "regression": "Triển khai ổn định",
+    "regressionDescription": "Quy trình được kiểm tra tự động và kiểm thử tích hợp đầu cuối.",
+    "techStack": "01 / CÔNG NGHỆ",
+    "builtWith": "Nền tảng <em>công nghệ</em>",
+    "preview": "Giao diện {name}",
+    "inspectPreview": "Mở ảnh xem trước",
+    "workSection": "02 / QUÁ TRÌNH THỰC HIỆN",
+    "chapterHeading": "Quá trình <em>thực hiện</em>",
+    "problem": "Bài toán và bối cảnh",
+    "problemImage": "Giao diện minh họa bài toán",
+    "inspect": "Xem ảnh đầy đủ",
+    "approach": "Cách tiếp cận và thiết kế hệ thống",
+    "architectureImage": "Giao diện minh họa kiến trúc",
+    "subsystems": "Phân chia hệ thống",
+    "curation": "Chọn lọc và kiểm chứng dữ liệu",
+    "architecture": "Kiến trúc dữ liệu và quản lý trạng thái",
+    "challenges": "Thách thức kỹ thuật và cách giải quyết",
+    "hurdle": "Thách thức kỹ thuật {number}",
+    "challenge": "Bài toán",
+    "options": "Phương án đã thử",
+    "chosen": "Giải pháp đã chọn",
+    "rationale": "Lý do và đánh đổi",
+    "outcomes": "Kết quả và tác động thực tế",
+    "scope": "Phạm vi đã triển khai",
+    "production": "Bản phát hành hoàn chỉnh",
+    "application": "Ứng dụng thực tế",
+    "outcomesImage": "Giao diện minh họa kết quả",
+    "overview": "Tổng quan dự án",
+    "gallerySection": "03 / THƯ VIỆN GIAO DIỆN",
+    "galleryHeading": "Hình ảnh <em>giao diện</em>",
+    "previousScreenshot": "Ảnh trước",
+    "nextScreenshot": "Ảnh tiếp theo",
+    "goToScreenshot": "Chuyển đến ảnh {number}",
+    "screenshot": "Ảnh {number} của {name}",
+    "thumbnail": "Ảnh thu nhỏ {number}",
+    "roadmapSection": "04 / NHÌN LẠI VÀ HƯỚNG PHÁT TRIỂN",
+    "roadmapHeading": "Bài học và <em>hướng phát triển</em>",
+    "retrospective": "Điều sẽ làm khác đi",
+    "nextSteps": "Các bước tiếp theo",
+    "nextCaseStudy": "Dự án tiếp theo →",
+    "viewCaseStudy": "Xem phân tích dự án",
+    "viewCaseStudyEnglish": "Xem phân tích dự án (EN)",
+    "closeImage": "Đóng trình xem ảnh"
+  },
+  "CareFlowWalkthrough": {
+    "title": "Theo dõi luồng xử lý yêu cầu",
+    "intro": "Theo dõi một yêu cầu đi qua trợ lý tra cứu hướng dẫn của CareFlow, hoặc chọn từng bước để xem chi tiết.",
+    "pause": "Tạm dừng",
+    "replay": "Phát lại",
+    "play": "Phát",
+    "resume": "Tiếp tục",
+    "progress": "{step} trên {total}",
+    "steps": [
+      {
+        "title": "Doctor Web",
+        "detail": "Bác sĩ yêu cầu trợ lý tìm thông tin liên quan trong hướng dẫn của Bộ Y tế."
+      },
+      {
+        "title": "API Gateway",
+        "detail": "Spring Cloud Gateway chuyển yêu cầu từ Doctor Web đến dịch vụ AI lâm sàng."
+      },
+      {
+        "title": "Tìm trong hướng dẫn",
+        "detail": "Dịch vụ kết hợp tìm từ khóa và vector trong PostgreSQL với pgvector, rồi hợp nhất kết quả để chọn các đoạn hướng dẫn liên quan."
+      },
+      {
+        "title": "Soạn câu trả lời",
+        "detail": "Dịch vụ AI dùng các đoạn đã truy xuất để soạn phản hồi và đính kèm trích dẫn đến bằng chứng được sử dụng."
+      },
+      {
+        "title": "Bác sĩ kiểm tra",
+        "detail": "Doctor Web hiển thị phản hồi và trích dẫn để bác sĩ kiểm tra bằng chứng trước khi quyết định bước tiếp theo."
+      }
+    ]
+  }
+}

@@ -1,13 +1,13 @@
-'use client'
-
 import React from 'react'
+import type { Locale } from '@/i18n/routing'
 import type { ProfileData } from '@/lib/defaultData'
 
 interface MinimalFooterProps {
   profile: ProfileData
+  locale?: Locale
 }
 
-export function MinimalFooter({ profile }: MinimalFooterProps) {
+export function MinimalFooter({ profile, locale = 'en' }: MinimalFooterProps) {
   const currentYear = new Date().getFullYear()
 
   return (
@@ -15,7 +15,7 @@ export function MinimalFooter({ profile }: MinimalFooterProps) {
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-zinc-500 font-medium border-t border-black/[0.05] pt-6 sm:pt-8 text-center sm:text-left">
         {/* Left: Clean Copyright */}
         <p className="tracking-tight text-zinc-500">
-          &copy; {currentYear} {profile.name || 'Vi Nguyen'}. All rights reserved.
+          &copy; {currentYear} {profile.name || 'Vi Nguyen'}. {locale === 'vi' ? 'Bảo lưu mọi quyền.' : 'All rights reserved.'}
         </p>
 
         {/* Right: Minimal Social Navigation */}

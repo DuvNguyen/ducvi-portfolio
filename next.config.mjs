@@ -1,5 +1,20 @@
+import createNextIntlPlugin from 'next-intl/plugin'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: { globalNotFound: true },
+  async redirects() {
+    return [{ source: '/en/:path*', destination: '/:path*', permanent: true }]
+  },
+  async rewrites() {
+    return [
+      { source: '/', destination: '/en' },
+      ...['/about', '/contact', '/blog/:path*', '/projects/:path*'].map((source) => ({
+        source,
+        destination: `/en${source}`,
+      })),
+    ]
+  },
   images: {
     remotePatterns: [
       {
@@ -84,4 +99,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default createNextIntlPlugin()(nextConfig);

@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { ArticleContentInput } from '../components/ArticleContentInput'
 
 export default defineType({
   name: 'project',
@@ -40,6 +41,14 @@ export default defineType({
       type: 'text',
       rows: 3,
       description: 'Summary shown on the homepage card and case study header',
+    }),
+    defineField({ name: 'subtitleVi', title: 'Summary (Tiếng Việt)', type: 'text', rows: 3 }),
+    defineField({
+      name: 'caseStudyVi',
+      title: 'Case study (Tiếng Việt)',
+      type: 'text',
+      rows: 20,
+      components: { input: ArticleContentInput },
     }),
     defineField({
       name: 'statusBadge',

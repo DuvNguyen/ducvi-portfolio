@@ -1,39 +1,14 @@
 'use client'
 
 import { useEffect, useState, type CSSProperties } from 'react'
+import { useTranslations } from 'next-intl'
 import { ClipboardCheck, Database, FileText, Monitor, Pause, Play, RotateCcw, Route } from 'lucide-react'
 
-const steps = [
-  {
-    title: 'Doctor Web',
-    icon: Monitor,
-    detail: 'A clinician asks the assistant to find relevant guidance from the Ministry of Health guidelines.',
-  },
-  {
-    title: 'API Gateway',
-    icon: Route,
-    detail: 'Spring Cloud Gateway routes the request from Doctor Web to the clinical AI service.',
-  },
-  {
-    title: 'Guideline Search',
-    icon: Database,
-    detail: 'The service combines keyword and vector search in PostgreSQL with pgvector, then merges the results to select relevant guideline passages.',
-  },
-  {
-    title: 'Answer Draft',
-    icon: FileText,
-    detail: 'The AI service uses the retrieved passages to draft a response and attaches references to the evidence it used.',
-  },
-  {
-    title: 'Doctor Review',
-    icon: ClipboardCheck,
-    detail: 'Doctor Web shows the response and its citations so the clinician can review the evidence before deciding how to proceed.',
-  },
-]
-
-const lastStep = steps.length - 1
+const stepIcons = [Monitor, Route, Database, FileText, ClipboardCheck]
+const lastStep = stepIcons.length - 1
 
 export function CareFlowRequestWalkthrough() {
+  const t = useTranslations('CareFlowWalkthrough')
   const [activeStep, setActiveStep] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
   const isLastStep = activeStep === lastStep
@@ -66,10 +41,10 @@ export function CareFlowRequestWalkthrough() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h3 id="follow-the-request-heading" className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl">
-            Follow the request
+            {t('title')}
           </h3>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-zinc-600 sm:text-base">
-            Watch a sample request move through CareFlow’s clinical guidelines assistant, or select any step to explore it.
+            {t('intro')}
           </p>
         </div>
 
@@ -79,7 +54,7 @@ export function CareFlowRequestWalkthrough() {
           className="inline-flex min-h-11 min-w-[6.5rem] items-center justify-center gap-2 rounded-full bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900"
         >
           <PlaybackIcon className="size-4" aria-hidden="true" />
-          {isPlaying ? 'Pause' : isLastStep ? 'Replay' : activeStep === 0 ? 'Play' : 'Resume'}
+          {t(isPlaying ? 'pause' : isLastStep ? 'replay' : activeStep === 0 ? 'play' : 'resume')}
         </button>
       </div>
 
@@ -92,10 +67,10 @@ export function CareFlowRequestWalkthrough() {
         </div>
 
         <ol className="relative md:grid md:grid-cols-5">
-          {steps.map(({ title, icon: Icon }, index) => {
+          {stepIcons.map((Icon, index) => {
             const isActive = index === activeStep
             return (
-              <li key={title}>
+              <li key={index}>
                 <button
                   type="button"
                   aria-current={isActive ? 'step' : undefined}
@@ -108,7 +83,7 @@ export function CareFlowRequestWalkthrough() {
                   <span className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-full border motion-safe:transition-colors motion-safe:duration-500 ${isActive ? 'border-[#4d577c] bg-[#eff1f8] text-[#394266]' : 'border-zinc-200 bg-white text-zinc-500 group-hover:border-zinc-500 group-hover:text-zinc-900'}`}>
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  {title}
+                  {t(`steps.${index}.title`)}
                 </button>
               </li>
             )
@@ -117,8 +92,8 @@ export function CareFlowRequestWalkthrough() {
       </div>
 
       <div aria-live="polite" aria-atomic="true" className="mt-5 min-h-[8.5rem] rounded-2xl border border-zinc-200/80 bg-zinc-50 px-4 py-3.5 sm:min-h-24 sm:px-5">
-        <p className="font-mono text-xs font-semibold text-[#394266]">{activeStep + 1} of {steps.length} · {steps[activeStep].title}</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-zinc-700">{steps[activeStep].detail}</p>
+        <p className="font-mono text-xs font-semibold text-[#394266]">{t('progress', { step: activeStep + 1, total: stepIcons.length })} · {t(`steps.${activeStep}.title`)}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-zinc-700">{t(`steps.${activeStep}.detail`)}</p>
       </div>
     </section>
   )

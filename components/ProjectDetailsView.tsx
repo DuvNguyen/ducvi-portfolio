@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
+import { localePath } from '@/i18n/routing'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowLeft,
@@ -28,6 +31,7 @@ import { pillButtonVariants } from '@/lib/motion'
 interface ProjectDetailsViewProps {
   project: ProjectItem
   nextProject?: ProjectItem
+  overviewContent?: React.ReactNode
 }
 
 function cleanText(text?: string) {
@@ -40,7 +44,10 @@ function cleanText(text?: string) {
     .trim()
 }
 
-export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewProps) {
+export function ProjectDetailsView({ project, nextProject, overviewContent }: ProjectDetailsViewProps) {
+  const t = useTranslations('ProjectDetails')
+  const locale = useLocale() === 'vi' ? 'vi' : 'en'
+  const nextLocale = nextProject?.hasVietnameseCaseStudy ? locale : 'en'
   const [activeLightboxImage, setActiveLightboxImage] = useState<{
     src: string
     alt: string
@@ -138,7 +145,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
     project.imageUrl && project.imageUrl.trim() !== ''
       ? project.imageUrl
       : '/assets/png/studymate/homepage.png'
-  const displayBadge = cleanText(project.statusBadge) || project.toolsUsed[0] || 'ENGINEERING'
+  const displayBadge = cleanText(project.statusBadge) || project.toolsUsed[0] || t('engineering')
 
   // Default key impact stats fallback (matching SDv26 keynums format)
   const stats = project.stats && project.stats.length > 0
@@ -146,22 +153,22 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
     : [
         {
           value: project.results?.modulesCount?.split(',')[0]?.trim() || '4',
-          label: 'Core Architecture Modules',
-          description: 'Specialized enterprise engineering components designed and delivered.',
+          label: t('modules'),
+          description: t('modulesDescription'),
         },
         {
           value: String(project.toolsUsed?.length || 8),
-          label: 'Technologies Orchestrated',
-          description: 'Modern full-stack toolchain integrated into a production system.',
+          label: t('technologies'),
+          description: t('technologiesDescription'),
         },
         {
           value: '99%+',
-          label: 'Regression-Free Delivery',
-          description: 'Automated test suite and end-to-end integration contracts verified across workflows.',
+          label: t('regression'),
+          description: t('regressionDescription'),
         },
       ]
 
-  const hasStructuredCaseStudy = Boolean(
+  const hasStructuredCaseStudy = !overviewContent && Boolean(
     project.problemStatement || project.process || (project.challenges && project.challenges.length > 0)
   )
 
@@ -172,20 +179,23 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
   return (
     <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 pb-16 sm:pb-28">
       {/* 1. TOP BREADCRUMB & METRICS BAR */}
-      <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8 pt-3 sm:pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 pt-3 sm:pt-5">
         <Link
-          href="/#projects"
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-zinc-200/90 bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors shadow-2xs"
+          href={`${localePath('/', locale)}#projects`}
+          className="inline-flex min-w-0 max-w-full items-center gap-1.5 sm:gap-2 rounded-full border border-zinc-200/90 bg-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors shadow-2xs"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-zinc-400" />
-          <span>Work</span>
+          <span>{t('work')}</span>
           <span className="text-zinc-300">/</span>
-          <span className="text-zinc-950 font-semibold">{cleanText(project.title)}</span>
+          <span className="truncate text-zinc-950 font-semibold">{cleanText(project.title)}</span>
         </Link>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-zinc-100 border border-zinc-200/80 text-xs sm:text-sm font-semibold text-zinc-800 shadow-2xs">
-          <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-          <span>{displayBadge}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-800 shadow-2xs sm:px-3.5 sm:py-1.5 sm:text-sm">
+            <span className="size-1.5 shrink-0 rounded-full bg-zinc-400" />
+            <span>{displayBadge}</span>
+          </div>
+          {project.hasVietnameseCaseStudy && <LanguageSwitcher />}
         </div>
       </div>
 
@@ -196,7 +206,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
           <div className="flex items-center gap-2.5 mb-4 sm:mb-5">
             <span className="w-6 h-px bg-zinc-400 inline-block" />
             <span className="text-xs font-mono font-semibold tracking-widest uppercase text-zinc-400">
-              CASE STUDY · {displayBadge.toUpperCase()}
+              {t('caseStudy')} · {displayBadge.toLocaleUpperCase(locale)}
             </span>
           </div>
 
@@ -214,7 +224,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
           {project.role && (
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 text-zinc-800 text-xs sm:text-sm font-semibold mb-6 sm:mb-8">
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-950" />
-              <span>Role: {project.role}</span>
+              <span>{t('role', { role: project.role })}</span>
             </div>
           )}
 
@@ -231,7 +241,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm md:text-base font-medium text-white hover:bg-zinc-800 transition-colors shadow-sm"
               >
-                <span>Live Demo</span>
+                <span>{t('live')}</span>
                 <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400" />
               </motion.a>
             )}
@@ -248,7 +258,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                 className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4.5 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm md:text-base font-medium text-zinc-800 hover:bg-zinc-50 transition-colors shadow-2xs"
               >
                 <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-600" />
-                <span>{project.githubFrontend ? 'Backend Repo' : 'GitHub Repository'}</span>
+                <span>{t(project.githubFrontend ? 'backendRepo' : 'githubRepo')}</span>
               </motion.a>
             )}
 
@@ -264,7 +274,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                 className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4.5 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm md:text-base font-medium text-zinc-800 hover:bg-zinc-50 transition-colors shadow-2xs"
               >
                 <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-600" />
-                <span>Frontend Repo</span>
+                <span>{t('frontendRepo')}</span>
               </motion.a>
             )}
           </div>
@@ -301,11 +311,11 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
         <div className="flex items-center gap-2 mb-2">
           <span className="w-4 h-px bg-zinc-400 inline-block" />
           <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
-            01 / TECH STACK
+            {t('techStack')}
           </span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight mb-6">
-          Built <span className="font-serif italic font-normal text-zinc-500">with</span>
+          {t.rich('builtWith', { em: (text) => <span className="font-serif italic font-normal text-zinc-500">{text}</span> })}
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
           {project.toolsUsed.map((tool) => (
@@ -328,7 +338,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
           onClick={() =>
             setActiveLightboxImage({
               src: showcaseImage,
-              alt: `${project.title} Preview`,
+              alt: t('preview', { name: project.title }),
             })
           }
           className="relative w-full rounded-[24px] sm:rounded-[36px] md:rounded-[44px] overflow-hidden border border-black/[0.08] shadow-md cursor-pointer group bg-zinc-950/5"
@@ -341,7 +351,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
             <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 backdrop-blur-md px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-zinc-900 shadow-md flex items-center gap-2">
               <Eye className="w-4 h-4 text-zinc-600" />
-              <span>Click to inspect preview</span>
+              <span>{t('inspectPreview')}</span>
             </div>
           </div>
         </div>
@@ -354,10 +364,10 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
           <div className="px-2">
             <p className="text-xs font-mono font-semibold tracking-widest uppercase text-zinc-400 mb-2 flex items-center gap-2.5">
               <span className="w-6 h-px bg-zinc-400 inline-block" />
-              <span>02 / THE WORK</span>
+              <span>{t('workSection')}</span>
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-950">
-              Chapter by <span className="font-serif italic font-normal text-zinc-500">chapter.</span>
+              {t.rich('chapterHeading', { em: (text) => <span className="font-serif italic font-normal text-zinc-500">{text}</span> })}
             </h2>
           </div>
 
@@ -370,7 +380,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                     01
                   </span>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight mt-1 mb-4">
-                    The Challenge & Problem Space
+                    {t('problem')}
                   </h3>
                   <p className="text-sm sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal">
                     {project.problemStatement}
@@ -381,19 +391,19 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                   onClick={() =>
                     setActiveLightboxImage({
                       src: chapter1Image,
-                      alt: 'The Challenge View',
+                      alt: t('problemImage'),
                     })
                   }
                   className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-black/[0.08] shadow-2xs cursor-pointer group self-center"
                 >
                   <img
                     src={chapter1Image}
-                    alt="The Challenge View"
+                    alt={t('problemImage')}
                     className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-900 shadow-md">
-                      Inspect Full View
+                      {t('inspect')}
                     </span>
                   </div>
                 </div>
@@ -409,19 +419,19 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                   onClick={() =>
                     setActiveLightboxImage({
                       src: chapter2Image,
-                      alt: 'System Architecture View',
+                      alt: t('architectureImage'),
                     })
                   }
                   className="lg:col-span-5 order-2 lg:order-1 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-black/[0.08] shadow-2xs cursor-pointer group self-center"
                 >
                   <img
                     src={chapter2Image}
-                    alt="System Architecture View"
+                    alt={t('architectureImage')}
                     className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-900 shadow-md">
-                      Inspect Full View
+                      {t('inspect')}
                     </span>
                   </div>
                 </div>
@@ -431,13 +441,13 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                     02
                   </span>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight mt-1 mb-4">
-                    The Approach & System Design
+                    {t('approach')}
                   </h3>
                   <div className="space-y-3.5">
                     {project.process.tabRationale && (
                       <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
                         <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-zinc-400 block mb-1">
-                          Subsystem Decomposition
+                          {t('subsystems')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-normal">
                           {project.process.tabRationale}
@@ -447,7 +457,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                     {project.process.contentCuration && (
                       <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
                         <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-zinc-400 block mb-1">
-                          Curation & Verification Standards
+                          {t('curation')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-normal">
                           {project.process.contentCuration}
@@ -457,7 +467,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                     {project.process.architectureData && (
                       <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
                         <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-zinc-400 block mb-1">
-                          Data Architecture & State Handling
+                          {t('architecture')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-normal">
                           {project.process.architectureData}
@@ -479,7 +489,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                 03
               </span>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight mt-1 mb-6">
-                Technical Challenges & Solutions
+                {t('challenges')}
               </h3>
 
               <div className="space-y-6">
@@ -493,7 +503,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                         {idx + 1}
                       </span>
                       <h4 className="text-base sm:text-lg md:text-xl font-bold text-zinc-900">
-                        {c.title || `Technical Hurdle ${idx + 1}`}
+                        {c.title || t('hurdle', { number: idx + 1 })}
                       </h4>
                     </div>
 
@@ -501,7 +511,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                       {/* Step 1: Challenge */}
                       <div className="p-4 rounded-xl bg-white border border-zinc-200/80 flex flex-col justify-between">
                         <span className="text-[11px] uppercase tracking-wider font-semibold text-amber-700 flex items-center gap-1.5 mb-2">
-                          <AlertCircle className="w-3.5 h-3.5" /> The Challenge
+                          <AlertCircle className="w-3.5 h-3.5" /> {t('challenge')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">{c.issue}</p>
                       </div>
@@ -509,7 +519,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                       {/* Step 2: Explored */}
                       <div className="p-4 rounded-xl bg-white border border-zinc-200/80 flex flex-col justify-between">
                         <span className="text-[11px] uppercase tracking-wider font-semibold text-zinc-500 flex items-center gap-1.5 mb-2">
-                          <Lightbulb className="w-3.5 h-3.5" /> Explored Options
+                          <Lightbulb className="w-3.5 h-3.5" /> {t('options')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">{c.attempted}</p>
                       </div>
@@ -517,7 +527,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                       {/* Step 3: Decision */}
                       <div className="p-4 rounded-xl bg-white border border-zinc-200/80 flex flex-col justify-between">
                         <span className="text-[11px] uppercase tracking-wider font-semibold text-zinc-800 flex items-center gap-1.5 mb-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-600" /> Chosen Solution
+                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-600" /> {t('chosen')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">{c.solution}</p>
                       </div>
@@ -525,7 +535,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                       {/* Step 4: Rationale */}
                       <div className="p-4 rounded-xl bg-white border border-zinc-200/80 flex flex-col justify-between">
                         <span className="text-[11px] uppercase tracking-wider font-semibold text-blue-700 flex items-center gap-1.5 mb-2">
-                          <Compass className="w-3.5 h-3.5" /> Rationale & Trade-offs
+                          <Compass className="w-3.5 h-3.5" /> {t('rationale')}
                         </span>
                         <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">{c.reason}</p>
                       </div>
@@ -545,14 +555,14 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                     04
                   </span>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight mt-1 mb-4">
-                    Outcomes & Tangible Impact
+                    {t('outcomes')}
                   </h3>
                   <div className="p-5 rounded-2xl bg-zinc-950 text-white mb-4">
                     <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-1.5">
-                      Scope Delivered
+                      {t('scope')}
                     </span>
                     <div className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                      {project.results.modulesCount || 'Full Production Release'}
+                      {project.results.modulesCount || t('production')}
                     </div>
                     <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
                       {project.results.summary}
@@ -561,7 +571,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                   {project.results.practicalImpact && (
                     <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200/80">
                       <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 block mb-1.5">
-                        Practical Application
+                        {t('application')}
                       </span>
                       <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-normal">
                         {project.results.practicalImpact}
@@ -574,19 +584,19 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                   onClick={() =>
                     setActiveLightboxImage({
                       src: chapter4Image,
-                      alt: 'Outcomes View',
+                      alt: t('outcomesImage'),
                     })
                   }
                   className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-black/[0.08] shadow-2xs cursor-pointer group self-center"
                 >
                   <img
                     src={chapter4Image}
-                    alt="Outcomes View"
+                    alt={t('outcomesImage')}
                     className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-900 shadow-md">
-                      Inspect Full View
+                      {t('inspect')}
                     </span>
                   </div>
                 </div>
@@ -598,14 +608,14 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
         /* Legacy Overview Fallback */
         <section className="bg-white rounded-[28px] sm:rounded-[40px] border border-black/[0.06] shadow-2xs p-6 sm:p-10 md:p-12 mb-8 sm:mb-12">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 mb-4">
-            Project Overview
+            {t('overview')}
           </h2>
           <div className="space-y-4 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
-            {project.overview && project.overview.length > 0 ? (
+            {overviewContent || (project.overview && project.overview.length > 0 ? (
               project.overview.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)
             ) : (
               <p>{project.subtitle}</p>
-            )}
+            ))}
           </div>
         </section>
       )}
@@ -617,10 +627,10 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
             <div>
               <p className="text-xs font-mono font-semibold tracking-widest uppercase text-zinc-400 mb-2 flex items-center gap-2">
                 <span className="w-4 h-px bg-zinc-400 inline-block" />
-                <span>03 / INTERFACE GALLERY</span>
+                <span>{t('gallerySection')}</span>
               </p>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-950">
-                Visual Showcase & <span className="font-serif italic font-normal text-zinc-500">Previews</span>
+                {t.rich('galleryHeading', { em: (text) => <span className="font-serif italic font-normal text-zinc-500">{text}</span> })}
               </h3>
             </div>
 
@@ -632,7 +642,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
               <button
                 onClick={handlePrevSlide}
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-zinc-200 bg-white hover:bg-zinc-50 flex items-center justify-center text-zinc-700 hover:text-zinc-950 transition-colors shadow-2xs cursor-pointer"
-                aria-label="Previous screenshot"
+                aria-label={t('previousScreenshot')}
               >
                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -640,7 +650,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
               <button
                 onClick={handleNextSlide}
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-zinc-200 bg-white hover:bg-zinc-50 flex items-center justify-center text-zinc-700 hover:text-zinc-950 transition-colors shadow-2xs cursor-pointer"
-                aria-label="Next screenshot"
+                aria-label={t('nextScreenshot')}
               >
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -669,7 +679,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                   if (!hasMovedRef.current) {
                     setActiveLightboxImage({
                       src: item.imageUrl,
-                      alt: item.caption || `${project.title} Screenshot ${idx + 1}`,
+                      alt: item.alt || item.caption || t('screenshot', { name: project.title, number: idx + 1 }),
                     })
                   }
                 }}
@@ -678,7 +688,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                   {item.imageUrl && item.imageUrl.trim() !== '' && (
                     <Image
                       src={item.imageUrl}
-                      alt={item.caption || `${project.title} Screenshot ${idx + 1}`}
+                      alt={item.alt || item.caption || t('screenshot', { name: project.title, number: idx + 1 })}
                       fill
                       sizes="(max-width: 1200px) 100vw, 1200px"
                       className="object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-[1.01]"
@@ -698,7 +708,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
 
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-zinc-900 shadow-md flex items-center gap-1.5">
                     <Eye className="w-3.5 h-3.5 text-zinc-600" />
-                    <span>Inspect Full View</span>
+                    <span>{t('inspect')}</span>
                   </div>
                 </div>
               </div>
@@ -716,12 +726,12 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                     ? 'border-2 border-zinc-950 scale-105 shadow-sm opacity-100 ring-2 ring-zinc-950/10'
                     : 'border-zinc-200/80 opacity-50 hover:opacity-90'
                 }`}
-                aria-label={`Go to screenshot ${idx + 1}`}
+                aria-label={t('goToScreenshot', { number: idx + 1 })}
               >
                 {item.imageUrl && item.imageUrl.trim() !== '' && (
                   <Image
                     src={item.imageUrl}
-                    alt={item.caption || `Thumbnail ${idx + 1}`}
+                    alt={item.alt || item.caption || t('thumbnail', { number: idx + 1 })}
                     fill
                     sizes="120px"
                     className="object-cover"
@@ -734,20 +744,20 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
       )}
 
       {/* 8. SDv26 RETROSPECTIVE & FUTURE ROADMAP */}
-      {project.lessons && (
+      {!overviewContent && project.lessons && (
         <section className="bg-white rounded-[28px] sm:rounded-[40px] border border-black/[0.06] shadow-2xs p-6 sm:p-10 md:p-12 mb-8 sm:mb-12">
           <p className="text-xs font-mono font-semibold tracking-widest uppercase text-zinc-400 mb-2 flex items-center gap-2">
             <span className="w-4 h-px bg-zinc-400 inline-block" />
-            <span>04 / RETROSPECTIVE & ROADMAP</span>
+            <span>{t('roadmapSection')}</span>
           </p>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-950 mb-6 sm:mb-8">
-            Key Takeaways & <span className="font-serif italic font-normal text-zinc-500">Future Milestones</span>
+            {t.rich('roadmapHeading', { em: (text) => <span className="font-serif italic font-normal text-zinc-500">{text}</span> })}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <div className="p-6 rounded-2xl sm:rounded-3xl bg-zinc-50 border border-zinc-200/80">
               <span className="text-xs font-mono uppercase tracking-wider font-bold text-zinc-400 block mb-2">
-                What To Do Differently (Retrospective)
+                {t('retrospective')}
               </span>
               <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-normal">
                 {project.lessons.whatToDoDifferently}
@@ -756,7 +766,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
 
             <div className="p-6 rounded-2xl sm:rounded-3xl bg-zinc-50 border border-zinc-200/80">
               <span className="text-xs font-mono uppercase tracking-wider font-bold text-zinc-400 block mb-2">
-                Next Steps & Architectural Roadmap
+                {t('nextSteps')}
               </span>
               <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-normal">
                 {project.lessons.nextSteps}
@@ -770,13 +780,13 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
       {nextProject && (
         <section>
           <Link
-            href={`/projects/${nextProject.slug}`}
+            href={localePath(`/projects/${nextProject.slug}`, nextLocale)}
             className="group block bg-zinc-950 text-white rounded-[28px] sm:rounded-[40px] p-6 sm:p-12 md:p-16 hover:bg-zinc-900 transition-colors shadow-sm"
           >
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 block mb-2">
-                  Next Case Study →
+                  {t('nextCaseStudy')}
                 </span>
                 <h4 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white group-hover:text-zinc-200 transition-colors">
                   {cleanText(nextProject.title)}
@@ -786,7 +796,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
                 </p>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold text-zinc-950 group-hover:bg-zinc-100 transition-colors shrink-0 self-end sm:self-auto">
-                <span>View Case Study</span>
+                <span>{t(nextLocale === locale ? 'viewCaseStudy' : 'viewCaseStudyEnglish')}</span>
                 <ArrowUpRight className="w-4 h-4 text-zinc-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
             </div>
@@ -807,7 +817,7 @@ export function ProjectDetailsView({ project, nextProject }: ProjectDetailsViewP
             <button
               onClick={() => setActiveLightboxImage(null)}
               className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-              aria-label="Close image viewer"
+              aria-label={t('closeImage')}
             >
               <X className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>

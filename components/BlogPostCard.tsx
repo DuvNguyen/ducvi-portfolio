@@ -1,3 +1,5 @@
+import { useLocale, useTranslations } from 'next-intl'
+import { localePath } from '@/i18n/routing'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Calendar, Clock } from 'lucide-react'
@@ -10,19 +12,24 @@ interface BlogPostCardProps {
 }
 
 export function BlogPostCard({ post, imageSizes, heading: Heading = 'h2' }: BlogPostCardProps) {
+  const t = useTranslations('Blog')
+  const locale = useLocale()
+  const postLocale = post.locale ?? 'en'
+  const englishFallback = locale === 'vi' && postLocale === 'en'
   const formattedDate = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString('en-US', {
+    ? new Date(post.publishedAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US', {
         month: 'short',
         day: 'numeric',
         year: 'numeric',
       })
-    : 'Recent'
+    : t('recent')
 
   return (
     <article className="group flex h-full min-w-0 overflow-hidden rounded-3xl border border-zinc-200/90 bg-white shadow-2xs transition-shadow duration-200 hover:border-zinc-300 hover:shadow-md">
       <Link
-        href={`/blog/${post.slug}`}
-        aria-label={post.title}
+        href={localePath(`/blog/${post.slug}`, postLocale)}
+        hrefLang={postLocale}
+        aria-label={englishFallback ? `${post.title} (${t('english')})` : post.title}
         className="flex min-w-0 flex-1 flex-col rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-950"
       >
         {post.imageUrl && (
@@ -45,15 +52,18 @@ export function BlogPostCard({ post, imageSizes, heading: Heading = 'h2' }: Blog
               </span>
               <span className="inline-flex items-center gap-1 font-medium bg-zinc-100 px-2 py-0.5 rounded-full">
                 <Clock className="w-3 h-3 text-zinc-400" />
-                {post.readingTime || '5 min read'}
+                {locale === 'vi' && /^\d+ min read$/.test(post.readingTime)
+                  ? t('readingTime', { minutes: parseInt(post.readingTime, 10) })
+                  : post.readingTime || t('readingTime', { minutes: 5 })}
               </span>
             </div>
 
-            <Heading className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 group-hover:text-zinc-700 transition-colors line-clamp-2 leading-snug">
+            {englishFallback && <p className="mb-2 text-xs font-semibold text-zinc-600">{t('english')}</p>}
+            <Heading lang={postLocale} className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 group-hover:text-zinc-700 transition-colors line-clamp-2 leading-snug">
               {post.title}
             </Heading>
 
-            <p className="mt-3 text-sm text-zinc-600 line-clamp-3 leading-relaxed font-normal">
+            <p lang={postLocale} className="mt-3 text-sm text-zinc-600 line-clamp-3 leading-relaxed font-normal">
               {post.excerpt}
             </p>
           </div>
@@ -76,7 +86,7 @@ export function BlogPostCard({ post, imageSizes, heading: Heading = 'h2' }: Blog
             </div>
 
             <span className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 transition-colors group-hover:text-zinc-600" aria-hidden="true">
-              Read
+              {t('read')}
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
           </div>

@@ -125,14 +125,14 @@ export const defaultProfile: ProfileData = {
   availability: 'Available Immediately • Full-Time',
   heroHeadline: 'Building RESTful APIs, maintainable backends, and distributed systems.',
   heroBio:
-    'Backend & Software Engineer specializing in NestJS, Spring Boot, PostgreSQL, and distributed architectures. Focused on clean system design, sub-millisecond Redis caching, event-driven pipelines, and shipping reliable applications.',
-  portraitGreeting: 'hi! Do you need anything from me? scroll below for more.',
+    "I'm a backend engineer working with NestJS, Spring Boot, PostgreSQL, and distributed systems. I focus on clear API design, Redis caching, event-driven pipelines, and shipping maintainable software.",
+  portraitGreeting: 'Hi! Scroll down for my background and projects.',
   aboutSubtitle:
-    'Backend-focused software engineer specializing in distributed architectures, clean API contracts, and practical AI integrations.',
+    'I build backend services, clean API contracts, and practical AI features.',
   aboutParagraphs: [
-    "Hi, I'm Vi Nguyen, a software engineer with a strong focus on backend systems, clean architecture, and scalable web applications. My core expertise centers around NestJS, Java Spring Boot, TypeScript, and databases like PostgreSQL and Redis.",
-    "I focus on solving practical engineering problems: designing granular multi-role RBAC security models, eliminating query bottlenecks, orchestrating event-driven messaging with RabbitMQ, and integrating practical AI recommendation workflows. I treat every project with production standards, emphasizing type safety, automated CI/CD pipelines, comprehensive API contracts, and maintainability.",
-    "I focus on writing reliable, testable code and building end-to-end systems that solve practical problems. Always open to technical discussions, code reviews, and engineering collaborations.",
+    "I'm Vi Nguyen, a software engineer focused on backend systems, modular architecture, and web applications. I work mainly with NestJS, Java Spring Boot, TypeScript, PostgreSQL, and Redis.",
+    'I enjoy working on concrete problems: multi-role RBAC permissions, SQL query tuning, asynchronous messaging with RabbitMQ, and integrating AI workflows into real products. I care about type safety, automated CI/CD checks, clear API contracts, and code that is easy to maintain.',
+    'I prioritize testable code and systems built for real use. I am always open to technical discussions, code reviews, and engineering collaboration.',
   ],
   skills: [
     {
@@ -246,32 +246,32 @@ export const defaultProfile: ProfileData = {
     {
       title: 'Backend Architecture',
       description:
-        'Designing modular RESTful APIs, layered services, and maintainable backends with NestJS and Spring Boot.',
+        'Designing modular REST APIs, layered services, and maintainable backends with NestJS and Spring Boot.',
     },
     {
       title: 'Database & Caching',
       description:
-        'Relational schema modeling, query optimization with PostgreSQL, and sub-millisecond Redis caching.',
+        'Relational schema modeling, PostgreSQL query tuning, and Redis caching.',
     },
     {
       title: 'Product Development',
       description:
-        'Building modern web interfaces with Next.js 15 and React 19 that connect directly to scalable backend services.',
+        'Building web interfaces with Next.js 15 and React 19 connected directly to backend services.',
     },
     {
       title: 'Conversational Alignment',
       description:
-        'Connecting by speaking out. Proactive in discussing requirements, clarifying ambiguities through direct conversation, and articulating trade-offs openly.',
+        'Clarifying requirements early, discussing technical trade-offs openly, and keeping teams aligned.',
     },
     {
       title: 'AI & Agentic Workflows',
       description:
-        'Leveraging modern AI tools (Claude Code, Antigravity, MCP servers, SKILL.md runbooks, plugins, and structured prompt reviews) to accelerate engineering delivery.',
+        'Using AI developer tools (Claude Code, Antigravity, MCP servers, SKILL.md specs, and structured code reviews) to speed up implementation and verification.',
     },
   ],
-  contactHeading: "Let's discuss how I can bring value to your engineering team",
+  contactHeading: "Let's talk about how I can help your team",
   contactSubtitle:
-    'Open for backend engineering roles, technical discussions, and architectural collaboration. My inbox is always open.',
+    'Open to backend engineering roles, technical discussions, and project collaboration.',
   marqueeSkills: [
     'NestJS',
     'Spring Boot',
@@ -308,89 +308,89 @@ export const defaultProjects: ProjectItem[] = [
     title: 'StudyMate: LMS',
     slug: 'studymate',
     order: 1,
-    role: 'Lead Full-Stack Developer (Solo Project)',
+    role: 'Full-Stack Developer (Solo Project)',
     subtitle:
-      'A Learning Management System engineered for disciplined backend development, featuring role-based access control, modular curriculum trees, and low-latency video streaming.',
-    statusBadge: 'Fullstack LMS 📚',
+      'A learning management system for structured backend study, with role-based access control, hierarchical courses, and CDN-backed video playback.',
+    statusBadge: 'Fullstack LMS',
     stats: [
       {
         value: '4',
         label: 'Core Engineering Tracks',
-        description: 'DSA, OOP, System Design, and Spring Boot structured curriculum.',
+        description: 'Structured curriculum covering DSA, OOP, System Design, and Spring Boot.',
       },
       {
         value: '20+',
         label: 'Specialized Modules',
-        description: 'Deep dive topics covering algorithms, enterprise patterns, and interview prep.',
+        description: 'Topic modules covering algorithms, design patterns, and interview prep.',
       },
       {
         value: '90%',
         label: 'Bandwidth Offloaded',
-        description: 'Hybrid Cloudinary CDN and YouTube delivery for adaptive low-latency streaming.',
+        description: 'Cloudinary CDN and YouTube delivery for low-latency video playback.',
       },
     ],
     imageUrl: '/assets/png/studymate/homepage.png',
     problemStatement:
-      'Learning enterprise software engineering (from Data Structures & Algorithms and Object-Oriented Design to Spring Boot and Distributed Systems) often overwhelms developers due to fragmented tutorials, unverified roadmaps, and a lack of structured retention tracking. StudyMate was conceived to bridge this gap: a purpose-built learning platform combining validated curriculum tracks, real-world coding benchmarks, and an interactive study workflow.',
+      'Self-studying backend engineering (from Data Structures and Algorithms and OOP to Spring Boot and distributed systems) often means jumping between scattered tutorials without a clear sequence or progress tracking. I built StudyMate to organize those topics into structured tracks with built-in practice exercises.',
     process: {
       tabRationale:
-        'Structured into 4 fundamental pillars (DSA, OOP, System Design, Spring Boot) to guide learners through a disciplined engineering progression, transitioning from algorithmic problem-solving and clean object modeling to cloud-native enterprise backend architectures.',
+        'I split the curriculum into 4 tracks (DSA, OOP, System Design, and Spring Boot) so learners progress from problem-solving and object modeling to backend architecture.',
       contentCuration:
-        'Curated and cross-referenced against authoritative global standards: NeetCode 150 for core algorithms, roadmap.sh for career progression milestones, Joshua Bloch’s "Effective Java" for best practices, and official Spring.io architecture references.',
+        'The material is cross-referenced against NeetCode 150 for algorithms, roadmap.sh for topic sequencing, Joshua Bloch\'s "Effective Java", and the official Spring documentation.',
       architectureData:
-        'Organized hierarchically into Course → Section → Lesson → Exercise entities stored in PostgreSQL via TypeORM. Next.js 15 Incremental Static Regeneration (ISR) ensures sub-second lesson rendering, paired with hybrid video streaming across Cloudinary CDN and YouTube APIs.',
+        'Courses, sections, lessons, and exercises are stored in PostgreSQL via TypeORM. Next.js 15 uses Incremental Static Regeneration (ISR) for fast lesson loads, and the video player supports Cloudinary CDN and YouTube streams.',
     },
     challenges: [
       {
         title: 'Low-Latency Educational Video Streaming',
         issue:
-          'Streaming raw high-definition instructional video directly from self-hosted storage caused bandwidth bottlenecks and high initial buffering times on mobile networks.',
+          'Streaming high-definition video directly from the backend server caused bandwidth bottlenecks and slow buffering on mobile connections.',
         attempted:
-          'Self-hosting video assets directly on the primary backend file server and Node.js streaming pipe.',
+          'Hosting video files on the backend server and streaming them through Node.js.',
         solution:
-          'Engineered a unified hybrid media player integrating Cloudinary CDN with adaptive bitrate delivery and YouTube API fallbacks.',
+          'Built a hybrid player that serves adaptive streams from Cloudinary CDN and falls back to the YouTube API.',
         reason:
-          'Offloaded 90% of egress traffic from the core backend, enabled smooth playback across variable bandwidth conditions, and drastically cut infrastructure costs.',
+          'Offloaded 90% of video egress from the backend, reduced hosting cost, and kept playback steady on slower networks.',
       },
       {
         title: 'Real-Time User Synchronization with Clerk & Webhooks',
         issue:
-          'External authentication via Clerk created potential race conditions and state desynchronization with internal PostgreSQL profile records during onboarding.',
+          'External sign-ups in Clerk could race with internal PostgreSQL user creation during onboarding.',
         attempted:
-          'Client-side polling from the frontend immediately following identity token generation.',
+          'Polling the backend from the frontend right after receiving the auth token.',
         solution:
-          'Implemented an asynchronous Webhook pipeline with Svix cryptographic signature verification and transactional atomic upserts.',
+          'Added an asynchronous webhook handler with Svix signature verification and transactional upserts.',
         reason:
-          'Guaranteed strict eventual consistency between authentication sessions and application state with zero client-side latency overhead.',
+          'Kept auth sessions and database user records consistent without extra client polling.',
       },
       {
         title: 'Multi-Tier Role-Based Access Control (RBAC)',
         issue:
-          'Managing granular authorization boundaries across 4 distinct user tiers (Student, Instructor, Staff, Admin) risked permission leakage and code duplication across controllers.',
-        attempted: 'Imperative inline role checking within each individual route controller.',
+          'Managing permissions across 4 roles (Student, Instructor, Staff, Admin) risked permission leaks and duplicated checks across controllers.',
+        attempted: 'Checking user roles inline inside each route handler.',
         solution:
-          'Engineered NestJS custom metadata reflection decorators and reusable Guard layers.',
+          'Built custom NestJS metadata decorators and a shared Guard layer to declare required permissions per endpoint.',
         reason:
-          'Centralized all authorization logic in a declarative, DRY paradigm, preventing privilege escalation and making future role extensions effortless.',
+          'Centralized authorization rules in one place and made adding new roles straightforward.',
       },
     ],
     results: {
       modulesCount: '4 Core Tracks, 20+ Modules, 100+ Exercises',
       summary:
-        'Engineered an end-to-end full-stack learning platform with sub-second page transitions, granular RBAC security, and an interactive checkout simulator.',
+        'Shipped a full-stack learning platform with fast page transitions, role-based access control, and a simulated checkout flow.',
       practicalImpact:
-        'Actively utilized as a structured personal training hub and interview preparation resource, successfully helping peers organize their backend software knowledge.',
+        'I use it as a personal study and interview-prep hub, and peers have used it to organize their backend study.',
     },
     lessons: {
       whatToDoDifferently:
-        'Incorporate Redis cache invalidation layers for high-traffic course catalogs upfront rather than relying solely on database read queries during early stages.',
+        'I would add Redis caching and invalidation for high-traffic course catalogs earlier instead of relying solely on database reads.',
       nextSteps:
-        'Integrate an in-browser sandbox code runner powered by WebAssembly/Docker and an AI-powered conversational tutor for real-time problem hints.',
+        'Add an in-browser code runner using WebAssembly or Docker and a context-aware study assistant for exercise hints.',
     },
     overview: [
-      'StudyMate is a comprehensive E-Learning platform engineered with a focus on scalability and security. The system manages complex permissions across four distinct roles: Students, Instructors, Staff, and Admins, ensuring a tailored experience for every user type.',
-      'The backend is built on NestJS and TypeScript, adhering to SOLID principles and layered architecture. It handles an end-to-end e-commerce flow, including course enrollments, shopping carts, and an internal wallet system for instructor payouts. Integration with Clerk for authentication and Svix for real-time user synchronization ensures a seamless and secure onboarding process.',
-      'On the frontend, Next.js 15 and React 19 power a responsive UI. Features include a unified video player for YouTube and CDN content, instant search with URL synchronization, and data-rich analytics dashboards for administrators.',
+      'StudyMate is an e-learning platform built around role-based permissions and structured backend courses. It separates access across four roles: Students, Instructors, Staff, and Admins.',
+      'The backend uses NestJS and TypeScript with a layered architecture. It handles course enrollments, shopping carts, and an internal wallet for instructor payouts, with Clerk for authentication and Svix webhooks to sync user records.',
+      'The frontend uses Next.js 15 and React 19, featuring a unified video player for YouTube and CDN streams, URL-synced search, and admin analytics dashboards.',
     ],
     toolsUsed: [
       'NestJS',
@@ -424,87 +424,87 @@ export const defaultProjects: ProjectItem[] = [
     order: 2,
     role: 'Backend Lead & AI Integration (University Team Project)',
     subtitle:
-      'A curated second-hand sneaker marketplace featuring multi-dimensional filtering, dynamic catalog indexing, and an AI-driven personalized recommendation assistant.',
-    statusBadge: 'Spring Boot + AI 👟',
+      'A second-hand sneaker marketplace with multi-attribute filtering, catalog indexing, and a DeepSeek-powered recommendation assistant.',
+    statusBadge: 'Spring Boot + AI',
     stats: [
       {
         value: '500+',
         label: 'Cataloged Sneaker Models',
-        description: 'Standardized condition appraisals and metadata across top streetwear brands.',
+        description: 'Standardized condition grades and metadata across major streetwear brands.',
       },
       {
         value: '65%',
         label: 'Query Latency Reduction',
-        description: 'JPA Specifications combined with Redis cache cutting response times below 90ms.',
+        description: 'JPA Specifications and Redis caching cut response times below 90ms.',
       },
       {
         value: '1',
         label: 'AI Conversational Stylist',
-        description: 'Contextual DeepSeek recommendation engine tailoring suggestions to buyer budget.',
+        description: 'DeepSeek recommendation assistant matching buyer style, size, and budget.',
       },
     ],
     imageUrl: '/assets/png/vietsneaker/homepage.png',
     problemStatement:
-      'The circular fashion and second-hand sneaker market in Southeast Asia suffers from fragmented marketplaces, inconsistent condition grading, and high friction in finding exact sizing. Buyers struggle with discovery and authenticity verification, while sellers lack automated pricing benchmarks. VietSneaker was built to provide a reliable marketplace tailored to sneaker enthusiasts.',
+      'Second-hand sneakers are sold across fragmented groups where condition grading is inconsistent and exact sizing is hard to filter. Buyers spend too much time verifying listings, and sellers lack clear pricing references. We built VietSneaker to organize listings around standardized condition grades and fast multi-attribute search.',
     process: {
       tabRationale:
-        '[Studio Placeholder: Category hierarchy criteria] Decomposed the platform into high-efficiency subsystems: Dynamic Product Catalog, Multi-Attribute Filter Engine (brand, condition grade, size, silhouette), Transaction Cart & Checkout, and an Admin Verification Console.',
+        'We split the platform into four modules: Product Catalog, Multi-Attribute Filter Engine (brand, condition grade, size, silhouette), Cart & Checkout, and an Admin Verification Console.',
       contentCuration:
-        '[Studio Placeholder: Sneaker grading standards] Standardized metadata across 500+ sneaker references from major brands (Nike, Adidas, Jordan); established rigorous condition appraisal standards (8/10, 9/10, Deadstock) and dynamic market pricing brackets.',
+        'We standardized metadata for 500+ sneaker models from Nike, Adidas, and Jordan, using clear condition grades (8/10, 9/10, Deadstock) and reference price ranges.',
       architectureData:
-        'Layered Controller-Service-Repository architecture built with Spring Boot and Spring Data JPA over MySQL. Redis caching handles frequent catalog queries, while OpenRouter/DeepSeek API endpoints power the contextual AI recommendation engine.',
+        'The backend uses a layered Controller-Service-Repository structure in Spring Boot and Spring Data JPA over MySQL. Redis caches frequent catalog queries, and OpenRouter/DeepSeek handles contextual recommendations.',
     },
     challenges: [
       {
         title: 'Contextual Sneaker Recommendation via Generative AI',
         issue:
-          'New users lack historical interaction data (cold-start problem), rendering traditional collaborative filtering methods ineffective for personalized discovery.',
+          'New users have no interaction history (cold-start), so collaborative filtering cannot generate useful recommendations.',
         attempted:
-          'Hardcoded static recommendation rules based purely on top-selling inventory.',
+          'Static rules that only recommended top-selling inventory.',
         solution:
-          'Integrated OpenRouter / DeepSeek API with prompt-engineered contextual analysis combined with structured product catalog metadata.',
+          'Connected OpenRouter and DeepSeek with structured product catalog metadata to interpret user prompts.',
         reason:
-          'Delivered a conversational sales assistant experience capable of interpreting nuanced style preferences, sizing nuances, and budget constraints.',
+          'Buyers can describe their style, size, and budget in plain language and get relevant catalog matches.',
       },
       {
         title: 'High-Performance Multi-Facet Filtering at Scale',
         issue:
-          'Complex database queries combining brand, sizing, condition rating, and price range resulted in high MySQL latency as inventory grew.',
+          'Combining brand, size, condition rating, and price filters in MySQL increased query latency as the catalog grew.',
         attempted:
-          'Complex dynamic SQL queries with multiple nested JOINs and wildcard LIKE operators.',
+          'Dynamic SQL queries with nested JOINs and wildcard LIKE operators.',
         solution:
-          'Implemented Spring Data JPA Specifications combined with Redis query cache layers for popular filter permutations.',
+          'Used Spring Data JPA Specifications with Redis caching for common filter combinations.',
         reason:
-          'Reduced API response times by 65% (from 280ms to under 90ms), maintaining smooth browsing and sub-second pagination.',
+          'Cut API response times by 65% (from 280ms to under 90ms) and kept pagination fast.',
       },
       {
         title: 'Stateless Authentication with Google OAuth2 & JWT',
         issue:
-          'Needed to support both third-party Google OAuth2 sign-in and local credentials while maintaining secure session longevity and revocation.',
-        attempted: 'Server-side stateful HTTP session storage in backend memory.',
+          'We needed to support both Google OAuth2 sign-in and local accounts while still being able to revoke sessions.',
+        attempted: 'Storing stateful HTTP sessions in backend memory.',
         solution:
-          'Stateless Spring Security architecture utilizing dual JWTs (Access Token + Refresh Token rotation backed by Redis).',
+          'Used stateless Spring Security with short-lived access tokens and Redis-backed refresh token rotation.',
         reason:
-          'Maintained total horizontal scalability across backend instances while mitigating token compromise risks via automated rotation.',
+          'Kept backend instances stateless while limiting exposure if a refresh token is compromised.',
       },
     ],
     results: {
       modulesCount: '500+ Cataloged Sneakers, 12 Smart Filters, 1 AI Stylist',
       summary:
-        'Successfully developed a production-ready circular commerce platform for authentic second-hand sneakers, combining rapid faceted search with an AI styling assistant.',
+        'Built a second-hand sneaker marketplace combining fast multi-facet search with a conversational recommendation assistant.',
       practicalImpact:
-        'Awarded top honors in university senior project evaluation; demonstrated an end-to-end commerce pipeline from merchant listing to customer fulfillment.',
+        'Earned top marks in our senior university project evaluation and demonstrated the full flow from seller listing to order fulfillment.',
     },
     lessons: {
       whatToDoDifferently:
-        '[Studio Placeholder: Team workflow learnings] Establish stricter OpenAPI/Swagger API contracts earlier in the development sprint to minimize frontend-backend integration bottlenecks.',
+        'Lock down OpenAPI/Swagger contracts earlier in the sprint so frontend and backend integration does not stall on schema mismatches.',
       nextSteps:
-        '[Studio Placeholder: Payment integration roadmap] Integrate automated payment webhooks (VNPay / Stripe) and implement a reverse-auction bidding feature for rare sneaker drops.',
+        'Add payment webhooks (VNPay / Stripe) and a reverse-auction bidding flow for limited sneaker drops.',
     },
     overview: [
-      'VietSneaker is a specialized marketplace designed to provide a smooth shopping experience for second-hand sneaker enthusiasts. The platform balances an intuitive customer interface with an administrative system for inventory and revenue management.',
-      'The backend is built with Java and Spring Boot, implementing a layered architecture with Spring Security, JWT, and OAuth2 for secure role-based access control. Key features include a dynamic product catalog, advanced search/filtering, and an AI-driven recommendation engine integrated via OpenRouter/DeepSeek APIs.',
-      'The frontend utilizes Next.js and TypeScript for a responsive, SEO-optimized experience, featuring a modern UI built with Tailwind CSS and Shadcn UI.',
+      'VietSneaker is a second-hand sneaker marketplace with a buyer-facing storefront and an admin console for inventory and order management.',
+      'The backend is built with Java and Spring Boot using Spring Security, JWT, and OAuth2 for role-based access control. It supports multi-attribute catalog filtering and an AI recommendation assistant via OpenRouter/DeepSeek.',
+      'The frontend uses Next.js, TypeScript, Tailwind CSS, and Shadcn UI.',
     ],
     toolsUsed: [
       'Java',
@@ -534,10 +534,10 @@ export const defaultProjects: ProjectItem[] = [
     title: 'Slack: Chat Platform',
     slug: 'slack',
     order: 3,
-    role: 'Solo Backend & Cloud Architect (Personal Research Project)',
+    role: 'Backend & Cloud Architect (Personal Project)',
     subtitle:
-      'A distributed real-time messaging architecture engineered with NestJS, Apache Kafka, Socket.IO, and Redis, implementing a strict Database-per-Service microservices pattern.',
-    statusBadge: 'Microservices & Kafka 💬',
+      'A real-time messaging system built with NestJS, Apache Kafka, Socket.IO, and Redis, using a Database-per-Service microservices architecture.',
+    statusBadge: 'Microservices & Kafka',
     stats: [
       {
         value: '3',
@@ -547,77 +547,77 @@ export const defaultProjects: ProjectItem[] = [
       {
         value: '0ms',
         label: 'Cross-Replica Broadcast Lag',
-        description: 'Socket.IO horizontal scaling powered by Redis Pub/Sub multi-node message distribution.',
+        description: 'Horizontal Socket.IO scaling via Redis Pub/Sub message distribution.',
       },
       {
         value: 'Zero-Loss',
         label: 'Partitioned Ordering',
-        description: 'Apache Kafka event streams with channelId partitioning ensuring strict sequence delivery.',
+        description: 'Kafka event streams partitioned by channelId to preserve message order.',
       },
     ],
     imageUrl: '/assets/png/slack/homepage.png',
     problemStatement:
-      'Monolithic chat applications inevitably encounter severe concurrency bottlenecks as concurrent active connections (CCU) scale: unified databases experience thread exhaustion, message history queries degrade real-time dispatch, and single-point failures can take down the entire collaboration platform. This project was developed as a deep engineering exploration into horizontally scalable distributed systems.',
+      'Monolithic chat apps hit concurrency limits as active connections grow: a single database handles both live writes and history queries, and a failure in one module can bring down the whole app. I built this project to practice horizontal scaling across decoupled microservices.',
     process: {
       tabRationale:
-        'Decomposed the architecture into 3 decoupled microservices: Identity Service (Authentication, Profile & SSO), Workspace Service (Workspaces, Channel Trees, Permissions), and Chat Service (Persistent Real-Time Messaging & Presence).',
+        'I split the backend into 3 services: Identity Service (auth, profile, SSO), Workspace Service (workspaces, channels, permissions), and Chat Service (real-time messaging and presence).',
       contentCuration:
-        '[Studio Placeholder: Distributed architecture references] Synthesized engineering design patterns from Slack and Discord architecture whitepapers, focusing on WebSocket connection handling, Redis Pub/Sub multiplexing, and Kafka event streaming.',
+        'I modeled the messaging flow on public Slack and Discord architecture write-ups, focusing on WebSocket connection handling, Redis Pub/Sub fan-out, and Kafka event streams.',
       architectureData:
-        'Strict Database-per-Service pattern with 3 isolated PostgreSQL databases via TypeORM. Unified API Gateway handles ingress routing and JWT validation; Apache Kafka coordinates asynchronous cross-service domain events; Redis Socket.IO adapter distributes real-time broadcasts.',
+        'Each of the 3 services has its own PostgreSQL database via TypeORM. An API Gateway handles routing and JWT validation, Apache Kafka carries cross-service domain events, and the Redis Socket.IO adapter broadcasts live messages across replicas.',
     },
     challenges: [
       {
         title: 'Horizontal Scaling of WebSocket State across Replicas',
         issue:
-          'When scaling the Chat Service across multiple container instances, clients connected to different nodes could not receive instantaneous messages from one another.',
+          'When running multiple Chat Service instances, users connected to different containers could not receive each other\'s messages immediately.',
         attempted:
-          'Sticky sessions configured on the reverse proxy load balancer.',
+          'Sticky sessions on the reverse proxy load balancer.',
         solution:
-          'Implemented the Socket.IO Redis Adapter utilizing Redis Pub/Sub as the message distribution bus across all running nodes.',
+          'Added the Socket.IO Redis Adapter using Redis Pub/Sub to fan out messages across all running nodes.',
         reason:
-          'Allowed messages dispatched to any node to broadcast globally in sub-milliseconds, enabling seamless, zero-downtime horizontal pod autoscaling.',
+          'Messages published to any instance reach all connected clients, allowing Chat Service replicas to scale horizontally.',
       },
       {
         title: 'Guaranteed Message Ordering & Durability with Apache Kafka',
         issue:
-          'Under burst message traffic, asynchronous event processing risked out-of-order message persistence and delivery across active channels.',
+          'Under burst traffic, asynchronous message processing risked out-of-order persistence and delivery inside active channels.',
         attempted:
-          'Synchronous blocking database writes directly inside the incoming WebSocket handler.',
+          'Writing synchronously to PostgreSQL inside the incoming WebSocket handler.',
         solution:
-          'Partitioned Kafka message streams with channelId as the partition key, consumed by dedicated Consumer Groups.',
+          'Partitioned Kafka topics by channelId and consumed them with dedicated Consumer Groups.',
         reason:
-          'Ensured strict FIFO message ordering per channel, decoupled high-throughput write bursts from database constraints, and prevented message loss.',
+          'Preserved FIFO ordering per channel and decoupled message ingestion from database write latency.',
       },
       {
         title: 'Cross-Domain Data Isolation (Database-per-Service Pattern)',
         issue:
-          'The Chat Service required user metadata (usernames, avatars) for incoming messages but was strictly forbidden from querying the Identity database directly.',
+          'The Chat Service needed user display names and avatars, but could not query the Identity database directly.',
         attempted:
-          'Synchronous internal HTTP REST calls between services on every inbound message.',
+          'Synchronous internal HTTP calls between services on every incoming message.',
         solution:
-          'Implemented Event-Carried State Transfer via Kafka: Chat Service subscribes to UserUpdated events to maintain a lightweight local read cache.',
+          'Used Event-Carried State Transfer over Kafka: Chat Service subscribes to UserUpdated events and keeps a local read cache.',
         reason:
-          'Completely eliminated runtime coupling and synchronous latency overhead, allowing the Chat Service to remain fully operational even if Identity Service restarts.',
+          'Removed runtime coupling and synchronous hop latency, so Chat Service stays available even if Identity Service restarts.',
       },
     ],
     results: {
-      modulesCount: '3 Microservices, 1 API Gateway, Kafka & Redis Cluster',
+      modulesCount: '3 Microservices, 1 API Gateway, Kafka & Redis',
       summary:
-        'Engineered a highly resilient, enterprise-grade real-time messaging system modeling Slack’s architecture, with workspace channels, direct messages, and event-driven data propagation.',
+        'Built a real-time messaging system with workspace channels, direct messages, and event-driven data sync across services.',
       practicalImpact:
-        'Served as a comprehensive capstone for mastering distributed microservice patterns, asynchronous message queuing with Kafka, and high-concurrency WebSocket architectures.',
+        'Gave me hands-on experience with distributed microservices, Kafka partitioning, and multi-node WebSocket scaling.',
     },
     lessons: {
       whatToDoDifferently:
-        '[Studio Placeholder: Dev environment optimization] The initial local Docker Compose setup was memory-intensive running 3 PostgreSQL instances alongside Kafka and Zookeeper; separate lightweight dev profiles should be adopted earlier.',
+        'Set up lighter Docker Compose profiles early on instead of running 3 PostgreSQL instances, Kafka, and Zookeeper together for every local change.',
       nextSteps:
-        '[Studio Placeholder: Enterprise features roadmap] Implement S3 presigned URLs for large multimedia attachment handling and End-to-End Encryption (E2EE) for direct 1-on-1 private messaging.',
+        'Add S3 presigned URLs for large file attachments and end-to-end encryption (E2EE) for 1-on-1 direct messages.',
     },
     overview: [
-      'Slack is a comprehensive real-time communication platform built on a decoupled microservices architecture. Designed to emulate the core functionalities of Slack, it scales efficiently to support secure instant messaging, workspace configuration, and real-time updates.',
-      'The backend utilizes a Database-per-Service pattern with three distinct PostgreSQL databases mapped via TypeORM. A reverse-proxy API Gateway serves as the unified entry point for client traffic. This gateway forwards authentication, user settings, and SSO requests to the Identity Service, workspace and channel updates to the Workspace Service, and live messages to the Chat Service.',
-      'Real-time communications are enabled by WebSockets (Socket.IO), which are horizontally scaled using a Redis Adapter. Asynchronous background event streams are managed using Apache Kafka, ensuring reliability. The frontend is built on Next.js and styled with Tailwind CSS to deliver a highly interactive, responsive user experience.',
+      'This project is a real-time messaging platform built on a decoupled microservices architecture, implementing channels, workspaces, direct messages, and presence updates.',
+      'The backend follows the Database-per-Service pattern with three separate PostgreSQL databases via TypeORM. A reverse-proxy API Gateway routes auth and SSO requests to the Identity Service, workspace and channel updates to the Workspace Service, and live messaging to the Chat Service.',
+      'Socket.IO handles WebSocket connections and scales horizontally with a Redis Adapter, while Apache Kafka manages asynchronous event streams. The frontend is built with Next.js and Tailwind CSS.',
     ],
     toolsUsed: [
       'NestJS',
@@ -651,89 +651,89 @@ export const defaultProjects: ProjectItem[] = [
     order: 4,
     role: 'Backend & Applied AI Lead (University Capstone Project)',
     subtitle:
-      'An outpatient clinical healthcare platform engineered with 12+ Spring Boot microservices, PostgreSQL pgvector RAG, dual voice-to-text dictation, and evidence-based clinical decision support.',
-    statusBadge: 'Microservices & Clinical RAG 🏥',
+      'An outpatient clinical platform with 12+ Spring Boot microservices, PostgreSQL pgvector RAG, dual voice-to-text dictation, and evidence-cited clinical decision support.',
+    statusBadge: 'Microservices & Clinical RAG',
     stats: [
       {
         value: '12+',
         label: 'Decoupled Microservices',
-        description: 'Spring Boot 3 domain services with independent schemas, Eureka discovery, RabbitMQ event bus, and Spring Cloud Gateway.',
+        description: 'Spring Boot 3 domain services with separate schemas, Eureka discovery, RabbitMQ event bus, and Spring Cloud Gateway.',
       },
       {
         value: '1,095',
         label: 'Clinical Guideline Chunks',
-        description: 'Hybrid Search (HNSW dense vector + BM25 sparse full-text via RRF k=60) indexing Ministry of Health phác đồ, 15,844 ICD-10 codes, and 701 DDI pairs in pgvector.',
+        description: 'Hybrid Search (HNSW dense vector + BM25 sparse full-text via RRF k=60) indexing Ministry of Health guidelines, 15,844 ICD-10 codes, and 701 DDI pairs in pgvector.',
       },
       {
         value: '93.3%',
         label: 'Hit Rate@5 (RAG)',
         description:
-          'Evaluated via Stanford ARES achieving 93.3% Hit Rate@5 and 0.814 MRR benchmarked across 60 adversarial clinical queries comparing BGE-M3 vs Gemini.',
+          'Evaluated via Stanford ARES achieving 93.3% Hit Rate@5 and 0.814 MRR across 60 adversarial clinical queries comparing BGE-M3 vs Gemini.',
       },
     ],
     imageUrl: '/assets/png/careflow/homepage.png',
     problemStatement:
-      'Outpatient clinics in public hospitals face severe operational bottlenecks: physicians must process dozens of patients daily, track fluctuating vital signs, document detailed clinical notes, and review complex prescriptions against national guidelines in minutes. Fragmented legacy monoliths lack intelligent clinical decision support, while naive large language models suffer from medical hallucinations and lack Vietnamese clinical context. CareFlow was built to resolve these challenges through a resilient, decoupled microservices architecture with an evidence-grounded Clinical RAG system and real-time voice dictation.',
+      'Outpatient clinics in public hospitals face tight time pressure: doctors see dozens of patients a day, track vitals, write clinical notes, and check prescriptions against national guidelines within minutes. Legacy monoliths offer little decision support, while ungrounded LLMs risk medical hallucinations and miss Vietnamese clinical terminology. We built CareFlow as a microservices platform with an evidence-cited Clinical RAG assistant and real-time voice dictation.',
     process: {
       tabRationale:
-        'Architected into 12+ microservices following Domain-Driven Design (DDD) and Database-per-Service patterns: Identity & eKYC, Patient Demographics, Electronic Medical Records (EMR), Appointment Scheduling, FIFO Queue Engine, Clinical Consultation, Prescription & Pharmacy, Laboratory Orders, Push Notifications, Analytics, Hospital Directory, and AI Clinical Assistant.',
+        'We split the system into 12+ microservices following Domain-Driven Design (DDD) and Database-per-Service: Identity & eKYC, Patient Demographics, Electronic Medical Records (EMR), Appointment Scheduling, FIFO Queue Engine, Clinical Consultation, Prescription & Pharmacy, Laboratory Orders, Push Notifications, Analytics, Hospital Directory, and AI Clinical Assistant.',
       contentCuration:
-        'Curated and indexed official Vietnamese Ministry of Health clinical datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and Ministry of Health practice guidelines (Type 2 Diabetes, Hypertension, Community-Acquired Pneumonia). Structured with hierarchical breadcrumbs [Guideline > Specialty > Section] and dense 768-dimensional embeddings.',
+        'We indexed official Vietnamese Ministry of Health datasets: 15,844 ICD-10 disease records, 701 contraindicated drug-drug interaction (DDI) pairs from Decision 5948/QĐ-BYT, and practice guidelines for Type 2 Diabetes, Hypertension, and Community-Acquired Pneumonia. Each chunk stores a hierarchical breadcrumb [Guideline > Specialty > Section] and a 768-dimensional embedding.',
       architectureData:
-        'Polyglot persistence: dedicated PostgreSQL databases per microservice + PostgreSQL 16 pgvector (0.8.7) on port 5433 with HNSW and GIN indexes. Event-driven communication coordinated via RabbitMQ and Spring Cloud Gateway ingress. Next.js 15 doctor frontend styled with SJD Barcelona medical design principles, utilizing Zustand for atomic state updates.',
+        'Each microservice has its own PostgreSQL database, plus PostgreSQL 16 with pgvector (0.8.7) on port 5433 using HNSW and GIN indexes. RabbitMQ handles async domain events and Spring Cloud Gateway handles ingress routing. The Next.js 15 Doctor Web frontend follows SJD Barcelona clinical layout conventions and uses Zustand for isolated state updates.',
     },
     challenges: [
       {
         title: 'Mitigating Clinical Hallucinations with Hybrid RAG & Reciprocal Rank Fusion (RRF)',
         issue:
-          'Standard dense vector search frequently fails on exact drug names, chemical formulas, and medical codes, while simple keyword matching lacks semantic comprehension of complex clinical symptoms, risking life-critical medical hallucinations.',
+          'Dense vector search often misses exact drug names, chemical formulas, and ICD codes, while keyword search misses paraphrased clinical symptoms, increasing hallucination risk.',
         attempted:
           'Pure dense vector similarity search using Cosine distance alone.',
         solution:
-          'Implemented a two-tier Hybrid Search engine in Spring Boot 3 combining pgvector HNSW dense cosine search (<=>) with GIN BM25 sparse full-text ranking (tsv_content), fused using Reciprocal Rank Fusion (RRF, k=60) to retrieve Top 5 guideline chunks, accompanied by strict Human-in-the-Loop prompt guardrails and verifiable evidenceRefs citations.',
+          'Built a two-tier Hybrid Search engine in Spring Boot 3 combining pgvector HNSW dense cosine search (<=>) with GIN BM25 sparse full-text ranking (tsv_content), fused via Reciprocal Rank Fusion (RRF, k=60) to retrieve the Top 5 guideline chunks, with Human-in-the-Loop prompt guardrails and verifiable evidenceRefs citations.',
         reason:
-          'Achieved traceable clinical evidence linking directly to official Ministry of Health decisions, grounding model outputs and enforcing doctor-in-the-loop review before any clinical action.',
+          'Links generated answers directly to official Ministry of Health guidelines so clinicians can inspect the source evidence before acting.',
       },
       {
         title: 'Zero-Latency Voice Dictation & Eliminating Form Re-render Freezes',
         issue:
-          'Integrating real-time speech-to-text (Consultation STT) and live vital monitoring into a complex clinical workspace (>2,600 LOC) caused severe React re-rendering cascades, freezing keyboard input during doctor consultations.',
+          'Running real-time speech-to-text (Consultation STT) and live vitals updates inside a >2,600 LOC consultation workspace triggered React re-render cascades that froze keyboard input.',
         attempted:
-          'Centralized React Context Provider wrapping the entire consultation tree, triggering top-down re-renders on every streaming audio chunk and timer tick.',
+          'A single React Context Provider wrapping the entire consultation tree, re-rendering top-down on every audio chunk and timer tick.',
         solution:
-          'Engineered an isolated global store using Zustand (useVoiceStore), decoupling MediaRecorder audio capture, recording duration counters, and transcription status from UI components. Built an instant Cancel/Retry mechanism and an on-demand snapshot extractor that pulls form state only when switching to the AI assistant tab.',
+          'Moved audio capture (MediaRecorder), duration timers, and transcription status into an isolated Zustand store (useVoiceStore) with Cancel/Retry controls and an on-demand snapshot extractor that reads form state only when switching to the AI tab.',
         reason:
-          'Completely eliminated UI re-rendering overhead (0% form lag) while enabling seamless one-click JSON auto-fill across 11 clinical form fields.',
+          'Eliminated typing lag during dictation while supporting one-click JSON auto-fill across 11 clinical form fields.',
       },
       {
         title: 'System-Wide SDD Refactoring & 0-Regression Baseline Harmonization',
         issue:
-          'Coordinating breaking changes across 12+ microservices and a monorepo with 23,000+ symbols risked breaking cross-service contracts, event payloads, and dual voice pipelines during develop (R0–R7) integration.',
+          'Coordinating breaking changes across 12+ microservices and a monorepo with 23,000+ symbols risked breaking cross-service contracts, event payloads, and dual voice pipelines during develop (R0-R7) integration.',
         attempted:
-          'Manual grep searches and ad-hoc endpoint adjustments across individual services.',
+          'Manual grep searches and ad-hoc endpoint edits across individual services.',
         solution:
-          'Applied GitNexus code intelligence graph (23,803 symbols, 52,888 relationships, 850 execution flows) for upstream/downstream impact analysis before refactoring, combined with Spec-Driven Development (SDD) contracts and automated test suites (13/13 passing in AI service).',
+          'Used a GitNexus code intelligence graph (23,803 symbols, 52,888 relationships, 850 execution flows) for upstream/downstream impact analysis before editing, paired with Spec-Driven Development (SDD) contracts and automated tests (13/13 passing in the AI service).',
         reason:
-          'Successfully resolved 7 complex merge conflicts with zero regressions, harmonizing dual voice processing (Consultation STT and Voice Prescription) with clean microservice boundaries.',
+          'Resolved 7 merge conflicts with zero regressions and kept both voice pipelines (Consultation STT and Voice Prescription) aligned across service boundaries.',
       },
     ],
     results: {
       modulesCount: '12+ Microservices, 1,095 Vector Chunks, 701 DDI Rules, 2 Frontends',
       summary:
-        'Delivered an enterprise-grade outpatient healthcare ecosystem featuring Spring Boot 3 microservices, an evidence-grounded Clinical RAG engine, and an ergonomic Doctor Web interface built to international SJD Barcelona standards.',
+        'Delivered an outpatient healthcare platform with Spring Boot 3 microservices, an evidence-cited Clinical RAG service, and a Doctor Web UI modeled on SJD Barcelona clinical standards.',
       practicalImpact:
-        'Successfully presented in university capstone with end-to-end simulated outpatient patient journeys, from mobile queue check-in to real-time doctor consultation, AI guideline recommendations, and automated prescription safety validation.',
+        'Presented in our university capstone with end-to-end simulated outpatient journeys, from mobile queue check-in to doctor consultation, AI guideline lookup, and automated prescription safety checks.',
     },
     lessons: {
       whatToDoDifferently:
-        'Define formal OpenAPI/Swagger and AsyncAPI event contracts upfront before service decomposition to minimize inter-team coordination overhead and mocking delays.',
+        'Define formal OpenAPI/Swagger and AsyncAPI event contracts before splitting services to reduce cross-team coordination overhead and mock delays.',
       nextSteps:
-        'Deploy on-premise Whisper STT and quantized Vietnamese medical Small Language Models (e.g. Qwen 2.5 7B via LoRA) directly on local hospital GPU nodes to ensure on-premise data sovereignty and zero external cloud egress.',
+        'Deploy on-premise Whisper STT and quantized Vietnamese medical Small Language Models (e.g., Qwen 2.5 7B via LoRA) on local hospital GPU nodes to keep clinical data on-site.',
     },
     overview: [
-      'CareFlow is an enterprise-scale outpatient clinical healthcare platform architected as a distributed microservices system. Designed to streamline high-volume outpatient workflows in public hospitals, the system manages the complete patient journey from native mobile registration and QR code check-in to real-time queue management, multi-stage clinical consultation, laboratory orders, and pharmacy dispensing.',
-      'The backend is built with Spring Boot 3 and Java 21, comprising 12+ decoupled microservices adhering to Domain-Driven Design (DDD) and Database-per-Service principles. An integrated Clinical RAG AI service leverages PostgreSQL 16 with pgvector (0.8.7) to index 1,095 clinical guideline chunks from official Ministry of Health directives, 15,844 ICD-10 diagnostic codes, and 701 contraindicated drug-drug interaction (DDI) rules. Hybrid Search combines HNSW dense cosine search with GIN BM25 full-text queries via Reciprocal Rank Fusion (RRF, k=60), delivering auditable clinical evidence citations and mitigating LLM medical hallucinations with strict ground-truth verification.',
-      'The Doctor Web frontend is engineered with Next.js 15, React 19, TypeScript, and Tailwind CSS, following clinical UI standards modeled on SJD Barcelona Children\'s Hospital. It features a Dual Voice Speech-to-Text (STT) architecture: Consultation Clinical STT with an atomic Zustand store (useVoiceStore) for effortless voice symptom dictation, and Voice Prescription drafting with automated entity parsing and 1-click order fulfillment.',
+      'CareFlow is an outpatient clinical platform built as a distributed microservices system. It covers the outpatient journey from mobile registration and QR check-in to queue management, clinical consultation, lab orders, and pharmacy dispensing.',
+      'The backend runs on Spring Boot 3 and Java 21 with 12+ microservices following Domain-Driven Design (DDD) and Database-per-Service. The Clinical RAG service uses PostgreSQL 16 with pgvector (0.8.7) to index 1,095 guideline chunks from Ministry of Health directives, 15,844 ICD-10 codes, and 701 contraindicated DDI rules, combining HNSW dense cosine search and GIN BM25 full-text search via Reciprocal Rank Fusion (RRF, k=60).',
+      'The Doctor Web frontend uses Next.js 15, React 19, TypeScript, and Tailwind CSS, modeled on SJD Barcelona Children\'s Hospital layout conventions. It includes a Dual Voice STT workflow: Consultation Clinical STT backed by an isolated Zustand store (useVoiceStore) for symptom dictation, and Voice Prescription drafting with entity parsing and one-click order fill.',
     ],
     toolsUsed: [
       'Java 21',
@@ -769,23 +769,23 @@ export const defaultProjects: ProjectItem[] = [
 export const defaultPosts: PostItem[] = [
   {
     _id: 'post-rbac-nestjs',
-    title: 'Designing Granular Multi-Role RBAC in NestJS with Custom Decorators & PostgreSQL',
+    title: 'Granular Multi-Role RBAC in NestJS with Custom Decorators and PostgreSQL',
     slug: 'designing-multi-role-rbac-nestjs-postgresql',
     publishedAt: '2025-02-18T10:00:00Z',
     excerpt:
-      'A deep dive into architecting a flexible Role-Based Access Control (RBAC) system in NestJS using reflection decorators, guards, and efficient PostgreSQL schema design.',
+      'How I structured role-based permissions in NestJS using metadata decorators, guards, and a normalized PostgreSQL schema.',
     readingTime: '6 min read',
     tags: ['NestJS', 'Architecture', 'Security', 'PostgreSQL'],
     featured: true,
-    content: `Role-Based Access Control (RBAC) is one of the most critical security layers in any enterprise backend. While many beginner tutorials demonstrate simple hardcoded role checks like \`@Roles('ADMIN')\`, real-world applications demand granular permissions, multi-tenant isolation, and resource-level access control.
+    content: `Hardcoding checks like \`@Roles('ADMIN')\` works for a two-role prototype, but breaks down once you need per-resource permissions or more than a couple of user types.
 
-In this article, I share the architectural patterns I used when engineering the authentication and authorization layer for **StudyMate LMS**, handling Students, Instructors, Auditors, and System Administrators.
+When I built the auth layer for **StudyMate LMS**, I had to separate access across Students, Instructors, Staff, and Admins. Here is the pattern I used.
 
 ---
 
-## 1. The Pitfalls of Naive Role Checks
+## 1. Why Inline Role Checks Break Down
 
-A standard naive approach often embeds role checks directly within the controller or service:
+Embedding role checks inside controllers or services looks like this:
 
 \`\`\`typescript
 @Get('course/:id/grades')
@@ -797,23 +797,23 @@ async getGrades(@Req() req, @Param('id') courseId: string) {
 }
 \`\`\`
 
-Why does this fail at scale?
-1. **Coupled Business & Authorization Logic:** Controllers become littered with role comparisons.
-2. **Brittle Role Escalation:** Adding a new role (e.g., "Teaching Assistant" or "Auditor") requires modifying hundreds of endpoints.
-3. **Missing Resource Ownership:** Knowing the user is an \`INSTRUCTOR\` doesn't mean they own *this specific course*.
+Three issues show up quickly:
+1. **Mixed concerns:** Controllers carry both HTTP routing and authorization logic.
+2. **Painful role changes:** Adding a new role (such as Teaching Assistant or Auditor) means hunting down every \`if\` check across controllers.
+3. **No resource ownership check:** Being an \`INSTRUCTOR\` does not mean the user owns *this specific course*.
 
 ---
 
-## 2. Decoupling Roles from Granular Permissions
+## 2. Decoupling Roles from Permissions
 
-Instead of assigning roles directly to routes, assign **Permissions** to Roles, and attach **Permission Requirements** to routes:
+Instead of tying routes to role names, I mapped **Permissions** to Roles and attached **Permission Requirements** to routes:
 
 - **Role:** \`INSTRUCTOR\`
 - **Permissions:** \`courses:create\`, \`courses:read\`, \`grades:update\`, \`content:publish\`
 
-### Database Schema Design
+### PostgreSQL Schema
 
-We normalize this in PostgreSQL with four key tables:
+Four tables handle the mapping:
 
 \`\`\`sql
 CREATE TABLE users (
@@ -841,9 +841,9 @@ CREATE TABLE role_permissions (
 
 ---
 
-## 3. Custom Metadata Reflection in NestJS
+## 3. Custom Metadata Decorator in NestJS
 
-NestJS allows us to attach metadata to handler routes using \`SetMetadata\` or \`Reflector.createDecorator\`:
+NestJS attaches metadata to route handlers with \`SetMetadata\`:
 
 \`\`\`typescript
 // permissions.decorator.ts
@@ -854,7 +854,7 @@ export const RequirePermissions = (...permissions: string[]) =>
   SetMetadata(PERMISSIONS_KEY, permissions);
 \`\`\`
 
-Now our controller endpoint looks declarative and clean:
+Controllers then declare what they need at the route level:
 
 \`\`\`typescript
 @Get('course/:id/grades')
@@ -867,9 +867,9 @@ async getGrades(@Param('id') courseId: string) {
 
 ---
 
-## 4. Crafting the PermissionsGuard
+## 4. The PermissionsGuard
 
-The Guard pulls the required permissions from route metadata and evaluates the authenticated user's permissions:
+The guard reads the route metadata and checks the authenticated user's permission list:
 
 \`\`\`typescript
 @Injectable()
@@ -883,7 +883,7 @@ export class PermissionsGuard implements CanActivate {
     );
 
     if (!requiredPermissions || requiredPermissions.length === 0) {
-      return true; // No special permissions required
+      return true;
     }
 
     const { user } = context.switchToHttp().getRequest();
@@ -906,42 +906,36 @@ export class PermissionsGuard implements CanActivate {
 
 ---
 
-## 5. Performance: Caching User Permissions
+## 5. Avoiding Permission Queries on Every Request
 
-Loading permissions from PostgreSQL on every single API request introduces unnecessary database round-trips. 
+Querying PostgreSQL for permissions on every API call adds unnecessary round-trips. Two ways to avoid that:
+1. **JWT claims:** For static or rarely changing permissions, embed the permission list in the signed access token.
+2. **Redis cache:** When admins need to revoke permissions immediately, cache \`user:{id}:permissions\` in Redis with a 15-minute TTL and delete the key when a role changes.
 
-To solve this:
-1. **JWT Payload Claims:** For lightweight permissions, embed the permission list into the signed JWT access token.
-2. **Redis In-Memory Session Cache:** For dynamic systems where permissions can be revoked immediately by an admin, store \`user:{id}:permissions\` in Redis with a 15-minute TTL. Upon permission updates, emit an invalidation event.
-
----
-
-## Conclusion
-
-By separating roles from granular permissions and using declarative NestJS decorators, the authorization codebase becomes extensible, audit-proof, and pleasant to maintain. You can onboard new user types without changing a single line of controller logic.`,
+Separating roles from permissions and enforcing them in a shared guard keeps controllers focused on routing and lets you add new roles in data rather than code.`,
   },
   {
     _id: 'post-redis-spring-boot',
-    title: 'Sub-Millisecond Read Performance: Redis Caching Patterns in Spring Boot',
+    title: 'Redis Caching Patterns in Spring Boot',
     slug: 'sub-millisecond-redis-caching-spring-boot',
     publishedAt: '2025-01-28T09:30:00Z',
     excerpt:
-      'Practical caching strategies in Spring Boot: cache-aside, cache-through, TTL eviction, and mitigating cache stampede in high-traffic e-commerce backends.',
+      'How I added cache-aside Redis caching, Jackson JSON serialization, and stampede protection to VietSneaker.',
     readingTime: '7 min read',
     tags: ['Spring Boot', 'Redis', 'Performance', 'Java'],
     featured: true,
-    content: `In high-concurrency systems, the database is almost always the first bottleneck. During the development of **VietSneaker**, a multi-vendor marketplace with catalog search and filtering, recurring queries for hot product catalogs began consuming database connections.
+    content: `During the development of **VietSneaker**, repeated queries for popular product catalogs started saturating MySQL connections.
 
-To ensure low read latency, I implemented a caching tier using **Redis** and **Spring Boot Cache Abstraction**. Here is a practical breakdown of the architecture, serialization choices, and cache stampede protections.
+I added a caching layer with **Redis** and **Spring Boot Cache Abstraction**. Here is how I set up cache-aside loading, JSON serialization, and stampede protection.
 
 ---
 
-## 1. Choosing the Right Caching Pattern: Cache-Aside
+## 1. Cache-Aside Pattern
 
-For our read-heavy product catalog, we implemented the **Cache-Aside (Lazy-Loading)** pattern:
-1. Application queries Redis for the cache key (e.g., \`products:page:1:brand:nike\`).
-2. If **Cache Hit**: return the cached payload immediately.
-3. If **Cache Miss**: query MySQL via Spring Data JPA, serialize the result into Redis with a defined TTL, and return it.
+For the read-heavy product catalog, we used **Cache-Aside (Lazy-Loading)**:
+1. The service checks Redis for the cache key (e.g., \`products:page:1:brand:nike\`).
+2. On a **Cache Hit**, it returns the cached payload.
+3. On a **Cache Miss**, it queries MySQL via Spring Data JPA, stores the serialized result in Redis with a TTL, and returns it.
 
 \`\`\`mermaid
 flowchart LR
@@ -955,11 +949,11 @@ flowchart LR
 
 ---
 
-## 2. Spring Boot Redis Configuration & JSON Serialization
+## 2. Spring Boot Redis Configuration and JSON Serialization
 
-Default Spring Redis templates often use standard Java binary serialization (\`JdkSerializationRedisSerializer\`), which produces opaque byte strings that are unreadable in \`redis-cli\` and sensitive to class versioning.
+Spring's default \`JdkSerializationRedisSerializer\` writes binary payloads that are unreadable in \`redis-cli\` and break if class fields change.
 
-Instead, we configure **Jackson JSON Serialization**:
+We configured **Jackson JSON Serialization** instead:
 
 \`\`\`java
 @Configuration
@@ -985,9 +979,9 @@ public class RedisConfig {
 
 ---
 
-## 3. Implementing @Cacheable and Cache Invalidation
+## 3. Using @Cacheable and Cache Invalidation
 
-Spring's declarative annotations keep our business service clean:
+Spring's cache annotations keep the service layer concise:
 
 \`\`\`java
 @Service
@@ -1017,19 +1011,19 @@ public class ProductService {
 
 ---
 
-## 4. Preventing Cache Stampede & Cache Penetration
+## 4. Handling Cache Penetration and Stampedes
 
-### Problem 1: Cache Penetration (Non-existent IDs)
-Attackers repeatedly query non-existent IDs (\`id=999999\`), which miss the cache every time and hammer the database.
-- **Solution:** Cache null values with a very short TTL (e.g., 60 seconds), or implement a Bloom Filter.
+### Cache Penetration (Non-existent IDs)
+Repeated requests for non-existent IDs (\`id=999999\`) miss the cache every time and hit the database.
+- **Fix:** Cache null results with a short TTL (such as 60 seconds), or place a Bloom Filter in front of the lookup.
 
-### Problem 2: Cache Stampede (Hot Key Expiration)
-When a heavily accessed key expires, hundreds of concurrent threads simultaneously discover a cache miss and query the database at once.
-- **Solution:** Use distributed locking with Redis (\`Redisson\` or \`SETNX\` lock) so only one worker recalculates the cache while others wait briefly.
+### Cache Stampede (Hot Key Expiration)
+When a popular key expires, concurrent requests all miss at once and query the database simultaneously.
+- **Fix:** Use a distributed Redis lock (\`Redisson\` or \`SETNX\`) so only one worker recomputes the value while other threads wait briefly.
 
 ---
 
-## 5. Measured Impact
+## 5. Measured Results
 
 | Metric | Before Redis | With Redis Cache | Improvement |
 | :--- | :--- | :--- | :--- |
@@ -1037,42 +1031,36 @@ When a heavily accessed key expires, hundreds of concurrent threads simultaneous
 | **Database CPU Utilization** | 78% under load | 14% under load | **82% reduction** |
 | **Max Concurrent Users** | ~400 req/sec | ~3,200 req/sec | **8x throughput** |
 
----
-
-## Key Takeaway
-
-Caching is not just adding an annotation. Strategic key naming, choosing clean JSON serialization, setting intelligent TTLs, and having an explicit invalidation strategy are essential to building maintainable, production-grade backends.`,
+Good key naming, readable JSON serialization, explicit TTLs, and invalidation on writes matter more than the cache annotation itself.`,
   },
   {
     _id: 'post-kafka-docker-microservices',
-    title: 'Event-Driven Microservices: Decoupling Chat Workloads with Apache Kafka & Docker',
+    title: 'Decoupling Chat Workloads with Apache Kafka and Docker',
     slug: 'event-driven-microservices-kafka-docker',
     publishedAt: '2025-01-10T14:00:00Z',
     excerpt:
-      'How I architected an asynchronous message streaming pipeline to handle burst chat throughput without bottlenecking relational databases.',
+      'How I decoupled real-time chat ingestion from database persistence using Kafka partition keys and Docker Compose.',
     readingTime: '8 min read',
     tags: ['Kafka', 'Microservices', 'Docker', 'System Design'],
     featured: false,
-    content: `When designing real-time systems like chat applications, order execution engines, or notification pipelines, naive synchronous HTTP calls between microservices quickly collapse under load spikes.
+    content: `If service A makes a synchronous HTTP call to service B and service B blocks on a slow database write, service A's connection pool fills up quickly under traffic spikes.
 
-If service A synchronously calls service B, and service B writes to a slow relational database, service A's connection pool fills up in seconds.
-
-In this article, I discuss how we decoupled real-time chat message ingestion from persistence using **Apache Kafka**, partition key ordering, and containerized orchestration with **Docker Compose**.
+In my chat microservices project, I decoupled message ingestion from database persistence using **Apache Kafka**, partition-key ordering, and **Docker Compose**.
 
 ---
 
-## 1. The Architectural Challenge
+## 1. The Bottleneck
 
-In our real-time chat architecture:
-- Users connect via WebSocket gateways.
-- High-velocity messages (thousands of messages per second in active channels) must be broadcasted immediately to connected participants.
-- Simultaneously, messages must be persisted, user notifications queued, and search indices updated.
+In the real-time chat flow:
+- Clients connect over WebSocket gateways.
+- Messages in active channels need to be broadcast immediately to connected users.
+- At the same time, messages must be persisted, notifications queued, and search indexes updated.
 
-Synchronously inserting every message into PostgreSQL inside the WebSocket loop created severe thread blocking.
+Inserting every message into PostgreSQL synchronously inside the WebSocket handler blocked the event loop.
 
 ---
 
-## 2. Event-Driven Solution Architecture
+## 2. Event-Driven Flow
 
 \`\`\`mermaid
 flowchart TD
@@ -1086,17 +1074,17 @@ flowchart TD
     CG2 --> PushService[Push Notification Worker]
 \`\`\`
 
-By emitting an event to Kafka, the WebSocket Gateway responds in under **3ms**, completely independent of database latency or disk I/O.
+Publishing an event to Kafka lets the WebSocket Gateway respond in under **3ms** without waiting for disk writes.
 
 ---
 
-## 3. Strict FIFO Ordering via Kafka Partition Keys
+## 3. FIFO Ordering with Kafka Partition Keys
 
-In chat applications, message ordering matters. If Alice sends *"Hello"* and then *"How are you?"*, Bob must never see them in reverse order.
+In chat, message order matters. If Alice sends *"Hello"* and then *"How are you?"*, Bob should not see them reversed.
 
-Kafka guarantees ordering **within a single partition**, but not across multiple partitions in a topic.
+Kafka guarantees ordering **within a single partition**, not across different partitions of a topic.
 
-To maintain strict ordering:
+To preserve per-channel order:
 \`\`\`typescript
 await this.kafkaProducer.send({
   topic: 'chat.messages.v1',
@@ -1115,13 +1103,13 @@ await this.kafkaProducer.send({
 });
 \`\`\`
 
-By using \`channelId\` as the Kafka message key, Kafka's default murmur2 hash algorithm ensures all messages belonging to the same channel always land on the identical partition and are consumed in exact sequence.
+Using \`channelId\` as the message key makes Kafka's murmur2 partitioner send all messages for the same channel to the same partition, so they are consumed in order.
 
 ---
 
-## 4. Orchestrating with Docker Compose
+## 4. Local Setup with Docker Compose
 
-Running Kafka locally with Zookeeper (or KRaft mode) alongside multiple microservices can be tedious. We encapsulated the entire topology in Docker Compose:
+I defined the local Kafka and Zookeeper topology in Docker Compose:
 
 \`\`\`yaml
 services:
@@ -1150,17 +1138,11 @@ services:
 
 ## 5. Handling Consumer Failures with Dead Letter Queues (DLQ)
 
-What happens if a corrupted message fails JSON parsing or triggers an unrecoverable database constraint in the consumer?
+If a malformed message fails JSON parsing or hits a database constraint in the consumer, crashing without committing the offset creates a retry loop. To avoid that:
+1. Wrap message handling in a \`try/catch\`.
+2. After 3 failed retries with exponential backoff, send the failed message to a **Dead Letter Queue (DLQ)** topic (\`chat.messages.dlq\`).
+3. Commit the offset and log an alert for inspection.
 
-If the consumer crashes without committing its offset, it creates a poison pill loop. To prevent this:
-1. Wrap processing in a try/catch.
-2. After 3 failed retry attempts with exponential backoff, route the poison message to a **Dead Letter Queue (DLQ)** topic (\`chat.messages.dlq\`).
-3. Commit the offset and alert the engineering team.
-
----
-
-## Summary
-
-Asynchronous event streaming transforms brittle monolithic dependencies into resilient, decoupled microservices. Implementing Kafka with partition-key hashing preserves domain ordering while safeguarding application uptime during massive traffic spikes.`,
+Moving persistence behind Kafka with \`channelId\` partition keys keeps WebSocket latency low while preserving message order per channel.`,
   },
 ]

@@ -1,154 +1,158 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-import React, { useState, useEffect } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Link, usePathname } from '@/i18n/navigation'
-import { ArrowLeft } from 'lucide-react'
-import { motion } from 'framer-motion'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
+type HeaderMode = 'top' | 'top-hidden' | 'hidden' | 'floating'
+
+const links = [
+  { href: '/#projects', label: 'projects' },
+  { href: '/blog', label: 'blog' },
+  { href: '/about', label: 'about' },
+  { href: '/contact', label: 'contact' },
+] as const
+
 export function Header() {
-  const t = useTranslations('Nav')
   const pathname = usePathname()
+  return pathname === '/' ? null : <PageHeader key={pathname} pathname={pathname} />
+}
+
+export function HomeHeader({ cvUrl }: { cvUrl?: string }) {
+  return <PageHeader pathname="/" cvUrl={cvUrl} />
+}
+
+function PageHeader({ pathname, cvUrl }: { pathname: string; cvUrl?: string }) {
+  const t = useTranslations('Nav')
+  const locale = useLocale()
   const isHome = pathname === '/'
-  // Start hidden at the top of the homepage so there is no reserved space or gap at first
-  const [isVisible, setIsVisible] = useState(false)
+  const [mode, setMode] = useState<HeaderMode>(isHome ? 'top' : 'hidden')
 
   useEffect(() => {
-    let lastScrollY = window.scrollY || document.documentElement.scrollTop
-    let accumulatedUpScroll = 0
-    let accumulatedDownScroll = 0
+    let previousY = 0
+    let upwardDistance = 0
+    let downwardDistance = 0
+    let floatingAfter = 0
+    let revealTimer: number | undefined
 
-    // Thresholds modeled after iOS Safari / Facebook mobile navigation bars:
-    // - Downward scroll hides promptly (15px) so content has full viewport focus.
-    // - Upward scroll requires an intentional gesture (50px accumulated upward scroll)
-    //   so micro-scrolls (e.g. 5-30px) when reading lines won't trigger the header.
-    const SCROLL_UP_THRESHOLD = 50
-    const SCROLL_DOWN_THRESHOLD = 15
-    const TOP_OFFSET = 80 // When near the top, keep hidden so hero stays clean
+    const cancelReveal = () => {
+      window.clearTimeout(revealTimer)
+      revealTimer = undefined
+    }
+
+    const revealFloating = () => {
+      if (revealTimer !== undefined) return
+      const remaining = floatingAfter - performance.now()
+      if (remaining <= 0) {
+        setMode('floating')
+        return
+      }
+      revealTimer = window.setTimeout(() => {
+        revealTimer = undefined
+        setMode('floating')
+      }, remaining)
+    }
+
+    const hide = () => {
+      setMode((current) => current === 'top' ? 'top-hidden' : current === 'floating' ? 'hidden' : current)
+    }
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY || document.documentElement.scrollTop
-
-      // Prevent iOS rubber-banding bounce at top from triggering false reveals
-      if (currentScrollY < 0) return
-
-      const diff = currentScrollY - lastScrollY
-
-      // 1. Hide when near the very top of the page (no header & no gap at first)
-      if (currentScrollY <= TOP_OFFSET) {
-        setIsVisible(false)
-        accumulatedUpScroll = 0
-        accumulatedDownScroll = 0
-        lastScrollY = currentScrollY
-        return
+      const y = Math.max(0, window.scrollY)
+      const delta = y - previousY
+      if (isHome && previousY <= 24 && y > 24) {
+        // Allow the 300 ms exit animation to finish before revealing the floating header.
+        floatingAfter = performance.now() + 450
       }
+      previousY = y
 
-      // 2. Scrolling DOWN -> hide header
-      if (diff > 0) {
-        accumulatedUpScroll = 0
-        accumulatedDownScroll += diff
-
-        if (accumulatedDownScroll >= SCROLL_DOWN_THRESHOLD) {
-          setIsVisible(false)
-        }
-        lastScrollY = currentScrollY
-        return
-      }
-
-      // 3. Scrolling UP (diff < 0) -> requires intentional upward distance
-      if (diff < 0) {
-        accumulatedDownScroll = 0
-        accumulatedUpScroll += Math.abs(diff)
-
-        // Only reveal if user has intentionally scrolled up past threshold
-        if (accumulatedUpScroll >= SCROLL_UP_THRESHOLD) {
-          setIsVisible(true)
-        }
-        lastScrollY = currentScrollY
+      if (isHome && y <= 24) {
+        cancelReveal()
+        setMode('top')
+        upwardDistance = 0
+        downwardDistance = 0
+      } else if (y <= 80) {
+        cancelReveal()
+        hide()
+        upwardDistance = 0
+        downwardDistance = 0
+      } else if (delta > 0) {
+        cancelReveal()
+        upwardDistance = 0
+        downwardDistance += delta
+        if (downwardDistance >= 15) hide()
+      } else if (delta < 0) {
+        downwardDistance = 0
+        upwardDistance -= delta
+        if (upwardDistance >= 50) revealFloating()
       }
     }
 
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [pathname, isHome])
+    return () => {
+      cancelReveal()
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [isHome])
+
+  const isTop = mode === 'top' || mode === 'top-hidden'
+  const isHidden = mode === 'hidden' || mode === 'top-hidden'
 
   return (
-    <motion.header
-      inert={!isVisible}
-      initial={{ y: -90, opacity: 0 }}
-      animate={{
-        y: isVisible ? 0 : -90,
-        opacity: isVisible ? 1 : 0,
-      }}
-      transition={{
-        duration: 0.65,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="fixed top-4 inset-x-0 z-50 w-full px-4 sm:px-6 md:px-8 max-w-[1200px] mx-auto pointer-events-none"
-    >
-      <div
-        className={`flex items-center justify-between bg-white/90 backdrop-blur-md border border-zinc-200/90 rounded-full px-4 py-2 sm:px-6 sm:py-2.5 shadow-sm hover:shadow-md transition-all ${
-          isVisible ? 'pointer-events-auto' : 'pointer-events-none'
+    <>
+      {isHome && <div className="h-[100px] shrink-0 bg-canvas sm:h-16" aria-hidden="true" />}
+      <header
+        inert={isHidden}
+        data-mode={isHidden ? 'hidden' : mode}
+        className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[transform,opacity] duration-300 motion-reduce:transition-none ${
+          isHidden ? '-translate-y-full opacity-0' : isTop ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-100'
         }`}
       >
-        {/* Left: Avatar + Brand & Home Link */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-8 h-8 rounded-full overflow-hidden border border-zinc-200 bg-zinc-100 shadow-2xs">
-            <Image
-              src="/assets/png/avatar.png"
-              alt="Vi Nguyen"
-              fill
-              sizes="32px"
-              className="object-cover"
-            />
-          </div>
-          <span className="text-sm font-semibold text-zinc-900 group-hover:text-zinc-600 transition-colors">
-            Vi Nguyen
-          </span>
-        </Link>
+        <div className={isTop ? 'border-b border-zinc-200/80 bg-canvas' : 'mx-auto max-w-[1200px] px-3.5 sm:px-6 md:px-8'}>
+          <div className={`mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center gap-x-3 sm:flex sm:gap-x-5 ${
+            isHidden ? 'pointer-events-none' : 'pointer-events-auto'
+          } ${
+            isTop
+              ? 'px-4 py-2 sm:h-16 sm:px-6 sm:py-0 md:px-8'
+              : 'rounded-3xl border border-zinc-200 bg-white/95 px-4 py-2 shadow-sm backdrop-blur-md sm:rounded-full sm:px-5'
+          }`}>
+            <Link href="/" className="inline-flex w-fit items-center gap-2 rounded-md text-sm font-medium text-zinc-950 hover:text-zinc-600">
+              <span className="relative size-8 shrink-0 overflow-hidden rounded-full border border-zinc-200 bg-zinc-100">
+                <Image src="/assets/png/avatar.png" alt="" fill sizes="32px" className="object-cover" />
+              </span>
+              <span>{locale === 'vi' ? 'Nguyễn Đức Vĩ' : 'Vi Nguyen'}</span>
+            </Link>
 
-        {/* Center / Right: Clean Navigation */}
-        <nav className="flex items-center gap-2.5 sm:gap-5 text-xs sm:text-sm font-medium text-zinc-600">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-1.5 hover:text-zinc-950 transition-colors"
-          >
-            {!isHome && <ArrowLeft className="w-3.5 h-3.5 text-zinc-400" />}
-            {t('projects')}
-          </Link>
-          <Link
-            href="/blog"
-            className={`hover:text-zinc-950 transition-colors ${
-              pathname.startsWith('/blog') ? 'text-zinc-950 font-semibold' : ''
-            }`}
-          >
-            {t('blog')}
-          </Link>
-          <Link href="/#about" className="hover:text-zinc-950 transition-colors">
-            {t('about')}
-          </Link>
-          <a
-            href="/assets/cv.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-zinc-950 transition-colors"
-          >
-            CV
-          </a>
-          <Link
-            href="/#contact"
-            className="rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white hover:bg-zinc-800 transition-colors shadow-2xs"
-          >
-            {t('contact')}
-          </Link>
-          {!isHome && ['/about', '/contact', '/blog'].includes(pathname) && (
-            <span className="hidden sm:inline-flex"><LanguageSwitcher /></span>
-          )}
-        </nav>
-      </div>
-    </motion.header>
+            <nav aria-label={t('primary')} className="col-span-2 row-start-2 flex flex-wrap items-center gap-x-4 text-xs font-medium text-zinc-700 sm:ml-auto sm:gap-x-5 sm:text-sm">
+              {links.map(({ href, label }) => {
+                const active = href !== '/#projects' && (pathname === href || pathname.startsWith(`${href}/`))
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={active ? (pathname === href ? 'page' : 'true') : undefined}
+                    className={label === 'contact'
+                      ? 'inline-flex min-h-9 items-center rounded-full bg-zinc-950 px-3.5 text-white hover:bg-zinc-800'
+                      : `inline-flex min-h-9 items-center hover:text-zinc-950 hover:underline hover:underline-offset-4 ${active ? 'text-zinc-950 underline underline-offset-4' : ''}`}
+                  >
+                    {t(label)}
+                  </Link>
+                )
+              })}
+              <a href={cvUrl || '/assets/cv.pdf'} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center hover:text-zinc-950 hover:underline hover:underline-offset-4">CV</a>
+            </nav>
+
+            {(isHome || ['/about', '/contact', '/blog'].includes(pathname)) && (
+              <div className="col-start-2 row-start-1 justify-self-end sm:border-l sm:border-zinc-200 sm:pl-4">
+                <LanguageSwitcher />
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+    </>
   )
 }

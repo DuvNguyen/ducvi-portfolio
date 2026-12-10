@@ -3,7 +3,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import { alternates, requireLocale } from '@/i18n/metadata'
+import { alternates, requireLocale, siteUrl } from '@/i18n/metadata'
+import { personId, personName } from '@/lib/identity'
 import { localePath } from '@/i18n/routing'
 import {
   ArrowLeft,
@@ -49,7 +50,7 @@ export async function generateMetadata({
     ? localePath(`/blog/${post.translationSlug}`, locale === 'en' ? 'vi' : 'en')
     : undefined
   return {
-    title: `${post.title} | Vi Nguyen`,
+    title: post.title,
     alternates: alternates(path, locale, translation),
     description: post.excerpt,
     openGraph: {
@@ -59,7 +60,7 @@ export async function generateMetadata({
       url: localePath(path, locale),
       locale: locale === 'vi' ? 'vi_VN' : 'en_US',
       publishedTime: post.publishedAt,
-      authors: ['Vi Nguyen'],
+      authors: [new URL(localePath('/about', locale), siteUrl).href],
       tags: post.tags,
       images: post.imageUrl ? [{ url: post.imageUrl, alt: post.imageAlt ?? post.title }] : undefined,
     },
@@ -100,6 +101,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ? '(min-width: 1568px) 1504px, (min-width: 1536px) calc(100vw - 64px), (min-width: 1320px) 1256px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)'
     : '(min-width: 1320px) 1256px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)'
 
+  const authorPath = localePath('/about', locale)
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    url: new URL(localePath(`/blog/${post.slug}`, locale), siteUrl).href,
+    headline: post.title,
+    description: post.excerpt,
+    inLanguage: locale,
+    datePublished: post.publishedAt || undefined,
+    image: post.imageUrl ? new URL(post.imageUrl, siteUrl).href : undefined,
+    author: {
+      '@type': 'Person',
+      '@id': personId,
+      name: personName,
+      url: new URL(authorPath, siteUrl).href,
+    },
+  }
+
   const formattedDate = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : 'en-US', {
         month: 'long',
@@ -110,6 +129,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="flex flex-col min-h-screen bg-canvas text-zinc-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }}
+      />
       <main className={`mx-auto w-full max-w-[1320px] flex-1 px-4 pb-20 pt-8 sm:px-6 sm:pt-12 md:px-8 ${hasContents ? '2xl:max-w-[1568px]' : ''}`}>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between gap-4 mb-8">
@@ -125,7 +148,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             href={localePath('/', locale)}
             className="text-xs sm:text-sm font-medium text-zinc-500 hover:text-zinc-950 transition-colors"
           >
-            {t('portfolio')}
+            {t('home')}
           </Link>
           {post.translationSlug && <LanguageSwitcher translatedPath={`/blog/${post.translationSlug}`} />}
         </div>
@@ -177,14 +200,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <div className="relative w-9 h-9 rounded-full overflow-hidden border border-zinc-200 bg-zinc-100">
                 <Image
                   src="/assets/png/avatar.png"
-                  alt={profile.name || 'Vi Nguyen'}
+                  alt={personName}
                   fill
                   sizes="36px"
                   className="object-cover"
                 />
               </div>
               <div>
-                <div className="font-semibold text-zinc-900">{profile.name || 'Vi Nguyen'}</div>
+                <Link href={authorPath} rel="author" className="font-semibold text-zinc-900 hover:underline">{personName}</Link>
                 <div className="text-xs text-zinc-500">{profile.roleTitle || 'Backend & Software Engineer'}</div>
               </div>
             </div>
@@ -220,7 +243,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-zinc-200 shadow-sm shrink-0">
                   <Image
                     src="/assets/png/avatar.png"
-                    alt={profile.name || 'Vi Nguyen'}
+                    alt={personName}
                     fill
                     sizes="80px"
                     className="object-cover"
@@ -228,7 +251,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
 
                 <div className="flex-1 space-y-1.5">
-                  <h3 className="text-lg font-bold text-zinc-950">{profile.name || 'Vi Nguyen'}</h3>
+                  <h3 className="text-lg font-bold text-zinc-950"><Link href={authorPath} rel="author" className="hover:underline">{personName}</Link></h3>
                   <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal">
                     {profile.heroBio}
                   </p>

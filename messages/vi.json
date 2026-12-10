@@ -1,5 +1,6 @@
 {
   "Nav": {
+    "primary": "Điều hướng chính",
     "projects": "Dự án",
     "blog": "Bài viết",
     "about": "Giới thiệu",
@@ -15,6 +16,7 @@
     "explore": "Khám phá dự án"
   },
   "About": {
+    "pageHeading": "Giới thiệu",
     "badge": "Kinh nghiệm và tư duy",
     "journey": "Hành trình kỹ sư phần mềm",
     "skills": "Kỹ năng kỹ thuật chính",
@@ -29,13 +31,11 @@
     "description": "Tìm hiểu về Nguyễn Đức Vĩ, kỹ sư backend chuyên về NestJS, Spring Boot, PostgreSQL và các hệ thống có khả năng mở rộng."
   },
   "Contact": {
+    "pageHeading": "Liên hệ",
     "send": "Gửi email",
     "download": "Tải CV",
     "title": "Liên hệ Nguyễn Đức Vĩ (duvnguyen)",
     "description": "Liên hệ Nguyễn Đức Vĩ về vị trí kỹ sư backend, cơ hội hợp tác hoặc trao đổi kỹ thuật."
-  },
-  "Capabilities": {
-    "badge": "Năng lực"
   },
   "Projects": {
     "badge": "Dự án nổi bật",
@@ -68,7 +68,7 @@
     "readingTime": "{minutes} phút đọc",
     "english": "Tiếng Anh",
     "allArticles": "Tất cả bài viết",
-    "portfolio": "Trang chủ portfolio",
+    "home": "Trang chủ",
     "related": "Bài viết liên quan",
     "contents": "Mục lục"
   },
@@ -159,5 +159,20 @@
         "detail": "Doctor Web hiển thị phản hồi và trích dẫn để bác sĩ kiểm tra bằng chứng trước khi quyết định bước tiếp theo."
       }
     ]
+  },
+  "ContactForm": {
+    "title": "Gửi tin nhắn",
+    "name": "Tên của bạn",
+    "email": "Email của bạn",
+    "message": "Nội dung",
+    "submit": "Gửi tin nhắn",
+    "sending": "Đang gửi…",
+    "sent": "Cảm ơn bạn! Tin nhắn đã được gửi.",
+    "invalid": "Vui lòng kiểm tra tên, địa chỉ email và nội dung.",
+    "unavailable": "Form hiện chưa gửi được. Bạn có thể gửi email trực tiếp.",
+    "failed": "Gửi tin nhắn chưa thành công. Bạn có thể thử lại hoặc gửi email trực tiếp."
+  },
+  "Capabilities": {
+    "badge": "Năng lực"
   }
 }

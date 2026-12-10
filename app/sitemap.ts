@@ -14,7 +14,6 @@ function languages(en: string, vi: string) {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, englishPosts, vietnameseFeed] = await Promise.all([getProjects(), getPosts(), getPosts('vi')])
   const vietnamesePosts = vietnameseFeed.filter((post) => post.locale === 'vi')
-  const now = new Date()
 
   const corePages = [
     { path: '/', changeFrequency: 'daily', priority: 1 },
@@ -26,7 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const coreEntries: MetadataRoute.Sitemap = corePages.flatMap(({ path, changeFrequency, priority }) =>
     (['en', 'vi'] as const).map((locale) => ({
       url: absolute(localePath(path, locale)),
-      lastModified: now,
       changeFrequency,
       priority,
       alternates: languages(path, localePath(path, 'vi')),
@@ -38,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .flatMap((project) => {
       const en = `/projects/${project.slug}`
       const vi = localePath(en, 'vi')
-      const entry = { lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 }
+      const entry = { changeFrequency: 'weekly' as const, priority: 0.8 }
       if (!project.hasVietnameseCaseStudy) return [{ ...entry, url: absolute(en) }]
       const alternates = languages(en, vi)
       return [en, vi].map((path) => ({ ...entry, url: absolute(path), alternates }))
@@ -52,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : undefined
     return {
       url: absolute(path),
-      lastModified: post.publishedAt ? new Date(post.publishedAt) : now,
+      lastModified: post.publishedAt ? new Date(post.publishedAt) : undefined,
       changeFrequency: 'monthly',
       priority: 0.7,
       alternates: translation ? (locale === 'en' ? languages(path, translation) : languages(translation, path)) : undefined,

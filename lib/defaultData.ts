@@ -768,6 +768,37 @@ export const defaultProjects: ProjectItem[] = [
 
 export const defaultPosts: PostItem[] = [
   {
+    _id: 'post-careflow-request-vi',
+    title: 'Một yêu cầu đi qua hệ thống CareFlow như thế nào?',
+    slug: 'luong-xu-ly-yeu-cau-careflow',
+    locale: 'vi',
+    publishedAt: '2026-12-10T00:00:00Z',
+    excerpt: 'Theo dõi một yêu cầu tra cứu hướng dẫn trong CareFlow, từ Doctor Web qua API Gateway đến lúc câu trả lời kèm nguồn quay lại màn hình.',
+    readingTime: '3 min read',
+    tags: ['CareFlow', 'Kiến trúc hệ thống', 'Spring Boot', 'PostgreSQL'],
+    imageUrl: '/assets/png/careflow/clinical-rag.png',
+    imageAlt: 'Giao diện trợ lý tra cứu hướng dẫn trong CareFlow',
+    content: `Trong [dự án CareFlow](/vi/projects/careflow), mình muốn minh họa cách một người dùng tra cứu hướng dẫn ngay trong màn hình làm việc. Bài này đi theo đúng một lượt tra cứu, từ lúc nhập câu hỏi đến lúc mở nguồn để đối chiếu.
+
+## Từ Doctor Web đến dịch vụ tra cứu
+
+Doctor Web gửi câu hỏi tới Spring Cloud Gateway. Gateway định tuyến yêu cầu đến dịch vụ AI lâm sàng. Phần truy xuất tài liệu nằm trong dịch vụ đó, nên frontend chỉ cần gửi câu hỏi và hiển thị câu trả lời cùng các nguồn đi kèm.
+
+## Vì sao kết hợp tìm theo từ khóa và vector?
+
+Một truy vấn có thể chứa thuật ngữ cụ thể hoặc diễn đạt ý bằng những từ khác với tài liệu. Tìm theo từ khóa giúp giữ lại những đoạn khớp thuật ngữ. Tìm theo vector có thể đưa lên những đoạn gần nghĩa. CareFlow thực hiện cả hai trong PostgreSQL với pgvector, rồi gộp hai danh sách để chọn các đoạn đưa vào bước soạn câu trả lời.
+
+## Trả lời kèm nguồn để người dùng kiểm tra
+
+Dịch vụ dùng các đoạn tìm được để soạn câu trả lời và dẫn nguồn cho phần bằng chứng đã sử dụng. Doctor Web hiển thị cả hai. Người dùng có thể mở tài liệu gốc, kiểm tra ngữ cảnh và đối chiếu xem nguồn có thực sự hỗ trợ câu trả lời hay không.
+
+## Nếu làm tiếp, mình sẽ kiểm tra gì?
+
+Mình sẽ chuẩn bị một bộ câu hỏi mẫu với đoạn nguồn kỳ vọng, rồi chạy chúng qua từng cách tìm và qua cách tìm kết hợp. Có hai thứ mình muốn đo riêng: đoạn nguồn đúng có xuất hiện trong nhóm kết quả đầu không, và câu trả lời có dẫn đúng đoạn đó không. Tách hai phép đo giúp mình biết nên cải thiện bước truy xuất hay bước soạn câu trả lời.
+
+Bạn có thể mở [phần mô phỏng trên trang CareFlow](/vi/projects/careflow) để đi qua từng bước trên giao diện.`,
+  },
+  {
     _id: 'post-rbac-nestjs',
     title: 'Granular Multi-Role RBAC in NestJS with Custom Decorators and PostgreSQL',
     slug: 'designing-multi-role-rbac-nestjs-postgresql',

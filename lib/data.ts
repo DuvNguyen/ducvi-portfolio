@@ -384,13 +384,17 @@ async function loadProfile() {
 export async function getPosts(locale: Locale = 'en'): Promise<PostItem[]> {
   const posts = await loadPosts(locale === 'vi')
   if (locale === 'en') return posts
-  const translated = new Set(posts.filter((post) => post.locale === 'vi').map((post) => post.translationSlug))
-  return posts.filter((post) => post.locale === 'vi' || !translated.has(post.slug))
+  const vietnameseSlugs = new Set(posts.filter((post) => post.locale === 'vi').map((post) => post.slug))
+  const localPosts = defaultPosts.filter((post) => post.locale === 'vi' && !vietnameseSlugs.has(post.slug))
+  const feed = [...posts, ...localPosts].sort((first, second) => second.publishedAt.localeCompare(first.publishedAt))
+  const translated = new Set(feed.filter((post) => post.locale === 'vi').map((post) => post.translationSlug))
+  return feed.filter((post) => post.locale === 'vi' || !translated.has(post.slug))
 }
 
 async function loadPosts(includeVietnamese: boolean): Promise<PostItem[]> {
+  const fallbackPosts = includeVietnamese ? defaultPosts : defaultPosts.filter((post) => post.locale !== 'vi')
   if (!isSanityConfigured) {
-    return defaultPosts
+    return fallbackPosts
   }
 
   try {
@@ -401,7 +405,7 @@ async function loadPosts(includeVietnamese: boolean): Promise<PostItem[]> {
     })
 
     if (!data || data.length === 0) {
-      return defaultPosts
+      return fallbackPosts
     }
 
     return data.map((item) => {
@@ -415,7 +419,7 @@ async function loadPosts(includeVietnamese: boolean): Promise<PostItem[]> {
         }
       }
 
-      const defaultMatch = item.locale === 'vi' ? undefined : defaultPosts.find((p) => p.slug === item.slug)
+      const defaultMatch = defaultPosts.find((post) => (post.locale ?? 'en') === (item.locale ?? 'en') && post.slug === item.slug)
 
       return {
         _id: item._id,
@@ -434,12 +438,12 @@ async function loadPosts(includeVietnamese: boolean): Promise<PostItem[]> {
     })
   } catch (error) {
     console.warn('Error fetching posts from Sanity, falling back:', error)
-    return defaultPosts
+    return fallbackPosts
   }
 }
 
 export async function getPostBySlug(slug: string, locale: Locale = 'en'): Promise<PostItem | undefined> {
-  const fallbackPost = locale === 'en' ? defaultPosts.find((p) => p.slug === slug) : undefined
+  const fallbackPost = defaultPosts.find((post) => (post.locale ?? 'en') === locale && post.slug === slug)
 
   if (!isSanityConfigured) {
     return fallbackPost

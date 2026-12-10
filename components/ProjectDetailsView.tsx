@@ -480,7 +480,20 @@ export function ProjectDetailsView({ project, nextProject, overviewContent }: Pr
             </div>
           )}
 
-          {project.slug === 'careflow' && <CareFlowRequestWalkthrough />}
+          {project.slug === 'careflow' && (
+            <div className="space-y-4">
+              <CareFlowRequestWalkthrough />
+              {locale === 'vi' && (
+                <Link
+                  href="/vi/blog/luong-xu-ly-yeu-cau-careflow"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-800 underline underline-offset-4 hover:text-zinc-950"
+                >
+                  Đọc bài viết về luồng xử lý yêu cầu trong CareFlow
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          )}
 
           {/* CHAPTER 03: TECHNICAL CHALLENGES & TRADE-OFFS */}
           {project.challenges && project.challenges.length > 0 && (

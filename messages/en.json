@@ -1,5 +1,6 @@
 {
   "Nav": {
+    "primary": "Main navigation",
     "projects": "Projects",
     "blog": "Blog",
     "about": "About",
@@ -15,6 +16,7 @@
     "explore": "Explore Projects"
   },
   "About": {
+    "pageHeading": "About me",
     "badge": "Background",
     "journey": "My engineering background",
     "skills": "Technical skills",
@@ -29,11 +31,24 @@
     "description": "Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ), a backend engineer working with NestJS, Spring Boot, PostgreSQL, and distributed systems."
   },
   "Contact": {
+    "pageHeading": "Contact",
     "send": "Send Email",
     "download": "Download CV",
     "builder": "Build your own CV",
     "title": "Contact Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ",
     "description": "Contact Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) about backend engineering roles, project collaboration, or technical questions."
+  },
+  "ContactForm": {
+    "title": "Send a message",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Message",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "sent": "Thanks! Your message has been sent.",
+    "invalid": "Check your name, email address, and message.",
+    "unavailable": "The form is unavailable. You can email me directly.",
+    "failed": "Your message could not be sent. Try again or email me directly."
   },
   "Capabilities": {
     "badge": "Capabilities"
@@ -69,7 +84,7 @@
     "readingTime": "{minutes} min read",
     "english": "English",
     "allArticles": "All Articles",
-    "portfolio": "Portfolio Home",
+    "home": "Home",
     "related": "Related articles",
     "contents": "Table of contents"
   },

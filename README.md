@@ -44,6 +44,12 @@ npm run dev
 npm run build
 ```
 
+### Contact form email
+
+Verify a sending domain in [Resend](https://resend.com/docs/dashboard/domains/introduction).
+Set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in `.env.local` and in the hosting environment. The sender must use the verified domain. Set `CONTACT_TO_EMAIL` to override the default inbox, `nducvi.information@gmail.com`.
+Submit a message on `/contact` or `/vi/contact`, check the inbox, and confirm that Reply addresses the visitor's email.
+
 ## Contact Me
 
 - LinkedIn: [nducviinformation](https://linkedin.com/in/nducviinformation/)

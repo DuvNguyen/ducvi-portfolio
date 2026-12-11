@@ -21,6 +21,18 @@ import {
 } from './defaultData'
 import { urlForImage } from './sanity.image'
 
+const repoReplacements = new Map([
+  ['https://github.com/duvnguyen/slack-clone-microservices', 'https://github.com/DuvNguyen/slack-backend'],
+  ['https://github.com/duvnguyen/vietsneaker_backend', 'https://github.com/DuvNguyen/VietSneaker'],
+])
+
+function resolveProjectRepo(url: string | undefined, fallback: string | undefined) {
+  if (!url) return fallback
+  const key = url.toLowerCase().replace(/\/$/, '')
+  if (key === 'https://github.com/duvnguyen/vietsneaker_frontend') return fallback
+  return repoReplacements.get(key) ?? url
+}
+
 const EXCLUDED_CAPABILITY_TITLES = new Set<string>([
   'security & integrations',
 ])
@@ -183,8 +195,8 @@ async function loadProjects(): Promise<ProjectItem[]> {
         liveDemo: liveDemoClean,
         hideLiveDemo: typeof item.hideLiveDemo === 'boolean' ? item.hideLiveDemo : (defaultMatch?.hideLiveDemo || false),
         hidden: typeof item.hidden === 'boolean' ? item.hidden : (defaultMatch?.hidden || false),
-        githubFrontend: item.githubFrontend || defaultMatch?.githubFrontend,
-        githubBackend: item.githubBackend || defaultMatch?.githubBackend,
+        githubFrontend: resolveProjectRepo(item.githubFrontend, defaultMatch?.githubFrontend),
+        githubBackend: resolveProjectRepo(item.githubBackend, defaultMatch?.githubBackend),
       }
     })
 
@@ -303,8 +315,8 @@ async function loadProjectBySlug(slug: string): Promise<ProjectItem | null> {
       liveDemo: liveDemoClean,
       hideLiveDemo: typeof item.hideLiveDemo === 'boolean' ? item.hideLiveDemo : defaultProj?.hideLiveDemo || false,
       hidden: typeof item.hidden === 'boolean' ? item.hidden : defaultProj?.hidden || false,
-      githubFrontend: item.githubFrontend || defaultProj?.githubFrontend,
-      githubBackend: item.githubBackend || defaultProj?.githubBackend,
+      githubFrontend: resolveProjectRepo(item.githubFrontend, defaultProj?.githubFrontend),
+      githubBackend: resolveProjectRepo(item.githubBackend, defaultProj?.githubBackend),
       gallery: gallery.length > 0 ? gallery : (defaultProj?.gallery || []),
     }
   } catch (error) {
@@ -383,10 +395,17 @@ async function loadProfile() {
 
 export async function getPosts(locale: Locale = 'en'): Promise<PostItem[]> {
   const posts = await loadPosts(locale === 'vi')
-  if (locale === 'en') return posts
-  const vietnameseSlugs = new Set(posts.filter((post) => post.locale === 'vi').map((post) => post.slug))
-  const localPosts = defaultPosts.filter((post) => post.locale === 'vi' && !vietnameseSlugs.has(post.slug))
+  const published = new Set(posts.map((post) => `${post.locale ?? 'en'}:${post.slug}`))
+  const localPosts = defaultPosts.filter((post) => {
+    const postLocale = post.locale ?? 'en'
+    const includeLocalPost = postLocale === 'vi'
+      ? locale === 'vi'
+      : post.slug === 'event-driven-microservices-kafka-docker'
+
+    return includeLocalPost && !published.has(`${postLocale}:${post.slug}`)
+  })
   const feed = [...posts, ...localPosts].sort((first, second) => second.publishedAt.localeCompare(first.publishedAt))
+  if (locale === 'en') return feed
   const translated = new Set(feed.filter((post) => post.locale === 'vi').map((post) => post.translationSlug))
   return feed.filter((post) => post.locale === 'vi' || !translated.has(post.slug))
 }

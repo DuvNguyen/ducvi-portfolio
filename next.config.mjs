@@ -4,12 +4,19 @@ import createNextIntlPlugin from 'next-intl/plugin'
 const nextConfig = {
   experimental: { globalNotFound: true },
   async redirects() {
-    return [{ source: '/en/:path*', destination: '/:path*', permanent: true }]
+    return [
+      { source: '/en/:path*', destination: '/:path*', permanent: true },
+      {
+        source: '/vi/blog/ares-evaluation-with-spring-boot',
+        destination: '/vi/blog/danh-gia-rag-spring-boot-voi-ares',
+        permanent: true,
+      },
+    ]
   },
   async rewrites() {
     return [
       { source: '/', destination: '/en' },
-      ...['/about', '/contact', '/blog/:path*', '/projects/:path*'].map((source) => ({
+      ...['/about', '/contact', '/blog', '/blog/:slug', '/projects/:path*'].map((source) => ({
         source,
         destination: `/en${source}`,
       })),

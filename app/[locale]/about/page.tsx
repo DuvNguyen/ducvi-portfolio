@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = t('title')
   const description = t('description')
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: alternates('/about', locale, localePath('/about', locale === 'en' ? 'vi' : 'en')),
     openGraph: { title, description, url: localePath('/about', locale), type: 'profile', locale: locale === 'vi' ? 'vi_VN' : 'en_US' },

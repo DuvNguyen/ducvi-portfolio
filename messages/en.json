@@ -27,7 +27,7 @@
     "next": "Next",
     "profile": "Backend & Software Engineer",
     "intro": "I'm a backend engineer based in Ho Chi Minh City, Vietnam. I build REST APIs, modular microservices, and AI features with NestJS, Java Spring Boot, PostgreSQL, and Redis.",
-    "title": "About Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ: Background",
+    "title": "About Vi Nguyen (Nguyễn Đức Vĩ)",
     "description": "Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ), a backend engineer working with NestJS, Spring Boot, PostgreSQL, and distributed systems."
   },
   "Contact": {
@@ -35,7 +35,7 @@
     "send": "Send Email",
     "download": "Download CV",
     "builder": "Build your own CV",
-    "title": "Contact Vi Nguyen (duvnguyen) | Nguyễn Đức Vĩ",
+    "title": "Contact Vi Nguyen",
     "description": "Contact Vi Nguyen (duvnguyen / Nguyễn Đức Vĩ) about backend engineering roles, project collaboration, or technical questions."
   },
   "ContactForm": {
@@ -72,7 +72,7 @@
     "browse": "Browse all articles",
     "heading": "Backend engineering and architecture",
     "intro": "Notes from building microservices, tuning SQL queries, caching with Redis, evaluating RAG pipelines, and designing authentication.",
-    "title": "Blog & Engineering Notes | Vi Nguyen",
+    "title": "Backend & RAG Engineering Blog | Vi Nguyen",
     "description": "Technical notes on backend architecture, NestJS, Spring Boot, PostgreSQL, Redis, and RAG evaluation by Vi Nguyen.",
     "search": "Search articles or topics...",
     "all": "All",

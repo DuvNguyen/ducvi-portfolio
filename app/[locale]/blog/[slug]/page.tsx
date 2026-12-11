@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   FileText,
 } from 'lucide-react'
+import { getWriteupProjectSlug } from '@/lib/project-writeups'
 import { getPosts, getPostBySlug, getProfile } from '@/lib/data'
 import { getArticleHeadings } from '@/lib/article-headings'
 import { ArticleTableOfContents } from '@/components/ArticleTableOfContents'
@@ -85,6 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound()
   }
 
+  const projectSlug = getWriteupProjectSlug(post.slug)
   const currentTags = new Set(post.tags.map((tag) => tag.toLowerCase()))
   const relatedPosts = allPosts.filter((item) => item._id !== post._id)
     .map((item) => ({ item, sharedTags: item.tags.filter((tag) => currentTags.has(tag.toLowerCase())).length }))
@@ -235,6 +237,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* Article Body */}
             <article className="mb-6 min-w-0 rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-2xs sm:p-9">
               <MarkdownRenderer content={post.content} headings={headings} />
+              {projectSlug && (
+                <Link href={localePath(`/projects/${projectSlug}`, locale)} className="mt-6 inline-flex items-center gap-1.5 font-medium underline underline-offset-4">
+                  {locale === 'vi' ? 'Xem dự án liên quan' : 'Read the project case study'}
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
             </article>
 
             {/* Author Bio */}

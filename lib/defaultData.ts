@@ -1066,7 +1066,7 @@ Good key naming, readable JSON serialization, explicit TTLs, and invalidation on
   },
   {
     _id: 'post-kafka-docker-microservices',
-    title: 'Decoupling Chat Workloads with Apache Kafka and Docker',
+    title: 'Event-Driven Microservices with Kafka and Docker',
     slug: 'event-driven-microservices-kafka-docker',
     publishedAt: '2025-01-10T14:00:00Z',
     excerpt:

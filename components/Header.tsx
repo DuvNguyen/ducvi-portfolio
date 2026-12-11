@@ -28,7 +28,7 @@ function PageHeader({ pathname, cvUrl }: { pathname: string; cvUrl?: string }) {
   const t = useTranslations('Nav')
   const locale = useLocale()
   const isHome = pathname === '/'
-  const [mode, setMode] = useState<HeaderMode>(isHome ? 'top' : 'hidden')
+  const [mode, setMode] = useState<HeaderMode>('top')
 
   useEffect(() => {
     let previousY = 0
@@ -62,13 +62,14 @@ function PageHeader({ pathname, cvUrl }: { pathname: string; cvUrl?: string }) {
     const handleScroll = () => {
       const y = Math.max(0, window.scrollY)
       const delta = y - previousY
-      if (isHome && previousY <= 24 && y > 24) {
+      const topThreshold = isHome ? 24 : 80
+      if (previousY <= topThreshold && y > topThreshold) {
         // Allow the 300 ms exit animation to finish before revealing the floating header.
         floatingAfter = performance.now() + 450
       }
       previousY = y
 
-      if (isHome && y <= 24) {
+      if (y <= topThreshold) {
         cancelReveal()
         setMode('top')
         upwardDistance = 0
@@ -103,7 +104,7 @@ function PageHeader({ pathname, cvUrl }: { pathname: string; cvUrl?: string }) {
 
   return (
     <>
-      {isHome && <div className="h-[100px] shrink-0 bg-canvas sm:h-16" aria-hidden="true" />}
+      <div className="h-[100px] shrink-0 bg-canvas sm:h-16" aria-hidden="true" />
       <header
         inert={isHidden}
         data-mode={isHidden ? 'hidden' : mode}

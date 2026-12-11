@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { getProjectWriteupSlugs } from '@/lib/project-writeups'
 import { notFound, redirect } from 'next/navigation'
 import { alternates, requireLocale, siteUrl } from '@/i18n/metadata'
 import { localePath } from '@/i18n/routing'
@@ -5,7 +7,7 @@ import { MarkdownRenderer } from '@/components/MarkdownRenderer'
 import { getArticleHeadings } from '@/lib/article-headings'
 import { hasVietnameseProjectCopy } from '@/lib/vietnamese-projects'
 import type { Metadata } from 'next'
-import { getProjectBySlug, getProjects, getProfile } from '@/lib/data'
+import { getPosts, getProjectBySlug, getProjects, getProfile } from '@/lib/data'
 import { ProjectDetailsView } from '@/components/ProjectDetailsView'
 import { MinimalFooter } from '@/components/MinimalFooter'
 
@@ -81,10 +83,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProjectPage({ params }: PageProps) {
   const { slug, locale: requested } = await params
   const locale = requireLocale(requested)
-  const [project, profile, allProjects] = await Promise.all([
+  const writeupSlugs = getProjectWriteupSlugs(slug)
+  const [project, profile, allProjects, posts] = await Promise.all([
     getProjectBySlug(slug, locale),
     getProfile(locale),
     getProjects(locale),
+    writeupSlugs.length ? getPosts(locale) : [],
   ])
 
   if (!project) {
@@ -93,6 +97,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   if (locale === 'vi' && !project.hasVietnameseCaseStudy) redirect(`/projects/${slug}`)
 
+  const writeups = posts.filter((post) => writeupSlugs.includes(post.slug))
   const { caseStudyVi, ...projectView } = project
   const legacyTranslation = locale === 'vi' && !hasVietnameseProjectCopy(slug) ? caseStudyVi : undefined
 
@@ -137,6 +142,22 @@ export default async function ProjectPage({ params }: PageProps) {
         )}
         nextProject={nextProject && nextProject.slug !== project.slug ? nextProject : undefined}
       />
+      {writeups.length > 0 && (
+        <section className="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 md:px-8" aria-labelledby="project-writeups">
+          <h2 id="project-writeups" className="mb-4 text-xl font-semibold">
+            {locale === 'vi' ? 'Bài viết về dự án' : 'Write-ups from this project'}
+          </h2>
+          <ul className="space-y-3">
+            {writeups.map((post) => (
+              <li key={post.slug}>
+                <Link href={localePath(`/blog/${post.slug}`, post.locale ?? 'en')} className="underline underline-offset-4">
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <MinimalFooter profile={profile} locale={locale} />
     </main>
   )

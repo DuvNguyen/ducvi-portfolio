@@ -83,7 +83,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
         {/* Contact details and social links */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 pb-6 sm:pb-12 text-xs sm:text-sm"
+          className="hidden items-center justify-between gap-4 pb-12 text-sm md:flex"
         >
           <div className="flex items-center flex-wrap gap-2 sm:gap-2.5 justify-center sm:justify-start max-w-full">
             <a href={`mailto:${displayEmail}`} className="max-w-[210px] truncate font-medium text-zinc-600 hover:text-zinc-950 hover:underline sm:max-w-none">
@@ -150,14 +150,16 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
 
         {/* Center Hero Content */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto py-2 sm:py-4">
-          <motion.div variants={itemVariants} className="relative mb-5 sm:mb-7">
+          <motion.div variants={itemVariants} className="mb-5 flex w-full flex-col items-center sm:mb-7">
             <div
               id="portrait-greeting"
               aria-live="polite"
-              className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 w-56 -translate-x-1/2 sm:w-72"
+              className="pointer-events-none w-full max-w-72"
             >
               {greetingRun !== null && (
-                <TypingGreeting key={greetingRun} greeting={profile.portraitGreeting} onComplete={hideGreeting} />
+                <div className="mb-3">
+                  <TypingGreeting key={greetingRun} greeting={profile.portraitGreeting} onComplete={hideGreeting} />
+                </div>
               )}
             </div>
             <button
@@ -179,16 +181,11 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
             </button>
           </motion.div>
 
-          {/* Clean, Bold Hero Heading */}
           <motion.h1
             variants={itemVariants}
-            className="text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight text-zinc-950 leading-[1.2] sm:leading-[1.16] max-w-2xl sm:max-w-3xl"
+            className="text-[28px] font-bold leading-[1.2] tracking-tight text-zinc-950 sm:text-4xl md:text-5xl lg:text-[52px]"
           >
-            {locale === 'vi' ? 'Nguyễn Đức Vĩ' : (
-              <>
-                Vi Nguyen <span className="text-[0.55em] font-medium">(Nguyễn Đức Vĩ)</span>
-              </>
-            )}
+            {locale === 'vi' ? 'Nguyễn Đức Vĩ' : 'Vi Nguyen'}
           </motion.h1>
 
           <motion.p variants={itemVariants} className="mt-2 text-lg font-semibold text-zinc-800">

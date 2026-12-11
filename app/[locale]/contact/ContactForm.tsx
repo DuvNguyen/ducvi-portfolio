@@ -20,7 +20,7 @@ export function ContactForm() {
   )
 
   return (
-    <section aria-labelledby="contact-form-title" className="min-w-0 border-t border-zinc-200/75 px-6 py-8 sm:px-10 sm:py-10 md:border-t-0 lg:px-12">
+    <section aria-labelledby="contact-form-title" className="min-w-0 border-t border-zinc-200/75 px-6 py-8 sm:px-10 sm:py-10 md:col-start-2 md:row-span-2 md:row-start-1 md:border-t-0 lg:px-12">
       <h2 id="contact-form-title" className="text-2xl font-medium tracking-tight sm:text-3xl">{t('title')}</h2>
       <form action={action} className="mt-6 space-y-4">
         <fieldset disabled={pending} className="grid gap-x-4 gap-y-5 lg:grid-cols-2">

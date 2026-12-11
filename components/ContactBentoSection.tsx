@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import React from 'react'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, FileText, Mail } from 'lucide-react'
 import type { ProfileData } from '@/lib/defaultData'
@@ -81,6 +82,13 @@ export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
             </motion.a>
           )}
         </div>
+        <Link
+          href="/cv-builder"
+          className="mt-5 inline-flex min-h-10 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          {t('builder')}
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )

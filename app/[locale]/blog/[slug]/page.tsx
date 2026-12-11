@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { notFound, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { alternates, requireLocale, siteUrl } from '@/i18n/metadata'
-import { personId, personName } from '@/lib/identity'
+import { personAuthor, personName } from '@/lib/identity'
 import { localePath } from '@/i18n/routing'
 import {
   ArrowLeft,
@@ -113,12 +113,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     inLanguage: locale,
     datePublished: post.publishedAt || undefined,
     image: post.imageUrl ? new URL(post.imageUrl, siteUrl).href : undefined,
-    author: {
-      '@type': 'Person',
-      '@id': personId,
-      name: personName,
-      url: new URL(authorPath, siteUrl).href,
-    },
+    author: personAuthor,
   }
 
   const formattedDate = post.publishedAt
@@ -210,7 +205,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
               <div>
                 <Link href={authorPath} rel="author" className="font-semibold text-zinc-900 hover:underline">{personName}</Link>
-                <div className="text-xs text-zinc-500">{profile.roleTitle || 'Backend & Software Engineer'}</div>
+                <div className="text-xs text-zinc-500">{locale === 'vi' ? 'Kỹ sư phần mềm' : 'Software Engineer'}</div>
               </div>
             </div>
 

@@ -184,7 +184,11 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
             variants={itemVariants}
             className="text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight text-zinc-950 leading-[1.2] sm:leading-[1.16] max-w-2xl sm:max-w-3xl"
           >
-            {locale === 'vi' ? 'Nguyễn Đức Vĩ' : 'Vi Nguyen'}
+            {locale === 'vi' ? 'Nguyễn Đức Vĩ' : (
+              <>
+                Vi Nguyen <span className="text-[0.55em] font-medium">(Nguyễn Đức Vĩ)</span>
+              </>
+            )}
           </motion.h1>
 
           <motion.p variants={itemVariants} className="mt-2 text-lg font-semibold text-zinc-800">

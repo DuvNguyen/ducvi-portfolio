@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { personAuthor } from '@/lib/identity'
 import { getProjectWriteupSlugs } from '@/lib/project-writeups'
 import { notFound, redirect } from 'next/navigation'
 import { alternates, requireLocale, siteUrl } from '@/i18n/metadata'
@@ -120,12 +121,7 @@ export default async function ProjectPage({ params }: PageProps) {
         ? project.imageUrl
         : `${siteUrl}${project.imageUrl}`
       : undefined,
-    author: {
-      '@type': 'Person',
-      name: 'Vi Nguyen',
-      alternateName: 'vinguyen',
-      url: siteUrl,
-    },
+    author: personAuthor,
     about: project.toolsUsed,
   }
 

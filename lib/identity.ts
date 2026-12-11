@@ -10,10 +10,17 @@ export const person = {
   name: personName,
   alternateName: ['Vi Nguyen', 'duvnguyen', 'Nguyen Duc Vi'],
   jobTitle: 'Software Engineer',
-  url: new URL('/vi/about', siteUrl).href,
+  url: new URL('/about', siteUrl).href,
   image: new URL('/assets/png/avatar.png', siteUrl).href,
   sameAs: [
     'https://github.com/DuvNguyen',
     'https://linkedin.com/in/nducviinformation/',
   ],
+}
+
+export const personAuthor = {
+  '@type': person['@type'],
+  '@id': personId,
+  name: personName,
+  url: person.url,
 }

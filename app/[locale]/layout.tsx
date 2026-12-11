@@ -13,7 +13,7 @@ import '@/sass/main.scss'
 const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Vi Nguyen | Software Engineer',
+    default: 'Vi Nguyen (Nguyễn Đức Vĩ) | Software Engineer',
     template: '%s | Vi Nguyen (duvnguyen)',
   },
   description:
@@ -52,7 +52,7 @@ const metadata: Metadata = {
     type: 'profile',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Vi Nguyen | Software Engineer',
+    title: 'Vi Nguyen (Nguyễn Đức Vĩ) | Software Engineer',
     description:
       'Personal website of Vi Nguyen (Nguyễn Đức Vĩ, also known as duvnguyen). I write about backend development, system design, and lessons from real-world and personal projects.',
     siteName: 'Nguyễn Đức Vĩ',
@@ -68,7 +68,7 @@ const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vi Nguyen | Software Engineer',
+    title: 'Vi Nguyen (Nguyễn Đức Vĩ) | Software Engineer',
     description:
       'Software Engineer specializing in backend systems, distributed architectures, microservices, and modern web applications.',
     creator: '@DuvNguyen',
@@ -94,7 +94,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
   if (locale === 'en') return metadata
 
-  const title = 'Nguyễn Đức Vĩ | kỹ sư phần mềm'
+  const title = 'Nguyễn Đức Vĩ | Kỹ sư phần mềm'
   const description = 'Website cá nhân của Nguyễn Đức Vĩ (Vi Nguyen hay duvnguyen). Mình rất hứng thú với việc phát triển backend, thiết kế hệ thống và những bài học qua các dự án thực thế và dự án cá nhân.'
   return {
     ...metadata,

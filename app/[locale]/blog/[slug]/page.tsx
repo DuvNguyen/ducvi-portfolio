@@ -271,13 +271,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <FileText className="w-3.5 h-3.5" />
                   CV
                 </a>
-                <a
-                  href={`mailto:${profile.email}?subject=Regarding%20Article:%20${encodeURIComponent(post.title)}`}
+                <Link
+                  href={localePath('/contact', locale)}
                   className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-xs font-medium hover:bg-zinc-50 transition-colors shadow-2xs"
                 >
                   {locale === 'vi' ? 'Liên hệ' : 'Contact'}
                   <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
-                </a>
+                </Link>
               </div>
             </section>
           </div>

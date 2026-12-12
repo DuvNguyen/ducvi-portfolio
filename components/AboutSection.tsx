@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from '@/i18n/navigation'
 import type { ProfileData } from '@/lib/defaultData'
 
 interface AboutSectionProps {
@@ -23,12 +24,12 @@ export function AboutSection({ profile }: AboutSectionProps) {
                 </p>
               ))}
             </div>
-            <a
-              href={`mailto:${profile.email}`}
+            <Link
+              href="/contact"
               className="btn btn--med btn--theme dynamicBgClr"
             >
-              Email Me
-            </a>
+              Contact
+            </Link>
           </div>
           <div className="about__content-skills">
             <h3 className="about__content-title">My Skills</h3>

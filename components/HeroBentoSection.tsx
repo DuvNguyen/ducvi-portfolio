@@ -41,18 +41,13 @@ function TypingGreeting({ greeting, onComplete }: { greeting: string; onComplete
   return (
     <>
       <span className="sr-only">{greeting}</span>
-      <div
+      <span
         aria-hidden="true"
-        className="relative break-words text-center font-mono text-xs leading-relaxed text-zinc-800 sm:text-sm"
+        className={`absolute inset-0 ${isDissolving ? 'animate-[portrait-greeting-dissolve_360ms_ease-out_forwards]' : ''}`}
+        onAnimationEnd={onComplete}
       >
-        <span className="invisible">{greeting}</span>
-        <span
-          className={`absolute inset-0 whitespace-pre-wrap ${isDissolving ? 'animate-[portrait-greeting-dissolve_360ms_ease-out_forwards]' : ''}`}
-          onAnimationEnd={onComplete}
-        >
-          {visibleText}
-        </span>
-      </div>
+        {visibleText}
+      </span>
     </>
   )
 }
@@ -62,6 +57,7 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
   const locale = useLocale()
   const [copied, setCopied] = useState(false)
   const [greetingRun, setGreetingRun] = useState<number | null>(null)
+  const showGreeting = () => setGreetingRun((run) => (run ?? 0) + 1)
   const hideGreeting = useCallback(() => setGreetingRun(null), [])
   const displayEmail = profile.email || 'contact@vinguyen.id.vn'
 
@@ -154,12 +150,11 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
             <div
               id="portrait-greeting"
               aria-live="polite"
-              className="pointer-events-none w-full max-w-72"
+              className="pointer-events-none relative mb-3 w-full max-w-72 whitespace-pre-wrap break-words text-center font-mono text-xs leading-relaxed text-zinc-800 sm:text-sm"
             >
+              <span aria-hidden="true" className="invisible block">{profile.portraitGreeting}</span>
               {greetingRun !== null && (
-                <div className="mb-3">
-                  <TypingGreeting key={greetingRun} greeting={profile.portraitGreeting} onComplete={hideGreeting} />
-                </div>
+                <TypingGreeting key={greetingRun} greeting={profile.portraitGreeting} onComplete={hideGreeting} />
               )}
             </div>
             <button
@@ -167,7 +162,11 @@ export function HeroBentoSection({ profile }: HeroBentoSectionProps) {
               aria-label={t('greeting', { name: profile.name || 'Vi Nguyen' })}
               aria-expanded={greetingRun !== null}
               aria-controls="portrait-greeting"
-              onClick={() => setGreetingRun((run) => (run ?? 0) + 1)}
+              onClick={showGreeting}
+              onContextMenu={(event) => {
+                event.preventDefault()
+                showGreeting()
+              }}
               className="relative block size-24 cursor-pointer overflow-hidden rounded-full border-2 border-zinc-200/90 bg-zinc-100 shadow-md ring-4 ring-black/[0.02] transition-colors hover:border-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900 sm:size-28"
             >
               <Image

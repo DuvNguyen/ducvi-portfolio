@@ -166,11 +166,17 @@
     "name": "Tên của bạn",
     "email": "Email của bạn",
     "message": "Nội dung",
+    "messageCount": "{words, number} từ · {characters, number}/{limit, number} ký tự",
+    "nameRequired": "Vui lòng nhập tên của bạn.",
+    "emailRequired": "Vui lòng nhập địa chỉ email của bạn.",
+    "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+    "messageRequired": "Vui lòng nhập nội dung tin nhắn.",
     "submit": "Gửi tin nhắn",
     "sending": "Đang gửi…",
     "sent": "Cảm ơn bạn! Tin nhắn đã được gửi.",
     "invalid": "Vui lòng kiểm tra tên, địa chỉ email và nội dung.",
     "unavailable": "Form hiện chưa gửi được. Bạn có thể gửi email trực tiếp.",
+    "verificationFailed": "Không thể hoàn tất xác minh bảo mật. Vui lòng thử lại.",
     "failed": "Gửi tin nhắn chưa thành công. Bạn có thể thử lại hoặc gửi email trực tiếp."
   },
   "Capabilities": {

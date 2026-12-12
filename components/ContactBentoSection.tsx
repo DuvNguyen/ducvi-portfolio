@@ -3,10 +3,13 @@
 import { useTranslations } from 'next-intl'
 import React from 'react'
 import Link from 'next/link'
+import { Link as LocalizedLink } from '@/i18n/navigation'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, FileText, Mail } from 'lucide-react'
 import type { ProfileData } from '@/lib/defaultData'
 import { pillButtonVariants } from '@/lib/motion'
+
+const MotionLink = motion.create(LocalizedLink)
 
 interface ContactBentoSectionProps {
   profile: ProfileData
@@ -14,7 +17,6 @@ interface ContactBentoSectionProps {
 
 export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
   const t = useTranslations('Contact')
-  const displayEmail = profile.email || 'nducvi.information@gmail.com'
 
   return (
     <section id="contact" className="w-full py-8 sm:py-12 md:py-16 px-3.5 sm:px-6 md:px-8 max-w-[1200px] mx-auto">
@@ -36,19 +38,19 @@ export function ContactBentoSection({ profile }: ContactBentoSectionProps) {
 
         {/* Action Buttons Row */}
         <div className="mt-7 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto">
-          {/* Primary Action Button (Email Me) */}
-          <motion.a
+          {/* Contact page link */}
+          <MotionLink
             variants={pillButtonVariants}
             initial="rest"
             whileHover="hover"
             whileTap="tap"
-            href={`mailto:${displayEmail}`}
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-zinc-800 transition-colors shadow-sm"
           >
             <Mail className="w-4 h-4 text-zinc-300" />
-            {t('send')}
+            {t('pageHeading')}
             <ArrowUpRight className="w-4 h-4 text-zinc-400" />
-          </motion.a>
+          </MotionLink>
 
           {/* CV Download Button */}
           <motion.a

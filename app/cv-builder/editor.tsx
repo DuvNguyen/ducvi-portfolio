@@ -5,7 +5,7 @@ import {
   FolderKanban, GraduationCap, Languages, LoaderCircle, Plus, Target, Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { cvSchema, defaultCV, type CV, type Project } from "./cv";
+import { cvSchema, defaultCV, sampleCV, type CV, type Project } from "./cv";
 import { Field, FieldGroup, LinkFields, ProjectCard } from "./fields";
 
 const draftKey = "vinguyen:cv-builder:v1";
@@ -58,9 +58,10 @@ function downloadPDF(url: string, name: string) {
 
 export default function Editor() {
   const [editedCV, setCV] = useState<CV | null>(null);
+  const [sampleDraft, setSampleDraft] = useState<CV | null>(null);
   const stored = useSyncExternalStore(subscribeToDraft, readDraft, emptyDraftSnapshot);
   const savedCV = useMemo(() => decodeDraft(stored), [stored]);
-  const cv = editedCV ?? savedCV;
+  const cv = sampleDraft ?? editedCV ?? savedCV;
   const [active, setActive] = useState<Section>("profile");
   const [openProject, setOpenProject] = useState<string | null>(null);
   const [removedProject, setRemovedProject] = useState<{ item: Project; index: number } | null>(null);
@@ -80,14 +81,27 @@ export default function Editor() {
 
   function update<K extends keyof CV>(key: K, value: CV[K]) {
     const next = { ...cv, [key]: value };
-    setCV(next);
     setError("");
+    if (sampleDraft) {
+      setSampleDraft(next);
+      return;
+    }
+    setCV(next);
     try {
       localStorage.setItem(draftKey, JSON.stringify(next));
       setSaveFailed(false);
     } catch {
       setSaveFailed(true);
     }
+  }
+
+  function changeSample(next: CV | null) {
+    setSampleDraft(next);
+    setOpenProject(null);
+    setRemovedProject(null);
+    setPDF(null);
+    setError("");
+    if (next) void render("preview", next);
   }
 
   function addProject() {
@@ -109,7 +123,7 @@ export default function Editor() {
     update("projects", projects);
   }
 
-  async function render(action: "preview" | "export") {
+  async function render(action: "preview" | "export", draft = cv) {
     if (busy) return;
     setError("");
     if (window.matchMedia("(max-width: 960px)").matches) {
@@ -117,14 +131,14 @@ export default function Editor() {
     }
     setBusy(action);
     try {
-      let result = current ? pdf : null;
+      let result = draft === cv && current ? pdf : null;
       if (!result) {
         const { generatePDF } = await import("./pdf");
-        const { file, compact } = await generatePDF(cv);
-        result = { url: URL.createObjectURL(file), compact, snapshot };
+        const { file, compact } = await generatePDF(draft);
+        result = { url: URL.createObjectURL(file), compact, snapshot: JSON.stringify(draft) };
         setPDF(result);
       }
-      if (action === "export") downloadPDF(result.url, cv.profile.name);
+      if (action === "export") downloadPDF(result.url, draft.profile.name);
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Could not generate the PDF.");
     } finally {
@@ -159,7 +173,17 @@ export default function Editor() {
           <h1>Build your CV</h1>
           <p>Add your details and projects, then download a one-page PDF.</p>
         </div>
-        <p className="save-indicator" role="status">{saveFailed ? "Local saving unavailable" : <><Check size={15} /> Local draft · Autosave</>}</p>
+        <div className="draft-controls">
+          <div className="sample-actions">
+            <button type="button" className="button small secondary" onClick={() => changeSample(sampleCV)} disabled={sampleDraft !== null || busy !== null}>
+              Fill sample data
+            </button>
+            <button type="button" className="button small secondary" onClick={() => changeSample(null)} disabled={sampleDraft === null || busy !== null}>
+              Clear sample data
+            </button>
+          </div>
+          <p className="save-indicator" role="status">{sampleDraft ? "Sample data · Temporary" : saveFailed ? "Local saving unavailable" : <><Check size={15} /> Local draft · Autosave</>}</p>
+        </div>
       </div>
       <div className="editor-layout">
         <nav className="section-nav card" aria-label="CV sections">

@@ -1,0 +1,15 @@
+CV Roman derives from the Latin Modern Family of Fonts 2.005.
+Copyright 2003-2021 by Boguslaw Jackowski and Janusz M. Nowacki
+on behalf of TeX Users Groups. Based on Donald E. Knuth's Computer Modern.
+
+Source: https://www.gust.org.pl/projects/e-foundry/latin-modern/
+License: GUST-FONT-LICENSE.txt, incorporating the LPPL 1.3c or later.
+
+CVRoman-Regular.ttf  from lmroman9-regular.otf
+CVRoman-Bold.ttf     from lmroman9-bold.otf
+CVRoman-Italic.ttf   from lmroman9-italic.otf
+CVRoman-Heading.ttf  from lmroman12-bold.otf
+
+The outlines were converted to TrueType with FontTools for use with jsPDF.
+The family and face names were changed to CV Roman. The character maps and
+advance widths were preserved.

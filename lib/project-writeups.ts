@@ -2,7 +2,6 @@ const projectWriteups: Record<string, readonly string[]> = {
   slack: ['event-driven-microservices-kafka-docker'],
   vietsneaker: ['jwts-alternatives-and-trade-off', 'jwt-cac-lua-chon-thay-the-va-danh-doi'],
   careflow: [
-    'luong-xu-ly-yeu-cau-careflow',
     'rag-with-spring-boot',
     'rag-la-gi-ai-su-dung-bang-chung-nhu-the-nao',
     'rag-evaluation-with-ragas',
